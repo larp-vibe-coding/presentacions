@@ -50,7 +50,7 @@
            ================================================================= -->
       <section class="slide slide-cover active"
                data-title="Portada — MAT00225 (Clases 4, 5 y 6)"
-               data-notes="Bienvenidos a la presentación #2: resumen de las Clases 4, 5 y 6 de MAT00225. Veremos Teorema del Sándwich, desigualdades útiles, límites notables y traslación al origen; continuidad puntual y global en R² (con superficie 3D interactiva); y derivadas direccionales y parciales (con recta secante→tangente en vivo).">
+               data-notes="Recordatorio rápido de ayudantía sobre Clases 4, 5 y 6: Teorema del Sándwich y desigualdades, límites notables y traslación al origen, continuidad (con superficie 3D interactiva) y derivadas direccionales y parciales (con secante→tangente en vivo).">
         <div class="cover-banner">
           <h1>Resumen Clases 4, 5 y 6</h1>
         </div>
@@ -76,74 +76,69 @@
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">1 / 14</span>
+          <span class="page-num">1 / 12</span>
         </div>
       </section>
 
       <!-- =================================================================
-           SLIDE 2: TEOREMA DEL SÁNDWICH EN R² (Clase 4 pp. 2–4)
+           SLIDE 2: TEOREMA DEL SÁNDWICH EN R² (Clase 4 pp. 2–3 · Recordatorio)
            ================================================================= -->
       <section class="slide"
                data-title="Teorema del Sándwich en ℝ²"
-               data-notes="Clase 4 (págs. 2–4): el Teorema del Sándwich se generaliza naturalmente a R² y es la herramienta estrella para probar que un límite SÍ existe. Recorrer el teorema, el ejemplo oscilante con seno y el ejercicio de pizarra x sin³(y) / (|x| + y²).">
+               data-notes="Recordatorio rápido (Clase 4): el Teorema del Sándwich es la herramienta clave para demostrar que un límite SÍ existe. En la práctica se usa con valor absoluto: acotar |g(x,y) - L| por algo que tienda a 0.">
         <header class="slide-header">
           <h2>Teorema del Sándwich en $\mathbb{R}^2$</h2>
-          <span class="header-tag">Clase 4 · Acotación</span>
+          <span class="header-tag">Clase 4 · Recordatorio</span>
         </header>
 
-        <div class="slide-body" style="padding: 16px 48px 46px; gap: 14px;">
+        <div class="slide-body" style="padding: 18px 48px 46px; gap: 16px;">
           <!-- Step 1: General Theorem -->
-          <div class="beamer-block" data-step="1" style="margin: 0; padding: 12px 20px;">
-            <div class="beamer-block-title">Teorema del Sándwich (generalización natural en $\mathbb{R}^2$)</div>
-            <div style="font-size: 18px; line-height: 1.55;">
+          <div class="beamer-block" data-step="1" style="margin: 0; padding: 14px 22px;">
+            <div class="beamer-block-title">Teorema del Sándwich en $\mathbb{R}^2$</div>
+            <div style="font-size: 19px; line-height: 1.6;">
               Si cerca de $(a,b)$ se cumple $\;{\color{#3333b3}f(x,y)} \le g(x,y) \le {\color{#b81d24}h(x,y)}\;$ con
               $\;\displaystyle\lim_{(x,y)\to(a,b)} {\color{#3333b3}f(x,y)} = \lim_{(x,y)\to(a,b)} {\color{#b81d24}h(x,y)} = L$, entonces:
               <span style="display:inline-block; margin-left: 10px; font-weight: 700; color: #161a42;">
                 $\displaystyle\lim_{(x,y)\to(a,b)} g(x,y) = L$
               </span>
             </div>
-            <div style="font-size: 15px; color: #474d66; margin-top: 4px;">
-              <strong>Forma práctica con valor absoluto:</strong> si $0 \le |g(x,y) - L| \le M(x,y)$ y $M(x,y) \to 0$, entonces $\lim_{(x,y)\to(a,b)} g(x,y) = L$.
+            <div style="font-size: 16px; color: #3d4360; margin-top: 6px;">
+              <strong>Versión práctica:</strong> basta mostrar $\;0 \le |g(x,y) - L| \le M(x,y)\;$ con $\;M(x,y) \to 0$.
             </div>
           </div>
 
-          <!-- Steps 2 & 3: Class example + Blackboard exercise -->
-          <div class="two-col" style="align-items: stretch; gap: 20px; flex: 1;">
-            <div class="step-card" data-step="2" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; gap: 8px;">
-              <div class="step-label accent">Ejemplo 1 (Clase 4, p. 2)</div>
-              <div style="font-size: 18px; text-align:center;">
+          <!-- Steps 2 & 3: Quick idea + When to use -->
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <div class="step-card" data-step="2" style="margin: 0; padding: 16px 20px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Idea rápida (recordatorio de clase)</div>
+              <div style="font-size: 18.5px; text-align:center;">
                 $\displaystyle \lim_{(x,y)\to(0,0)} xy\sin\!\left(\frac{x^3}{y^2} + \sqrt{|y|}\right)$
               </div>
-              <div style="font-size: 16px; line-height: 1.65;">
-                Como $|\sin(\theta)| \le 1$ para todo $\theta \in \mathbb{R}$:<br />
-                $\displaystyle \left|xy\sin\!\left(\frac{x^3}{y^2} + \sqrt{|y|}\right)\right| \le |xy|$<br />
-                $\displaystyle -|xy| \;\le\; xy\sin\!\left(\frac{x^3}{y^2} + \sqrt{|y|}\right) \;\le\; |xy|$
+              <div style="font-size: 16.5px; line-height: 1.65;">
+                Como $|\sin(\theta)| \le 1$ para todo $\theta$:
+                <div style="text-align:center; margin: 6px 0; color:#1b1e68;">
+                  $\displaystyle 0 \;\le\; \left|xy\sin\!\left(\dots\right)\right| \;\le\; |xy| \;\xrightarrow{(x,y)\to(0,0)}\; 0$
+                </div>
               </div>
-              <div style="margin-top: auto; font-size: 15.5px; font-weight: 700; color: #167a44; border-top: 1px solid #dfe1f4; padding-top: 8px;">
-                Como $\lim_{(x,y)\to(0,0)} |xy| = 0 \implies$ el límite es $\mathbf{0}$.
+              <div style="font-size: 15.5px; font-weight: 700; color: #167a44; border-top: 1px solid #dfe1f4; padding-top: 8px;">
+                Sin importar cuán feo sea el argumento del seno, el límite es $\mathbf{0}$.
               </div>
             </div>
 
-            <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; gap: 8px;">
-              <div class="step-label teal">Ejercicio resuelto (Clase 4, p. 4)</div>
-              <div style="font-size: 18px; text-align:center;">
-                $\displaystyle \lim_{(x,y)\to(0,0)} \frac{x\sin^3 y}{|x| + y^2}$
-              </div>
-              <div style="font-size: 16px; line-height: 1.72;">
-                Separamos el factor positivo acotado (ya que $y^2 \ge 0$):<br />
-                $\displaystyle 0 \;\le\; \left|\frac{x\sin^3 y}{|x|+y^2}\right| \;=\; \underbrace{\frac{|x|}{|x|+y^2}}_{\le\, 1}\cdot|\sin y|^3 \;\le\; |\sin y|^3$<br />
-                Además $|\sin y| \le |y| \implies |\sin y|^3 \le |y|^3 \xrightarrow{(x,y)\to(0,0)} 0$.
-              </div>
-              <div style="margin-top: auto; font-size: 15.5px; font-weight: 700; color: #167a44; border-top: 1px solid #cfe6e6; padding-top: 8px;">
-                Por el Teorema del Sándwich, el límite vale $\mathbf{0}$.
-              </div>
+            <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 16px 20px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label teal">¿Cuándo pensar en Sándwich?</div>
+              <ul class="beamer-list" style="gap: 10px; margin: 0;">
+                <li style="font-size: 16.5px;">Cuando ya sospechas un candidato $L$ (usualmente $L = 0$) y necesitas <strong>demostrar existencia</strong>.</li>
+                <li style="font-size: 16.5px;">Cuando aparece un factor <strong>acotado</strong> ($\sin$, $\cos$, $\frac{x^2}{x^2+y^2} \le 1$) multiplicado por algo que tiende a $0$.</li>
+                <li style="font-size: 16.5px;">En <strong>polares</strong>, cuando logras acotar por una función $g(r) \to 0$ que <strong>no depende de $\theta$</strong>.</li>
+              </ul>
             </div>
           </div>
         </div>
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">2 / 14</span>
+          <span class="page-num">2 / 12</span>
         </div>
       </section>
 
@@ -152,15 +147,15 @@
            ================================================================= -->
       <section class="slide"
                data-title="Desigualdades útiles para acotar"
-               data-notes="Clase 4 (pág. 5): caja de herramientas algebraica para construir cotas del Sándwich. Mostrar en 3 pares: cotas radial/trigonométrica, cotas de seno y AM-GM, y cuadrado de suma + eliminar términos positivos del denominador.">
+               data-notes="Recordatorio rápido (Clase 4): las 6 desigualdades más usadas para armar cotas del Sándwich en ayudantía y certámenes.">
         <header class="slide-header">
           <h2>Algunas desigualdades útiles</h2>
-          <span class="header-tag">Clase 4 · Caja de herramientas</span>
+          <span class="header-tag">Clase 4 · Herramientas</span>
         </header>
 
         <div class="slide-body" style="padding: 16px 48px 46px; gap: 14px;">
           <p class="small-text" style="margin-bottom: 2px;">
-            Para acotar expresiones al aplicar el <strong>Teorema del Sándwich</strong>, recuerda estas 6 desigualdades clave:
+            Caja de herramientas para construir cotas al aplicar el <strong>Teorema del Sándwich</strong>:
           </p>
 
           <div class="ineq-grid">
@@ -219,13 +214,13 @@
           </div>
 
           <div class="ok-banner" data-step="4" style="margin-top: auto;">
-            <strong>Receta mental de acotación:</strong> busca escribir $|f(x,y) - L| = (\text{factor acotado} \le C) \cdot (\text{factor} \to 0)$. Así el Sándwich cierra en 2 líneas.
+            <strong>Truco práctico:</strong> busca separar $(\text{factor acotado} \le C) \cdot (\text{factor} \to 0)$ para cerrar el Sándwich rápido.
           </div>
         </div>
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">3 / 14</span>
+          <span class="page-num">3 / 12</span>
         </div>
       </section>
 
@@ -234,7 +229,7 @@
            ================================================================= -->
       <section class="slide"
                data-title="Límites notables en varias variables"
-               data-notes="Clase 4 (págs. 6–9): podemos reutilizar los límites notables de MAT070 definiendo una variable auxiliar u(x,y), SIEMPRE que verifiquemos que u(x,y) -> 0. Enfatizar el contraejemplo donde u = x²+y²+1 tiende a 1 (no a 0), y repasar el formulario de los 8 límites notables.">
+               data-notes="Recordatorio rápido (Clase 4): se pueden reutilizar los límites notables de MAT070 definiendo u(x,y), SIEMPRE revisando primero que u(x,y) → 0. Recordar la trampa cuando u → 1.">
         <header class="slide-header">
           <h2>Límites notables en varias variables</h2>
           <span class="header-tag">Clase 4 · Variable auxiliar</span>
@@ -245,9 +240,9 @@
             <!-- Left column: Auxiliary variable + Crucial warning -->
             <div style="display:flex; flex-direction:column; gap: 12px;">
               <div class="step-card" data-step="1" style="margin: 0; padding: 13px 16px;">
-                <div class="step-label accent">1. Variable auxiliar $u(x,y) \to 0$ (pp. 6–7)</div>
+                <div class="step-label accent">1. Variable auxiliar $u(x,y) \to 0$</div>
                 <div style="font-size: 16.5px; line-height: 1.55;">
-                  Definimos $u(x,y) = x^2 + y^2$. Como $u(x,y) \to \mathbf{0}$ cuando $(x,y) \to (0,0)$:
+                  Con $u(x,y) = x^2 + y^2$, como $u(x,y) \to \mathbf{0}$ cuando $(x,y) \to (0,0)$:
                 </div>
                 <div style="text-align:center; font-size: 17.5px; margin: 8px 0 4px;">
                   $\displaystyle \lim_{(x,y)\to(0,0)} \frac{\sin(x^2+y^2)}{x^2+y^2} = \lim_{u\to 0}\frac{\sin(u)}{u} = \mathbf{1}$
@@ -255,23 +250,22 @@
               </div>
 
               <div class="danger-banner" data-step="2" style="flex: 1; display:flex; flex-direction:column; justify-content:space-evenly; gap: 6px; padding: 14px 16px;">
-                <div style="font-weight: 700; font-size: 16.5px;">2. ¿Sirve SIEMPRE? — ¡NO! (p. 8)</div>
+                <div style="font-weight: 700; font-size: 16.5px;">2. ¡Ojo! Revisa SIEMPRE a qué tiende $u(x,y)$</div>
                 <div style="font-size: 15.5px; line-height: 1.52;">
-                  Siempre pregúntate: <strong>¿a qué tiende $u(x,y)$?</strong><br />
                   Si $u(x,y) = x^2 + y^2 + 1$, cuando $(x,y)\to(0,0)$ ocurre que $u(x,y) \to \mathbf{1} \neq 0$:
                 </div>
                 <div style="text-align:center; font-size: 14.8px; margin: 2px 0; white-space: nowrap;">
                   $\displaystyle \lim_{(x,y)\to(0,0)} \frac{\sin(x^2+y^2+1)}{x^2+y^2+1} = \lim_{u\to 1}\frac{\sin(u)}{u} = \sin(1) \neq 1$
                 </div>
                 <div style="font-size: 14.8px;">
-                  ¡Ya <strong>NO es un límite notable</strong>! (Es simplemente evaluación directa.)
+                  ¡Ya <strong>NO es límite notable</strong>! (Es evaluación directa.)
                 </div>
               </div>
             </div>
 
-            <!-- Right column: Table of 8 useful notable limits (p. 9) -->
+            <!-- Right column: Table of 8 useful notable limits -->
             <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 14px 16px; display:flex; flex-direction:column; gap: 10px;">
-              <div class="step-label teal">3. Límites notables útiles de MAT070 (p. 9)</div>
+              <div class="step-label teal">3. Formulario rápido (MAT070)</div>
               <div class="notable-grid" style="flex: 1; align-content: space-evenly;">
                 <div class="notable-item">$\displaystyle \lim_{x\to 0}\frac{\sin(x)}{x} = 1$</div>
                 <div class="notable-item teal-left">$\displaystyle \lim_{x\to 0}\frac{e^{kx}-1}{x} = k$</div>
@@ -283,7 +277,7 @@
                 <div class="notable-item teal-left">$\displaystyle \lim_{x\to 0}\frac{a^{kx}-1}{x} = k\ln(a)$</div>
               </div>
               <div style="font-size: 14px; color: #365757; text-align:center;">
-                Reemplaza $x$ por cualquier expresión $u(x,y)$ que cumpla $u(x,y) \to 0$.
+                Reemplaza $x$ por cualquier $u(x,y)$ que cumpla $u(x,y) \to 0$.
               </div>
             </div>
           </div>
@@ -291,165 +285,83 @@
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">4 / 14</span>
+          <span class="page-num">4 / 12</span>
         </div>
       </section>
 
       <!-- =================================================================
-           SLIDE 5: EJERCICIOS RESUELTOS — LÍMITES NOTABLES (Clase 4 pp. 10–11)
-           ================================================================= -->
-      <section class="slide"
-               data-title="Ejercicios: Límites notables"
-               data-notes="Clase 4 (págs. 10–11): desarrollo completo de los dos ejercicios de pizarra. En el primero completamos el cuadrado (xy)² multiplicando y dividiendo por y; en el segundo combinamos la cota x²/(x²+y²) ≤ 1 con ln(x+1) → 0 (o notable ln(x+1)/x → 1).">
-        <header class="slide-header">
-          <h2>Ejercicios resueltos: Límites notables</h2>
-          <span class="header-tag">Clase 4 · Desarrollo</span>
-        </header>
-
-        <div class="slide-body" style="padding: 16px 48px 46px;">
-          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
-            <!-- Exercise 1 (p. 10) -->
-            <div style="display:flex; flex-direction:column; gap: 10px;">
-              <div class="step-card" data-step="1" style="margin: 0; padding: 13px 16px;">
-                <div class="step-label accent">Ejercicio 1 (Clase 4, p. 10)</div>
-                <div style="font-size: 19px; text-align:center; margin: 6px 0;">
-                  $\displaystyle L_1 = \lim_{(x,y)\to(0,0)} \frac{1 - \cos(xy)}{x^2 y \sin y}$
-                </div>
-                <div style="font-size: 15.5px; color: #373c54; margin-top: 6px;">
-                  <strong>Idea:</strong> completar $(xy)^2 = x^2 y^2$ en el denominador multiplicando y dividiendo por $y$:
-                </div>
-                <div style="font-size: 17px; text-align:center; margin-top: 6px;">
-                  $\displaystyle \frac{1 - \cos(xy)}{x^2 y \sin y} = \frac{1 - \cos(xy)}{(xy)^2} \cdot \frac{y}{\sin y}$
-                </div>
-              </div>
-
-              <div class="step-card step-result" data-step="2" style="margin: 0; padding: 13px 16px; flex: 1; display:flex; flex-direction:column; justify-content:center; gap: 8px;">
-                <div style="font-size: 16px; line-height: 1.7;">
-                  • Con $u = xy \to 0$: $\;\displaystyle\lim_{u\to 0}\frac{1-\cos u}{u^2} = \frac{1}{2}$<br />
-                  • Cuando $y \to 0$: $\;\displaystyle\lim_{y\to 0}\frac{y}{\sin y} = 1$
-                </div>
-                <div style="font-size: 18px; font-weight: 700; color: #167a44; text-align:center; border-top: 1px solid #c9caee; padding-top: 8px;">
-                  $\displaystyle L_1 = \frac{1}{2} \cdot 1 = \frac{1}{2}$
-                </div>
-              </div>
-            </div>
-
-            <!-- Exercise 2 (p. 11) -->
-            <div style="display:flex; flex-direction:column; gap: 10px;">
-              <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 13px 16px;">
-                <div class="step-label teal">Ejercicio 2 (Clase 4, p. 11)</div>
-                <div style="font-size: 19px; text-align:center; margin: 6px 0;">
-                  $\displaystyle L_2 = \lim_{(x,y)\to(0,0)} \frac{x^2 \ln(x+1)}{x^2 + y^2}$
-                </div>
-                <div style="font-size: 15.5px; color: #2b4a4a; margin-top: 6px;">
-                  <strong>Forma directa (Sándwich):</strong> como $y^2 \ge 0$, tenemos $0 \le \dfrac{x^2}{x^2+y^2} \le 1$:
-                </div>
-                <div style="font-size: 16.5px; text-align:center; margin-top: 6px;">
-                  $\displaystyle 0 \le \left|\frac{x^2\ln(x+1)}{x^2+y^2}\right| = \frac{x^2}{x^2+y^2}\,|\ln(x+1)| \le |\ln(x+1)|$
-                </div>
-              </div>
-
-              <div class="ok-banner" data-step="4" style="flex: 1; display:flex; flex-direction:column; justify-content:center; gap: 7px;">
-                <div style="font-size: 15.5px; line-height: 1.55;">
-                  • Como $\lim_{(x,y)\to(0,0)} |\ln(x+1)| = \ln(1) = 0$, por Sándwich $\mathbf{L_2 = 0}$.<br />
-                  • <em>Con límite notable ($x\neq 0$):</em>
-                  $\;\dfrac{x^3}{x^2+y^2}\cdot\dfrac{\ln(x+1)}{x} \to 0 \cdot 1 = \mathbf{0}$ (ya que $\left|\frac{x^3}{x^2+y^2}\right|\le|x|\to 0$).
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="slide-footer">
-          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">5 / 14</span>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           SLIDE 6: TRASLACIÓN AL ORIGEN (Clase 4 pp. 12–14)
+           SLIDE 5: TRASLACIÓN AL ORIGEN (Clase 4 pp. 12–13 · Recordatorio)
            ================================================================= -->
       <section class="slide"
                data-title="Traslación al origen (cambio de variables)"
-               data-notes="Clase 4 (págs. 12–14): cuando el punto límite (a,b) no es el origen, hacemos el cambio u = x - a, v = y - b para trasladarlo a (0,0) y así poder usar polares, Sándwich o límites notables. Mostrar el diagrama de traslación, el ejemplo hacia (1,1) y el ejercicio de pizarra hacia (π,0).">
+               data-notes="Recordatorio rápido (Clase 4): cuando el límite no es en (0,0) sino en (a,b), hacemos el cambio u = x - a, v = y - b para llevar el problema al origen y poder aplicar polares, trayectorias o notables.">
         <header class="slide-header">
           <h2>Traslación al origen (Cambio de variables)</h2>
           <span class="header-tag">Clase 4 · $(a,b) \to (0,0)$</span>
         </header>
 
-        <div class="slide-body" style="padding: 15px 46px 46px;">
+        <div class="slide-body" style="padding: 16px 48px 46px; gap: 14px;">
+          <!-- Step 1: Change of variables -->
+          <div class="beamer-block" data-step="1" style="margin: 0; padding: 12px 20px;">
+            <div class="beamer-block-title">Cuando $(x,y) \to (a,b) \neq (0,0)$</div>
+            <div style="font-size: 18px; line-height: 1.5; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: 12px;">
+              <span>Definimos el cambio de variables:</span>
+              <span style="font-size: 19px; color: var(--beamer-structure); font-weight: 700;">
+                $\begin{cases} u = x - a \\ v = y - b \end{cases} \implies (u,v) \to (0,0)$
+              </span>
+            </div>
+          </div>
+
+          <!-- Step 2: Visual diagram + Quick example & why it helps -->
           <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
-            <!-- Left column: Translation diagram + Class Example (1,1) -->
-            <div style="display:flex; flex-direction:column; gap: 10px;">
-              <div class="beamer-block" data-step="1" style="margin: 0; padding: 11px 16px;">
-                <div class="beamer-block-title">Cambio de variables para $(x,y) \to (a,b)$</div>
-                <div style="font-size: 16.5px; line-height: 1.48;">
-                  Definimos $\begin{cases} u = x - a \\ v = y - b \end{cases} \implies (u,v) \to (0,0)$ cuando $(x,y) \to (a,b)$.
-                </div>
-              </div>
+            <!-- Translation SVG matching Clase 4 p. 13 -->
+            <div data-step="2" style="background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap: 8px;">
+              <svg viewBox="0 0 460 185" width="450" height="180" aria-label="Traslación de (a,b) al origen (0,0)">
+                <!-- Left axes (x,y) -->
+                <line x1="22" y1="124" x2="178" y2="124" stroke="#181a24" stroke-width="2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <line x1="78" y1="170" x2="78" y2="26" stroke="#181a24" stroke-width="2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <text x="186" y="130" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#14161f">x</text>
+                <text x="78" y="18" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#14161f">y</text>
+                <!-- Point (a,b) -->
+                <line x1="78" y1="66" x2="132" y2="66" stroke="#181a24" stroke-width="1.5" stroke-dasharray="5 4" />
+                <line x1="132" y1="66" x2="132" y2="124" stroke="#181a24" stroke-width="1.5" stroke-dasharray="5 4" />
+                <circle cx="132" cy="66" r="5.2" fill="#181a24" />
+                <text x="142" y="62" font-family="STIX Two Text, serif" font-style="italic" font-size="17" fill="#14161f">(a, b)</text>
 
-              <!-- Translation SVG matching Clase 4 p. 13 -->
-              <div data-step="2" style="background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 10px 12px; display:flex; flex-direction:column; align-items:center; gap: 8px; flex: 1; justify-content: center;">
-                <svg viewBox="0 0 460 175" width="440" height="168" aria-label="Traslación de (a,b) al origen (0,0)">
-                  <!-- Left axes (x,y) -->
-                  <line x1="22" y1="118" x2="178" y2="118" stroke="#181a24" stroke-width="2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
-                  <line x1="78" y1="164" x2="78" y2="24" stroke="#181a24" stroke-width="2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
-                  <text x="186" y="124" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#14161f">x</text>
-                  <text x="78" y="16" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#14161f">y</text>
-                  <!-- Point (a,b) -->
-                  <line x1="78" y1="62" x2="132" y2="62" stroke="#181a24" stroke-width="1.5" stroke-dasharray="5 4" />
-                  <line x1="132" y1="62" x2="132" y2="118" stroke="#181a24" stroke-width="1.5" stroke-dasharray="5 4" />
-                  <circle cx="132" cy="62" r="5" fill="#181a24" />
-                  <text x="142" y="58" font-family="STIX Two Text, serif" font-style="italic" font-size="17" fill="#14161f">(a, b)</text>
+                <!-- Curved dashed translation arrow -->
+                <path d="M 192 84 Q 232 56 272 84" fill="none" stroke="#3333b3" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr-blue)" />
+                <text x="232" y="51" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="16" fill="#3333b3">u = x − a</text>
+                <text x="232" y="102" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="16" fill="#3333b3">v = y − b</text>
 
-                  <!-- Curved dashed translation arrow -->
-                  <path d="M 192 78 Q 232 52 272 78" fill="none" stroke="#3333b3" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr-blue)" />
-                  <text x="232" y="47" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="16" fill="#3333b3">u = x − a</text>
-                  <text x="232" y="96" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="16" fill="#3333b3">v = y − b</text>
-
-                  <!-- Right axes (u,v) in crimson -->
-                  <line x1="286" y1="112" x2="432" y2="112" stroke="#b81d24" stroke-width="2" marker-start="url(#arr-red)" marker-end="url(#arr-red)" />
-                  <line x1="358" y1="164" x2="358" y2="24" stroke="#b81d24" stroke-width="2" marker-start="url(#arr-red)" marker-end="url(#arr-red)" />
-                  <text x="440" y="118" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#b81d24">u</text>
-                  <text x="358" y="16" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#b81d24">v</text>
-                  <circle cx="358" cy="112" r="5.5" fill="#b81d24" stroke="#181a24" stroke-width="1.2" />
-                  <text x="368" y="102" font-family="STIX Two Text, serif" font-size="16" fill="#b81d24">(0, 0)</text>
-                </svg>
-
-                <div style="width: 100%; background:#fff; border:1px solid #e4e6f2; border-radius:7px; padding: 8px 12px; font-size: 15px; text-align:center;">
-                  <strong>Ej. (pp. 12–13):</strong>
-                  $\;\displaystyle\lim_{(x,y)\to(1,1)}\frac{\sin((x-1)^2+(y-1)^2)}{(x-1)^2+(y-1)^2}
-                  = \lim_{(u,v)\to(0,0)}\frac{\sin(u^2+v^2)}{u^2+v^2} = \mathbf{1}$
-                </div>
+                <!-- Right axes (u,v) in crimson -->
+                <line x1="286" y1="118" x2="432" y2="118" stroke="#b81d24" stroke-width="2" marker-start="url(#arr-red)" marker-end="url(#arr-red)" />
+                <line x1="358" y1="170" x2="358" y2="26" stroke="#b81d24" stroke-width="2" marker-start="url(#arr-red)" marker-end="url(#arr-red)" />
+                <text x="440" y="124" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#b81d24">u</text>
+                <text x="358" y="18" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#b81d24">v</text>
+                <circle cx="358" cy="118" r="5.5" fill="#b81d24" stroke="#181a24" stroke-width="1.2" />
+                <text x="368" y="108" font-family="STIX Two Text, serif" font-size="16" fill="#b81d24">(0, 0)</text>
+              </svg>
+              <div style="font-size: 14.8px; color: #474d66; text-align:center;">
+                Reemplaza $x = u + a$ e $y = v + b$ para centrar el límite en el origen.
               </div>
             </div>
 
-            <!-- Right column: Worked Blackboard Exercise (p. 14) -->
-            <div style="display:flex; flex-direction:column; gap: 10px;">
+            <!-- Right: Quick reminder example + Why use it -->
+            <div style="display:flex; flex-direction:column; gap: 12px;">
               <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 14px 18px;">
-                <div class="step-label teal">Ejercicio resuelto (Clase 4, p. 14)</div>
-                <div style="font-size: 19px; text-align:center; margin: 6px 0;">
-                  $\displaystyle L = \lim_{(x,y)\to(\pi, 0)} \frac{xy - \pi y}{\sqrt{(x-\pi)^2 + y^2}}$
+                <div class="step-label teal">Idea rápida (recordatorio)</div>
+                <div style="font-size: 16.5px; text-align:center; margin: 6px 0;">
+                  $\displaystyle \lim_{(x,y)\to(1,1)}\frac{\sin((x-1)^2+(y-1)^2)}{(x-1)^2+(y-1)^2}$
                 </div>
-                <div style="font-size: 15.8px; line-height: 1.6; margin-top: 6px;">
-                  1) Factorizamos el numerador: $\;xy - \pi y = y(x - \pi)$.<br />
-                  2) Trasladamos al origen con $\;u = x - \pi,\;\; v = y\;$ ($(u,v) \to (0,0)$):
-                </div>
-                <div style="font-size: 17.5px; text-align:center; margin-top: 6px;">
-                  $\displaystyle L = \lim_{(u,v)\to(0,0)} \frac{u\,v}{\sqrt{u^2 + v^2}}$
+                <div style="font-size: 16px; text-align:center; color:#005555;">
+                  $\displaystyle \xrightarrow[\,v=y-1\,]{\,u=x-1\,} \lim_{(u,v)\to(0,0)}\frac{\sin(u^2+v^2)}{u^2+v^2} = \mathbf{1}$
                 </div>
               </div>
 
-              <div class="step-card step-result" data-step="4" style="margin: 0; padding: 14px 18px; flex: 1; display:flex; flex-direction:column; justify-content:center; gap: 8px;">
-                <div class="step-label accent">3) Acotación por Sándwich (cota radial)</div>
-                <div style="font-size: 16px; line-height: 1.65;">
-                  Usando $|u| \le \sqrt{u^2+v^2} \implies \dfrac{|u|}{\sqrt{u^2+v^2}} \le 1$:
-                </div>
-                <div style="font-size: 17.5px; text-align:center; color: #1b1e68;">
-                  $\displaystyle 0 \;\le\; \left|\frac{uv}{\sqrt{u^2+v^2}}\right| \;=\; \frac{|u|}{\sqrt{u^2+v^2}}\cdot |v| \;\le\; |v| \;\xrightarrow{(u,v)\to(0,0)}\; 0$
-                </div>
-                <div style="font-size: 16px; font-weight: 700; color: #167a44; text-align:center; border-top: 1px solid #c9caee; padding-top: 6px;">
-                  Por el Teorema del Sándwich, $\;L = \mathbf{0}$.
+              <div class="ok-banner" data-step="4" style="flex: 1; display:flex; align-items:center; padding: 14px 18px;">
+                <div style="font-size: 15.8px; line-height: 1.55;">
+                  <strong>¿Por qué conviene trasladar primero?</strong><br />
+                  Una vez en $(u,v) \to (0,0)$, puedes aplicar directamente <strong>polares</strong> ($u=r\cos\theta$, $v=r\sin\theta$), <strong>trayectorias</strong> ($v=mu$) o <strong>Sándwich</strong> sin cometer errores de signos.
                 </div>
               </div>
             </div>
@@ -458,16 +370,16 @@
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">6 / 14</span>
+          <span class="page-num">5 / 12</span>
         </div>
       </section>
 
       <!-- =================================================================
-           SLIDE 7: MOTIVACIÓN DE LA CONTINUIDAD (Clase 5 pp. 2–4)
+           SLIDE 6: MOTIVACIÓN DE LA CONTINUIDAD (Clase 5 pp. 2–4)
            ================================================================= -->
       <section class="slide"
                data-title="Continuidad: motivación de 1D a ℝ²"
-               data-notes="Clase 5 (págs. 2–4): antes de definir diferenciabilidad en varias variables, estudiamos continuidad porque en 1D ser diferenciable exige ser continua. Recordar los 3 casos clásicos donde falla la continuidad en x = a.">
+               data-notes="Recordatorio rápido (Clase 5): estudiamos continuidad porque es condición necesaria para diferenciabilidad. Recordar los 3 motivos clásicos de discontinuidad: sin f(a), sin límite, o límite ≠ f(a).">
         <header class="slide-header">
           <h2>Continuidad: de MAT070 a campos escalares</h2>
           <span class="header-tag">Clase 5 · Motivación</span>
@@ -477,26 +389,23 @@
           <!-- Step 1: Motivation -->
           <div class="beamer-block" data-step="1" style="margin: 0; padding: 11px 18px;">
             <div style="font-size: 18px; line-height: 1.48;">
-              Nuestro objetivo es definir <strong>diferenciabilidad</strong>. En <span class="muted-code">MAT070</span>, una condición <strong>necesaria</strong> es la continuidad:
+              Nuestro objetivo es la <strong>diferenciabilidad</strong>. En <span class="muted-code">MAT070</span>, una condición <strong>necesaria</strong> es la continuidad:
               <span style="display:inline-block; margin-left: 8px; color: var(--beamer-structure); font-weight: 700;">
                 $f\text{ diferenciable en } a \implies f\text{ continua en } a \iff \lim_{x\to a} f(x) = f(a)$
               </span>
             </div>
           </div>
 
-          <!-- Step 2: Three 1D discontinuity cases (SVG matching Clase 5 p. 4) -->
+          <!-- Step 2: Three 1D discontinuity cases -->
           <div class="three-col" data-step="2" style="flex: 1; align-items: stretch;">
-            <!-- Case 1: f(a) does not exist -->
+            <!-- Case 1 -->
             <div class="traj-card" style="justify-content: space-between; padding: 12px 14px;">
               <h4 style="font-style:normal; font-family:inherit; font-size: 16.5px; color: #8c2a0b;">1. No existe $f(a)$</h4>
               <svg viewBox="0 0 220 155" width="215" height="150" aria-label="Discontinuidad caso 1: no existe f(a)">
-                <!-- Axes -->
                 <line x1="18" y1="132" x2="205" y2="132" stroke="#3a3d4d" stroke-width="1.6" />
                 <line x1="24" y1="138" x2="24" y2="14" stroke="#3a3d4d" stroke-width="1.6" />
-                <!-- Dashed guide at a -->
                 <line x1="108" y1="132" x2="108" y2="78" stroke="#666" stroke-width="1.3" stroke-dasharray="4 4" />
                 <text x="108" y="148" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="16" fill="#14161f">a</text>
-                <!-- Smooth curve with hole at (108, 72) -->
                 <path d="M 28 130 Q 74 122 103 78" fill="none" stroke="#4f1d7a" stroke-width="2.8" />
                 <path d="M 113 67 Q 146 32 182 14" fill="none" stroke="#4f1d7a" stroke-width="2.8" />
                 <circle cx="108" cy="72" r="5" fill="#ffffff" stroke="#4f1d7a" stroke-width="2.2" />
@@ -508,7 +417,7 @@
               </div>
             </div>
 
-            <!-- Case 2: Limit does not exist (jump) -->
+            <!-- Case 2 -->
             <div class="traj-card traj-teal" style="justify-content: space-between; padding: 12px 14px;">
               <h4 style="font-style:normal; font-family:inherit; font-size: 16.5px; color: #8c2a0b;">2. No existe $\lim_{x\to a} f(x)$</h4>
               <svg viewBox="0 0 220 155" width="215" height="150" aria-label="Discontinuidad caso 2: salto">
@@ -516,14 +425,11 @@
                 <line x1="24" y1="138" x2="24" y2="14" stroke="#3a3d4d" stroke-width="1.6" />
                 <line x1="108" y1="132" x2="108" y2="48" stroke="#666" stroke-width="1.3" stroke-dasharray="4 4" />
                 <text x="108" y="148" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="16" fill="#14161f">a</text>
-                <!-- Left branch up to (108, 86) -->
                 <path d="M 28 130 Q 76 122 108 86" fill="none" stroke="#4f1d7a" stroke-width="2.8" />
                 <circle cx="108" cy="86" r="4.8" fill="#14161f" />
                 <text x="116" y="92" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#b81d24">f(a)</text>
-                <!-- Right branch higher at y=44 -->
                 <line x1="113" y1="44" x2="196" y2="44" stroke="#4f1d7a" stroke-width="2.8" />
                 <circle cx="108" cy="44" r="4.8" fill="#ffffff" stroke="#4f1d7a" stroke-width="2.2" />
-                <!-- Approach arrows -->
                 <line x1="152" y1="34" x2="118" y2="34" stroke="#b81d24" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arr-red)" />
                 <line x1="76" y1="108" x2="99" y2="92" stroke="#b81d24" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arr-red)" />
                 <text x="180" y="64" font-family="STIX Two Text, serif" font-style="italic" font-size="17" fill="#4f1d7a">f</text>
@@ -533,7 +439,7 @@
               </div>
             </div>
 
-            <!-- Case 3: Limit != f(a) -->
+            <!-- Case 3 -->
             <div class="traj-card traj-red" style="justify-content: space-between; padding: 12px 14px;">
               <h4 style="font-style:normal; font-family:inherit; font-size: 16.5px; color: #8c2a0b;">3. $\lim_{x\to a} f(x) \neq f(a)$</h4>
               <svg viewBox="0 0 220 155" width="215" height="150" aria-label="Discontinuidad caso 3: punto desplazado">
@@ -541,11 +447,9 @@
                 <line x1="24" y1="138" x2="24" y2="14" stroke="#3a3d4d" stroke-width="1.6" />
                 <line x1="108" y1="132" x2="108" y2="54" stroke="#666" stroke-width="1.3" stroke-dasharray="4 4" />
                 <text x="108" y="148" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="16" fill="#14161f">a</text>
-                <!-- Continuous curve with hole at (108, 48) -->
                 <path d="M 28 110 Q 74 104 104 52" fill="none" stroke="#4f1d7a" stroke-width="2.8" />
                 <line x1="113" y1="48" x2="196" y2="48" stroke="#4f1d7a" stroke-width="2.8" />
                 <circle cx="108" cy="48" r="5" fill="#ffffff" stroke="#4f1d7a" stroke-width="2.2" />
-                <!-- Displaced dot f(a) below -->
                 <circle cx="108" cy="92" r="5" fill="#b81d24" />
                 <text x="118" y="96" font-family="STIX Two Text, serif" font-style="italic" font-size="14.5" fill="#b81d24">f(a)</text>
                 <text x="108" y="34" text-anchor="middle" font-family="STIX Two Text, serif" font-size="13.5" fill="#3333b3">L</text>
@@ -565,16 +469,16 @@
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">7 / 14</span>
+          <span class="page-num">6 / 12</span>
         </div>
       </section>
 
       <!-- =================================================================
-           SLIDE 8: CONTINUIDAD EN UN PUNTO EN R² (INTERACTIVO 3D — Clase 5 pp. 5–7)
+           SLIDE 7: CONTINUIDAD EN UN PUNTO EN R² (INTERACTIVO 3D — Clase 5 pp. 5–7)
            ================================================================= -->
       <section class="slide"
                data-title="Continuidad en un punto (Interactivo 3D)"
-               data-notes="Clase 5 (págs. 5–7): usa la palanca k = f(0,0) en tu teléfono! Primero muéstralo en k = 0.40 (punto flotando sobre el agujero → discontinua). Luego deslízalo hasta k = 0.00 para ver cómo el punto tapa el agujero y cumple lim f(x,y) = f(0,0) = 0.">
+               data-notes="Clase 5 (Interactivo): mueve la palanca k = f(0,0) desde tu teléfono! Con k = 0.40 el punto flota sobre el agujero (discontinua); al bajarlo a k = 0.00 tapa el agujero y cumple lim f(x,y) = f(0,0).">
         <header class="slide-header">
           <h2>Continuidad en un punto en $\mathbb{R}^2$</h2>
           <span class="header-tag">Clase 5 · Interactivo</span>
@@ -582,7 +486,7 @@
 
         <div class="slide-body" style="padding: 14px 44px 44px; gap: 10px;">
           <div class="two-col" style="grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; gap: 20px; flex: 1;">
-            <!-- Left column: Interactive 3D Canvas of z = x y^2 / (x^2 + y^2) -->
+            <!-- Left column: Interactive 3D Canvas -->
             <div style="display:flex; flex-direction:column; align-items:center; gap: 4px;">
               <canvas id="continuity-surface-3d" aria-label="Superficie 3D interactiva z = x y² / (x² + y²)"></canvas>
               <div style="font-family:'STIX Two Text', Georgia, serif; font-style:italic; font-size: 15px; color: #454a60;">
@@ -593,19 +497,19 @@
             <!-- Right column: Step-by-step formalization -->
             <div style="display:flex; flex-direction:column; gap: 11px;">
               <div class="step-card" data-step="1" style="margin: 0; padding: 12px 16px;">
-                <div class="step-label accent">Reparar el agujero en $(0,0)$ (pp. 5–6)</div>
+                <div class="step-label accent">Reparar el agujero en $(0,0)$</div>
                 <div style="font-size: 16.5px; text-align:center; margin: 5px 0;">
                   $f(x,y) = \begin{cases} \dfrac{xy^2}{x^2+y^2}, & \text{si } (x,y)\neq(0,0) \\[6pt] {\color{#b81d24}k}, & \text{si } (x,y)=(0,0) \end{cases}$
                 </div>
                 <div style="font-size: 15px; color: #363c54; line-height: 1.45;">
-                  Como $\left|\frac{xy^2}{x^2+y^2}\right| \le |x| \to 0$, el límite es $\mathbf{0}$. Solo eligiendo $k = \mathbf{0}$ se rellena el agujero.
+                  Como $\lim_{(x,y)\to(0,0)} \frac{xy^2}{x^2+y^2} = \mathbf{0}$, solo eligiendo $k = \mathbf{0}$ se rellena el agujero.
                 </div>
               </div>
 
               <div class="step-card step-result" data-step="2" style="margin: 0; padding: 12px 16px;">
-                <div class="theorem-title-green" style="font-size: 16px;">Teorema (Continuidad en un punto, p. 7)</div>
+                <div class="theorem-title-green" style="font-size: 16px;">Teorema (Continuidad en un punto)</div>
                 <div style="font-size: 15.5px; margin-bottom: 6px;">
-                  Decimos que $f$ es <strong>continua</strong> en $(x,y) = (a,b)$ si:
+                  $f$ es <strong>continua</strong> en $(x,y) = (a,b)$ si y solo si:
                 </div>
                 <div style="background:#fff; border: 2px solid #222; padding: 7px 14px; text-align:center; font-size: 19px; border-radius: 2px;">
                   $\displaystyle \lim_{(x,y)\to(a,b)} f(x,y) = f(a,b)$
@@ -632,169 +536,67 @@
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">8 / 14</span>
+          <span class="page-num">7 / 12</span>
         </div>
       </section>
 
       <!-- =================================================================
-           SLIDE 9: EJERCICIOS DE CONTINUIDAD EN (0,0) (Clase 5 pp. 8–9)
+           SLIDE 8: ÁLGEBRA DE FUNCIONES CONTINUAS Y ESTRATEGIA GLOBAL (Clase 5 pp. 10–12)
            ================================================================= -->
       <section class="slide"
-               data-title="Ejercicios: Continuidad en (0,0)"
-               data-notes="Clase 5 (págs. 8–9): dos ejercicios clásicos de pizarra. En el 1º, notar el exponente: xy²/(x⁴+y²) SÍ es continua (a diferencia de x²y/(x⁴+y²) de Clase 3). En el 2º, la región parabólica U = {|y| < x²} fuerza |y|/|x| < |x| → 0, ¡así que la función SÍ es continua en (0,0)!">
-        <header class="slide-header">
-          <h2>Ejercicios resueltos: Continuidad en $(0,0)$</h2>
-          <span class="header-tag">Clase 5 · Desarrollo</span>
-        </header>
-
-        <div class="slide-body" style="padding: 15px 46px 46px;">
-          <div class="two-col" style="align-items: stretch; gap: 20px; flex: 1;">
-            <!-- Left: Exercise 1 (p. 8) -->
-            <div style="display:flex; flex-direction:column; gap: 10px;">
-              <div class="step-card" data-step="1" style="margin: 0; padding: 12px 16px;">
-                <div class="step-label accent">Ejercicio 1 (Clase 5, p. 8)</div>
-                <div style="font-size: 17px; text-align:center; margin: 5px 0;">
-                  $f(x,y) = \begin{cases} \dfrac{x y^2}{x^4 + y^2}, & \text{si } (x,y)\neq(0,0) \\[6pt] 0, & \text{si } (x,y)=(0,0) \end{cases}$
-                </div>
-                <div style="font-size: 14.8px; color: #4b5066;">
-                  <strong>Demuestre que $f$ es continua en $(0,0)$.</strong><br />
-                  <em>(Contraste con Clase 3: aquí el cuadrado está en $y$, no en $x$.)</em>
-                </div>
-              </div>
-
-              <div class="step-card step-result" data-step="2" style="margin: 0; padding: 13px 16px; flex: 1; display:flex; flex-direction:column; justify-content:space-evenly; gap: 6px;">
-                <div style="font-size: 15.8px; line-height: 1.55;">
-                  Sabemos $f(0,0) = 0$. Para $(x,y) \neq (0,0)$, como $x^4 \ge 0$:
-                </div>
-                <div style="font-size: 16.5px; text-align:center; color: #1b1e68; line-height: 1.75;">
-                  <div>$\displaystyle 0 \le \left|\frac{xy^2}{x^4+y^2}\right| = |x|\cdot\underbrace{\frac{y^2}{x^4+y^2}}_{\le\, 1} \le |x|$</div>
-                  <div style="font-size: 15.8px; margin-top: 2px;">y $\;\displaystyle \lim_{(x,y)\to(0,0)} |x| = 0$</div>
-                </div>
-                <div style="font-size: 15.5px; font-weight: 700; color: #167a44; border-top: 1px solid #c9caee; padding-top: 7px;">
-                  Por Sándwich: $\lim_{(x,y)\to(0,0)} f(x,y) = 0 = f(0,0) \implies$ <strong>¡Continua!</strong>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right: Exercise 2 (p. 9) -->
-            <div style="display:flex; flex-direction:column; gap: 10px;">
-              <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 11px 14px;">
-                <div class="step-label teal">Ejercicio 2 (Clase 5, p. 9) — ¡Trampa clásica!</div>
-                <div style="display:flex; align-items:center; gap: 10px; margin-top: 4px;">
-                  <div style="flex: 1; font-size: 14.8px; line-height: 1.48;">
-                    <div style="margin-bottom: 5px;">$U = \{(x,y)\in\mathbb{R}^2 : |y| < x^2\}$</div>
-                    <div style="white-space: nowrap;">
-                      $f(x,y) = \begin{cases} \dfrac{xy}{x^2+y^2}, & (x,y)\in U \\[5pt] 0, & (x,y)\notin U \end{cases}$
-                    </div>
-                  </div>
-                  <!-- Mini SVG of parabolic region U = {|y| < x^2} -->
-                  <svg viewBox="0 0 156 112" width="132" height="96" aria-label="Región parabólica U: |y| < x²" style="flex-shrink:0; background:#fff; border:1px solid #d2e7e7; border-radius:7px;">
-                    <!-- Shaded parabolic horns U -->
-                    <path d="M 78 56 Q 106 55 144 18 L 144 94 Q 106 57 78 56 Z" fill="rgba(0, 119, 119, 0.20)" />
-                    <path d="M 78 56 Q 50 55 12 18 L 12 94 Q 50 57 78 56 Z" fill="rgba(0, 119, 119, 0.20)" />
-                    <!-- Axes -->
-                    <line x1="10" y1="56" x2="146" y2="56" stroke="#181a24" stroke-width="1.3" marker-end="url(#arr-black)" />
-                    <line x1="78" y1="104" x2="78" y2="10" stroke="#181a24" stroke-width="1.3" marker-end="url(#arr-black)" />
-                    <!-- Dashed parabolas y = ±x^2 -->
-                    <path d="M 12 18 Q 50 55 78 56 Q 106 55 144 18" fill="none" stroke="#007777" stroke-width="1.8" stroke-dasharray="4 3" />
-                    <path d="M 12 94 Q 50 57 78 56 Q 106 57 144 94" fill="none" stroke="#007777" stroke-width="1.8" stroke-dasharray="4 3" />
-                    <circle cx="78" cy="56" r="3.4" fill="#fff" stroke="#b81d24" stroke-width="1.6" />
-                    <text x="122" y="51" font-family="STIX Two Text, serif" font-weight="700" font-size="13.5" fill="#006666">U</text>
-                    <text x="26" y="51" font-family="STIX Two Text, serif" font-weight="700" font-size="13.5" fill="#006666">U</text>
-                    <text x="115" y="20" font-family="STIX Two Text, serif" font-size="11.5" fill="#006666">y=x²</text>
-                  </svg>
-                </div>
-              </div>
-
-              <div class="ok-banner" data-step="4" style="flex: 1; display:flex; flex-direction:column; justify-content:center; gap: 6px; padding: 12px 15px;">
-                <div style="font-size: 15.2px; line-height: 1.55;">
-                  • $(0,0) \notin U$ (pues $0 \not< 0$) $\implies f(0,0) = 0$.<br />
-                  • Si $(x,y) \in U$, entonces $|y| < x^2$ (y $x\neq 0$), luego:
-                </div>
-                <div style="font-size: 16.2px; text-align:center;">
-                  $\displaystyle |f(x,y)| = \frac{|x|\,|y|}{x^2+y^2} \le \frac{|x|\,|y|}{x^2} = \frac{|y|}{|x|} < \frac{x^2}{|x|} = |x|$
-                </div>
-                <div style="font-size: 15px; line-height: 1.45;">
-                  • Si $(x,y)\notin U$, $|f(x,y)| = 0 \le |x|$. Así $0 \le |f(x,y)| \le |x| \to 0 \implies$ <strong>¡SÍ es continua en $(0,0)$!</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="slide-footer">
-          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">9 / 14</span>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           SLIDE 10: ÁLGEBRA DE FUNCIONES CONTINUAS Y CONTINUIDAD GLOBAL (Clase 5 pp. 10–13)
-           ================================================================= -->
-      <section class="slide"
-               data-title="Álgebra de continuas y continuidad en ℝ²"
-               data-notes="Clase 5 (págs. 10–13): para demostrar continuidad en todo R² no calculamos infinitos límites; usamos el Álgebra de funciones continuas fuera del punto conflictivo y solo calculamos el límite en el punto donde se parte la función (modelo exacto de certamen).">
+               data-title="Álgebra de continuas y estrategia global"
+               data-notes="Recordatorio clave para ayudantía (Clase 5): para probar continuidad en todo R² no se calculan infinitos límites; se separa en 2 partes: (1) fuera del punto conflictivo por álgebra de continuas, y (2) en el punto conflictivo calculando el límite.">
         <header class="slide-header">
           <h2>Álgebra de funciones continuas y continuidad en $\mathbb{R}^2$</h2>
-          <span class="header-tag">Clase 5 · Continuidad global</span>
+          <span class="header-tag">Clase 5 · Estrategia global</span>
         </header>
 
-        <div class="slide-body" style="padding: 15px 46px 46px;">
-          <div class="two-col" style="grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); align-items: stretch; gap: 20px; flex: 1;">
+        <div class="slide-body" style="padding: 16px 46px 46px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); align-items: stretch; gap: 22px; flex: 1;">
             <!-- Left column: Theorem + Basic continuous building blocks -->
-            <div style="display:flex; flex-direction:column; gap: 11px;">
-              <div class="step-card" data-step="1" style="margin: 0; padding: 12px 16px;">
-                <div class="theorem-title-green" style="font-size: 16px;">Teorema (Álgebra de continuas, p. 11)</div>
-                <div style="font-size: 15px; margin-bottom: 5px;">
+            <div style="display:flex; flex-direction:column; gap: 12px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 14px 18px;">
+                <div class="theorem-title-green" style="font-size: 16.5px;">Álgebra de funciones continuas</div>
+                <div style="font-size: 15.5px; margin-bottom: 6px;">
                   Si $f, g : U \subseteq \mathbb{R}^2 \to \mathbb{R}$ son continuas en $(a,b)$, también lo son:
                 </div>
-                <ul class="beamer-list" style="gap: 4px; margin: 2px 0;">
-                  <li style="font-size: 15.5px;">Suma $f+g$, escalar $\alpha f$ y producto $fg$.</li>
-                  <li style="font-size: 15.5px;">Cociente $f/g$, siempre que $\mathbf{g(a,b) \neq 0}$.</li>
-                  <li style="font-size: 15.5px;">Composición $h \circ f$, si $h:\mathbb{R}\to\mathbb{R}$ es continua en $f(a,b)$.</li>
+                <ul class="beamer-list" style="gap: 5px; margin: 2px 0;">
+                  <li style="font-size: 16px;">Suma $f+g$, escalar $\alpha f$ y producto $fg$.</li>
+                  <li style="font-size: 16px;">Cociente $f/g$, siempre que $\mathbf{g(a,b) \neq 0}$.</li>
+                  <li style="font-size: 16px;">Composición $h \circ f$, si $h:\mathbb{R}\to\mathbb{R}$ es continua en $f(a,b)$.</li>
                 </ul>
               </div>
 
-              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 16px; flex: 1; display:flex; flex-direction:column; justify-content:center; gap: 6px;">
-                <div class="step-label teal">Funciones continuas en todo $\mathbb{R}^2$ (p. 12)</div>
-                <div style="font-size: 15.2px; line-height: 1.5;">
-                  • <strong>Polinomios:</strong> $x^k, y^k$ &nbsp;|&nbsp; <strong>Trig.:</strong> $\sin,\cos$ &nbsp;|&nbsp; <strong>Exp.:</strong> $e^x, e^y$.
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 14px 18px; flex: 1; display:flex; flex-direction:column; justify-content:space-evenly; gap: 6px;">
+                <div class="step-label teal">Bloques continuos en todo $\mathbb{R}^2$</div>
+                <div style="font-size: 16px; line-height: 1.55;">
+                  • <strong>Polinomios</strong> ($x^k, y^k$) &nbsp;• <strong>Seno y coseno</strong> &nbsp;• <strong>Exponenciales</strong> ($e^x, e^y$).
                 </div>
-                <div style="background:#fff; border:1px solid #d0e7e7; border-radius:7px; padding: 8px 10px; text-align:center; font-size: 15.5px; margin-top: 2px;">
-                  $f(x,y) = x^3 y^5 + \cos(x)\sin(y) + \dfrac{x^2+y^2}{e^x + e^y}$
+                <div style="background:#fff; border:1px solid #d0e7e7; border-radius:7px; padding: 8px 12px; text-align:center; font-size: 16px;">
+                  Ej.: $x^3 y^5 + \cos(x)\sin(y) + \dfrac{x^2+y^2}{e^x + e^y}$
                 </div>
-                <div style="font-size: 14.2px; color: #2b4a4a;">
-                  Continua en todo $\mathbb{R}^2$ por álgebra (pues $e^x + e^y > 0$ nunca se anula).
+                <div style="font-size: 14.5px; color: #2b4a4a;">
+                  Continua en todo $\mathbb{R}^2$ sin calcular ningún límite (pues $e^x + e^y > 0$).
                 </div>
               </div>
             </div>
 
-            <!-- Right column: Full Exam Template Exercise (p. 13) -->
-            <div style="display:flex; flex-direction:column; gap: 10px;">
-              <div class="step-card" data-step="3" style="margin: 0; padding: 12px 16px;">
-                <div class="step-label accent">Modelo de certamen (Clase 5, p. 13)</div>
-                <div style="font-size: 17px; text-align:center; margin: 4px 0;">
-                  $f(x,y) = \begin{cases} \dfrac{x^2 \sin(y)}{x^2 + y^2}, & \text{si } (x,y)\neq(0,0) \\[6pt] 0, & \text{si } (x,y)=(0,0) \end{cases}$
+            <!-- Right column: 2-Step Recipe for piecewise functions (ayudantía recap) -->
+            <div style="display:flex; flex-direction:column; gap: 12px;">
+              <div class="step-card step-result" data-step="3" style="margin: 0; padding: 16px 20px; flex: 1; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+                <div class="step-label accent" style="font-size: 14.5px;">Receta en 2 pasos (funciones por tramos)</div>
+                <div style="font-size: 16px; line-height: 1.55;">
+                  <strong>1. Fuera del punto conflictivo $(a,b)$:</strong><br />
+                  Justifica continuidad en $\mathbb{R}^2 \setminus \{(a,b)\}$ por <strong>álgebra de funciones continuas</strong> (verificando que el denominador no se anule ahí).
                 </div>
-                <div style="font-size: 14.8px; color: #444960; text-align:center;">
-                  Demuestre que $f$ es continua en <strong>todo $\mathbb{R}^2$</strong>.
+                <div style="font-size: 16px; line-height: 1.55; border-top: 1px solid #c9caee; padding-top: 10px;">
+                  <strong>2. En el punto conflictivo $(a,b)$:</strong><br />
+                  Calcula $\displaystyle\lim_{(x,y)\to(a,b)} f(x,y)$ (Sándwich, polares o trayectorias) y compara directamente con $f(a,b)$.
                 </div>
               </div>
 
-              <div class="step-card step-result" data-step="4" style="margin: 0; padding: 13px 16px; flex: 1; display:flex; flex-direction:column; justify-content:space-between; gap: 8px;">
-                <div style="font-size: 15.5px; line-height: 1.55;">
-                  <strong>Paso 1 — Para $(x,y) \neq (0,0)$:</strong><br />
-                  $x^2\sin(y)$ y $x^2+y^2$ son continuas y $x^2+y^2 \neq 0$ en $\mathbb{R}^2\setminus\{(0,0)\}$. Por <strong>álgebra de funciones continuas</strong>, $f$ es continua allí.
-                </div>
-                <div style="font-size: 15.5px; line-height: 1.55; border-top: 1px solid #cbccef; padding-top: 7px;">
-                  <strong>Paso 2 — En $(x,y) = (0,0)$:</strong>
-                  <div style="text-align:center; margin: 5px 0; font-size: 16.5px;">
-                    $\displaystyle 0 \le \left|\frac{x^2\sin(y)}{x^2+y^2}\right| = \underbrace{\frac{x^2}{x^2+y^2}}_{\le\,1}|\sin y| \le |y| \xrightarrow{(x,y)\to(0,0)} 0$
-                  </div>
-                </div>
-                <div style="font-size: 15.2px; font-weight: 700; color: #167a44; text-align:center;">
-                  Como $\lim_{(x,y)\to(0,0)} f(x,y) = 0 = f(0,0) \implies$ $f$ es continua en todo $\mathbb{R}^2$.
-                </div>
+              <div class="warn-banner" data-step="4" style="padding: 12px 16px; font-size: 15.2px;">
+                <strong>¡No olvides el Paso 1!</strong> Si piden continuidad en <em>todo $\mathbb{R}^2$</em>, probarla solo en $(0,0)$ deja la justificación incompleta.
               </div>
             </div>
           </div>
@@ -802,16 +604,16 @@
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">10 / 14</span>
+          <span class="page-num">8 / 12</span>
         </div>
       </section>
 
       <!-- =================================================================
-           SLIDE 11: MOTIVACIÓN DERIVADAS PARCIALES (Clase 6 pp. 2–3)
+           SLIDE 9: MOTIVACIÓN DERIVADAS PARCIALES (Clase 6 pp. 2–3)
            ================================================================= -->
       <section class="slide"
-               data-title="Motivación: derivada 1D a infinitas direcciones"
-               data-notes="Clase 6 (págs. 2–3): recordar cómo en MAT070 la pendiente de la secante se transforma en la tangente cuando h → 0. En una superficie z = f(x,y), el gran cambio es que desde (x,y) podemos avanzar en infinitas direcciones.">
+               data-title="Derivadas parciales: motivación"
+               data-notes="Recordatorio visual rápido (Clase 6): en 1D la secante pasa a tangente cuando h → 0. En z = f(x,y) el gran salto es que podemos movernos en infinitas direcciones.">
         <header class="slide-header">
           <h2>Derivadas parciales: motivación</h2>
           <span class="header-tag">Clase 6 · De $\mathbb{R}$ a $\mathbb{R}^2$</span>
@@ -829,22 +631,16 @@
 
           <!-- Step 2: Secant -> Tangent SVG matching Clase 6 p. 2 -->
           <div data-step="2" style="display:flex; align-items:center; justify-content:center; gap: 18px; margin: 4px 0;">
-            <!-- Left: Secant line -->
             <svg viewBox="0 0 330 235" width="320" height="225" aria-label="Recta secante con paso h">
               <line x1="22" y1="205" x2="302" y2="205" stroke="#181a24" stroke-width="1.9" marker-end="url(#arr-black)" />
               <line x1="48" y1="225" x2="48" y2="18" stroke="#181a24" stroke-width="1.9" marker-end="url(#arr-black)" />
               <text x="310" y="211" font-family="STIX Two Text, serif" font-style="italic" font-size="22" fill="#14161f">x</text>
               <text x="48" y="13" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="22" fill="#14161f">y</text>
 
-              <!-- Parabola y = 0.0085*(x-138)^2 + 168 -->
               <path d="M 32 82 Q 138 242 252 46" fill="none" stroke="#14161f" stroke-width="2.4" />
-
-              <!-- Secant line through (108, 160) and (212, 92) -->
               <line x1="58" y1="193" x2="275" y2="51" stroke="#3333b3" stroke-width="1.9" />
-              <!-- Red dashed triangle -->
               <line x1="108" y1="160" x2="212" y2="160" stroke="#b81d24" stroke-width="2" stroke-dasharray="6 4" />
               <line x1="212" y1="160" x2="212" y2="92" stroke="#b81d24" stroke-width="2" stroke-dasharray="6 4" />
-              <!-- Points -->
               <circle cx="108" cy="160" r="4.8" fill="#14161f" />
               <circle cx="212" cy="92" r="4.8" fill="#14161f" />
 
@@ -854,22 +650,18 @@
               <text x="220" y="130" font-family="STIX Two Text, serif" font-style="italic" font-size="14.5" fill="#b81d24">f(x+h)−f(x)</text>
             </svg>
 
-            <!-- Center arrow h -> 0 -->
             <div style="display:flex; flex-direction:column; align-items:center; gap: 2px; font-size: 20px; color: var(--beamer-structure); font-weight: 700;">
               <span>$h \to 0$</span>
               <span style="font-size: 32px; line-height: 0.9;">⇒</span>
             </div>
 
-            <!-- Right: Tangent line -->
             <svg viewBox="0 0 330 235" width="320" height="225" aria-label="Recta tangente cuando h tiende a 0">
               <line x1="22" y1="205" x2="302" y2="205" stroke="#181a24" stroke-width="1.9" marker-end="url(#arr-black)" />
               <line x1="48" y1="225" x2="48" y2="18" stroke="#181a24" stroke-width="1.9" marker-end="url(#arr-black)" />
               <text x="310" y="211" font-family="STIX Two Text, serif" font-style="italic" font-size="22" fill="#14161f">x</text>
               <text x="48" y="13" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="22" fill="#14161f">y</text>
 
-              <!-- Same parabola -->
               <path d="M 32 82 Q 138 242 252 46" fill="none" stroke="#14161f" stroke-width="2.4" />
-              <!-- Tangent line at (108, 160) -->
               <line x1="34" y1="126" x2="248" y2="224" stroke="#b81d24" stroke-width="2.4" />
               <circle cx="108" cy="160" r="5" fill="#b81d24" stroke="#14161f" stroke-width="1.3" />
               <text x="53" y="177" font-family="STIX Two Text, serif" font-style="italic" font-size="15" fill="#14161f">(x, f(x))</text>
@@ -880,7 +672,7 @@
           <!-- Step 3: Transition to R^2 -->
           <div class="beamer-block" data-step="3" style="margin: 0; padding: 11px 20px; text-align:center;">
             <div style="font-size: 18px; line-height: 1.45;">
-              Para un campo escalar $z = f(x,y)$ alrededor de $(x,y) \in \operatorname{dom}(f)$:
+              En una superficie $z = f(x,y)$ alrededor de $(x,y)$:
               <span class="accent" style="margin-left: 6px;">¡ahora podemos movernos en infinitas direcciones!</span>
             </div>
           </div>
@@ -888,16 +680,16 @@
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">11 / 14</span>
+          <span class="page-num">9 / 12</span>
         </div>
       </section>
 
       <!-- =================================================================
-           SLIDE 12: CONSTRUCCIÓN DE LA DERIVADA DIRECCIONAL (INTERACTIVO 3D — Clase 6 pp. 3–6)
+           SLIDE 10: CONSTRUCCIÓN DE LA DERIVADA DIRECCIONAL (INTERACTIVO 3D — Clase 6 pp. 3–6)
            ================================================================= -->
       <section class="slide"
                data-title="Derivada direccional (Interactivo 3D)"
-               data-notes="Clase 6 (págs. 3–6): ¡palanca interactiva t → 0 en tu teléfono! Empieza en t = 0.85 mostrando el desplazamiento t·v y la recta secante roja. Explica por qué v debe ser unitario (distancia = t·||v|| = t). Luego desliza t hasta 0.00 para transformar en vivo la secante en la recta tangente.">
+               data-notes="Clase 6 (Interactivo): mueve la palanca Paso t desde 0.85 hasta 0.00 en tu teléfono para mostrar cómo la recta secante roja se transforma en la tangente en dirección del vector unitario v.">
         <header class="slide-header">
           <h2>Construcción de la derivada direccional</h2>
           <span class="header-tag">Clase 6 · Interactivo</span>
@@ -913,7 +705,7 @@
             <!-- Right column: Step-by-step construction -->
             <div style="display:flex; flex-direction:column; gap: 10px;">
               <div class="step-card" data-step="1" style="margin: 0; padding: 11px 15px;">
-                <div class="step-label accent">1. Dirección unitaria $\vec{v}$ (p. 4)</div>
+                <div class="step-label accent">1. Dirección unitaria $\vec{v}$</div>
                 <div style="font-size: 15.5px; line-height: 1.48;">
                   Fijamos un vector <strong>unitario</strong> $\vec{v} = (v_1, v_2)$ ($\|\vec{v}\|=1$) y avanzamos distancia $t$:
                 </div>
@@ -923,7 +715,7 @@
               </div>
 
               <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 11px 15px;">
-                <div class="step-label teal">2. Cambio de altura / distancia (p. 5)</div>
+                <div class="step-label teal">2. Cambio de altura / distancia</div>
                 <div style="font-size: 16px; text-align:center; margin: 4px 0;">
                   $\displaystyle \frac{{\color{#b81d24}f(x+tv_1, y+tv_2) - f(x,y)}}{{\color{#3333b3}t\underbrace{\sqrt{v_1^2 + v_2^2}}_{=\,1}}}$
                 </div>
@@ -933,7 +725,7 @@
               </div>
 
               <div class="step-card step-result" data-step="3" style="margin: 0; padding: 11px 14px;">
-                <div class="step-label accent" style="font-size: 13.5px;">3. Al hacer $t \to 0$: Derivada direccional (p. 6)</div>
+                <div class="step-label accent" style="font-size: 13.5px;">3. Al hacer $t \to 0$: Derivada direccional</div>
                 <div style="background:#fff; border: 2px solid var(--beamer-structure); padding: 7px 10px; text-align:center; font-size: 16.5px; margin-top: 5px; border-radius: 3px;">
                   $\displaystyle \frac{\partial f}{\partial \vec{v}}(x,y) = \lim_{t\to 0}\frac{f(x+tv_1, y+tv_2) - f(x,y)}{t}$
                 </div>
@@ -953,77 +745,65 @@
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">12 / 14</span>
+          <span class="page-num">10 / 12</span>
         </div>
       </section>
 
       <!-- =================================================================
-           SLIDE 13: DERIVADAS PARCIALES (BASE CANÓNICA Y DEFINICIÓN — Clase 6 pp. 7–8)
+           SLIDE 11: DERIVADAS PARCIALES (BASE CANÓNICA Y ALERTA — Clase 6 pp. 7–8)
            ================================================================= -->
       <section class="slide"
                data-title="Derivadas parciales: definición y alerta"
-               data-notes="Clase 6 (págs. 7–8): tomando las direcciones canónicas (1,0) y (0,1) nacen las derivadas parciales ∂f/∂x y ∂f/∂y. Resolver el ejercicio de pizarra xy/(x²+y²) en (0,0) por definición y remarcar la alerta: ¡existen ambas parciales aunque f NO es continua en (0,0)!">
+               data-notes="Recordatorio clave (Clase 6): las derivadas parciales son las direccionales en la base canónica (1,0) y (0,1). Remarcar dos ideas esenciales para ayudantía: cuándo usar la definición por límite, y que existir parciales NO garantiza continuidad.">
         <header class="slide-header">
           <h2>Derivadas parciales (base canónica)</h2>
           <span class="header-tag">Clase 6 · Definición</span>
         </header>
 
         <div class="slide-body" style="padding: 15px 46px 46px;">
-          <div class="two-col" style="grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); align-items: stretch; gap: 20px; flex: 1;">
-            <!-- Left column: Canonical basis SVG + Boxed definitions (p. 7) -->
-            <div style="display:flex; flex-direction:column; gap: 10px;">
-              <div class="step-card" data-step="1" style="margin: 0; padding: 12px 16px; display:flex; flex-direction:column; align-items:center; gap: 8px; flex: 1; justify-content: center;">
-                <div style="font-size: 16px; text-align:center;">
-                  Tomando los vectores de la <strong class="crimson">base canónica</strong> de $\mathbb{R}^2$:
-                  $\;\vec{v}_x = (1,0)\;$ y $\;\vec{v}_y = (0,1)$
-                </div>
+          <div class="two-col" style="grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr); align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left column: Canonical basis SVG + Boxed definitions -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 14px 16px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 8px;">
+              <div style="font-size: 16.5px; text-align:center;">
+                Direcciones de la <strong class="crimson">base canónica</strong> de $\mathbb{R}^2$:
+                $\;\vec{v}_x = (1,0)\;$ y $\;\vec{v}_y = (0,1)$
+              </div>
 
-                <!-- Canonical vectors SVG matching Clase 6 p. 7 -->
-                <svg viewBox="0 0 240 165" width="230" height="156" aria-label="Vectores de la base canónica vx=(1,0) y vy=(0,1)">
-                  <line x1="22" y1="95" x2="212" y2="95" stroke="#181a24" stroke-width="2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
-                  <line x1="115" y1="154" x2="115" y2="20" stroke="#181a24" stroke-width="2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
-                  <text x="222" y="101" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#14161f">x</text>
-                  <text x="115" y="13" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#14161f">y</text>
+              <svg viewBox="0 0 240 165" width="230" height="156" aria-label="Vectores de la base canónica vx=(1,0) y vy=(0,1)">
+                <line x1="22" y1="95" x2="212" y2="95" stroke="#181a24" stroke-width="2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <line x1="115" y1="154" x2="115" y2="20" stroke="#181a24" stroke-width="2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <text x="222" y="101" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#14161f">x</text>
+                <text x="115" y="13" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#14161f">y</text>
 
-                  <!-- Red basis vectors -->
-                  <line x1="115" y1="95" x2="174" y2="95" stroke="#b81d24" stroke-width="3" marker-end="url(#arr-red)" />
-                  <line x1="115" y1="95" x2="115" y2="38" stroke="#b81d24" stroke-width="3" marker-end="url(#arr-red)" />
-                  <circle cx="115" cy="95" r="4.5" fill="#b81d24" />
-                  <text x="132" y="118" font-family="STIX Two Text, serif" font-style="italic" font-size="16" fill="#b81d24">vₓ = (1, 0)</text>
-                  <text x="124" y="54" font-family="STIX Two Text, serif" font-style="italic" font-size="16" fill="#b81d24">vᵧ = (0, 1)</text>
-                </svg>
+                <line x1="115" y1="95" x2="174" y2="95" stroke="#b81d24" stroke-width="3" marker-end="url(#arr-red)" />
+                <line x1="115" y1="95" x2="115" y2="38" stroke="#b81d24" stroke-width="3" marker-end="url(#arr-red)" />
+                <circle cx="115" cy="95" r="4.5" fill="#b81d24" />
+                <text x="132" y="118" font-family="STIX Two Text, serif" font-style="italic" font-size="16" fill="#b81d24">vₓ = (1, 0)</text>
+                <text x="124" y="54" font-family="STIX Two Text, serif" font-style="italic" font-size="16" fill="#b81d24">vᵧ = (0, 1)</text>
+              </svg>
 
-                <div style="width: 100%; background:#fff; border: 2px solid #222; border-radius: 3px; padding: 10px 12px; display:flex; flex-direction:column; gap: 7px; text-align:center; font-size: 16.5px;">
-                  <div>$\displaystyle \frac{\partial f}{\partial x}(x,y) = \lim_{t\to 0}\frac{f({\color{#b81d24}x+t},\, y) - f(x,y)}{t}$</div>
-                  <div>$\displaystyle \frac{\partial f}{\partial y}(x,y) = \lim_{t\to 0}\frac{f(x,\, {\color{#b81d24}y+t}) - f(x,y)}{t}$</div>
-                </div>
+              <div style="width: 100%; background:#fff; border: 2px solid #222; border-radius: 3px; padding: 10px 12px; display:flex; flex-direction:column; gap: 7px; text-align:center; font-size: 16.5px;">
+                <div>$\displaystyle \frac{\partial f}{\partial x}(x,y) = \lim_{t\to 0}\frac{f({\color{#b81d24}x+t},\, y) - f(x,y)}{t}$</div>
+                <div>$\displaystyle \frac{\partial f}{\partial y}(x,y) = \lim_{t\to 0}\frac{f(x,\, {\color{#b81d24}y+t}) - f(x,y)}{t}$</div>
               </div>
             </div>
 
-            <!-- Right column: Worked Exercise by Definition (p. 8) + Conceptual Alert -->
-            <div style="display:flex; flex-direction:column; gap: 10px;">
-              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 16px;">
-                <div class="step-label teal">Ejercicio por definición (Clase 6, p. 8)</div>
-                <div style="font-size: 17px; text-align:center; margin: 5px 0;">
-                  $f(x,y) = \begin{cases} \dfrac{xy}{x^2 + y^2}, & \text{si } (x,y)\neq(0,0) \\[6pt] 0, & \text{si } (x,y)=(0,0) \end{cases}$
-                </div>
-                <div style="font-size: 14.8px; color: #365757; text-align:center;">
-                  Calcule $\dfrac{\partial f}{\partial x}(0,0)$ y $\dfrac{\partial f}{\partial y}(0,0)$ (¡punto a trozos $\Rightarrow$ usar límite!).
+            <!-- Right column: Key reminders & conceptual alert -->
+            <div style="display:flex; flex-direction:column; gap: 14px;">
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 15px 18px; display:flex; flex-direction:column; gap: 8px;">
+                <div class="step-label teal">¿Cuándo usar la definición por límite?</div>
+                <div style="font-size: 16px; line-height: 1.58;">
+                  Siempre que te pidan derivadas parciales en un <strong>punto donde la función cambia de fórmula</strong> (definida por tramos) o donde la expresión directa se indetermina (ej. $(0,0)$).
                 </div>
               </div>
 
-              <div class="step-card" data-step="3" style="margin: 0; padding: 12px 16px;">
-                <div style="font-size: 16px; line-height: 2.05;">
-                  $\displaystyle \frac{\partial f}{\partial x}(0,0) = \lim_{t\to 0}\frac{f(t,0)-f(0,0)}{t} = \lim_{t\to 0}\frac{0 - 0}{t} = \mathbf{0}$<br />
-                  $\displaystyle \frac{\partial f}{\partial y}(0,0) = \lim_{t\to 0}\frac{f(0,t)-f(0,0)}{t} = \lim_{t\to 0}\frac{0 - 0}{t} = \mathbf{0}$
-                </div>
-              </div>
-
-              <div class="danger-banner" data-step="4" style="flex: 1; display:flex; align-items:center; padding: 11px 15px;">
-                <div style="font-size: 15px; line-height: 1.48;">
-                  <strong>¡Clave conceptual (diferencia con MAT070)!</strong><br />
-                  Aquí <strong>existen ambas derivadas parciales</strong> en $(0,0)$, pero $f$ <strong>NO es continua</strong> en $(0,0)$ (Clase 3: en $y=mx$ el límite depende de $m$).
-                  En $\mathbb{R}^2$, existir derivadas parciales <strong>NO implica continuidad</strong>.
+              <div class="danger-banner" data-step="3" style="flex: 1; display:flex; align-items:center; padding: 15px 18px;">
+                <div style="font-size: 15.8px; line-height: 1.56;">
+                  <strong>¡Alerta conceptual (diferencia con MAT070)!</strong><br />
+                  Que existan $\dfrac{\partial f}{\partial x}(a,b)$ y $\dfrac{\partial f}{\partial y}(a,b)$ <strong>NO implica continuidad</strong> en $(a,b)$.<br />
+                  <span style="display:block; margin-top: 6px; font-size: 14.8px;">
+                    <em>Recuerdo clásico:</em> en $f(x,y)=\frac{xy}{x^2+y^2}$ (con $f(0,0)=0$), sobre los ejes $f(t,0)=f(0,t)=0$, así que $f_x(0,0)=f_y(0,0)=0$, pero $f$ <strong>ni siquiera es continua</strong> en $(0,0)$.
+                  </span>
                 </div>
               </div>
             </div>
@@ -1032,87 +812,61 @@
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">13 / 14</span>
+          <span class="page-num">11 / 12</span>
         </div>
       </section>
 
       <!-- =================================================================
-           SLIDE 14: REGLA DE CÁLCULO Y EJERCICIOS (Clase 6 pp. 9–11 — FINAL)
+           SLIDE 12: REGLA PRÁCTICA DE CÁLCULO (Clase 6 p. 9 — FINAL)
            ================================================================= -->
       <section class="slide"
-               data-title="Regla práctica de cálculo y ejercicios"
-               data-notes="Clase 6 (págs. 9–11): regla práctica para derivar funciones elementales (fijar la otra variable como constante) y solución paso a paso de ambos ejercicios de pizarra, incluyendo la verificación de la EDP x·∂z/∂x + y·∂z/∂y = xy + z.">
+               data-title="Regla práctica de cálculo"
+               data-notes="Última lámina del recordatorio (Clase 6): regla práctica para derivar funciones elementales fijando la otra variable como constante, más cuándo usar regla directa vs. límite. ¡Listos para los ejercicios de la ayudantía!">
         <header class="slide-header">
-          <h2>Regla práctica de cálculo y ejercicios</h2>
-          <span class="header-tag">Clase 6 · Cálculo</span>
+          <h2>Regla práctica de cálculo</h2>
+          <span class="header-tag">Clase 6 · Recordatorio</span>
         </header>
 
-        <div class="slide-body" style="padding: 15px 46px 46px; gap: 12px;">
+        <div class="slide-body" style="padding: 18px 48px 46px; gap: 16px;">
           <!-- Step 1: Practical Rule (p. 9) -->
-          <div class="beamer-block" data-step="1" style="margin: 0; padding: 11px 18px;">
-            <div class="beamer-block-title">Regla de cálculo (Clase 6, p. 9)</div>
-            <div style="font-size: 16.8px; line-height: 1.5;">
-              • $\dfrac{\partial f}{\partial x}(x,y) = g'(x)$: derivar respecto a $x$ manteniendo <strong>$y$ constante</strong>.<br />
-              • $\dfrac{\partial f}{\partial y}(x,y) = h'(y)$: derivar respecto a $y$ manteniendo <strong>$x$ constante</strong>.
-              <span style="font-size: 14.5px; color: #555b75; margin-left: 8px;">(En puntos a trozos, usar definición por límite.)</span>
+          <div class="beamer-block" data-step="1" style="margin: 0; padding: 14px 22px;">
+            <div class="beamer-block-title">Derivar como en una variable (MAT070)</div>
+            <div style="font-size: 17.5px; display:flex; flex-direction:column; gap: 10px; margin-top: 6px;">
+              <div>•&nbsp;&nbsp;$\dfrac{\partial f}{\partial x}(x,y) = g'(x)$: derivar respecto a $x$ manteniendo <strong class="accent">$y$ constante</strong>.</div>
+              <div>•&nbsp;&nbsp;$\dfrac{\partial f}{\partial y}(x,y) = h'(y)$: derivar respecto a $y$ manteniendo <strong class="teal">$x$ constante</strong>.</div>
             </div>
           </div>
 
-          <!-- Steps 2–5: Both Blackboard Exercises (pp. 10–11) -->
-          <div class="two-col" style="align-items: stretch; gap: 20px; flex: 1;">
-            <!-- Exercise 1 (p. 10) -->
-            <div style="display:flex; flex-direction:column; gap: 10px;">
-              <div class="step-card" data-step="2" style="margin: 0; padding: 12px 16px;">
-                <div class="step-label accent">Ejercicio 1 (Clase 6, p. 10)</div>
-                <div style="font-size: 17.5px; text-align:center; margin: 6px 0;">
-                  $f(x,y) = 2x e^{2y} + \sin(xy^2) + 2x$
-                </div>
-                <div style="font-size: 14.5px; color: #4b5066; text-align:center;">
-                  Calcule $\dfrac{\partial f}{\partial x}(x,y)$ y $\dfrac{\partial f}{\partial y}(x,y)$.
-                </div>
+          <!-- Steps 2 & 3: Ultra-short color-coded illustration + Decision guide -->
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <div class="step-card" data-step="2" style="margin: 0; padding: 16px 20px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label accent">Ilustración rápida</div>
+              <div style="font-size: 18.5px; text-align:center;">
+                $f(x,y) = x^2 y^3 + \sin(xy)$
               </div>
-
-              <div class="step-card step-result" data-step="3" style="margin: 0; padding: 14px 18px; flex: 1; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
-                <div style="font-size: 17px; line-height: 1.65;">
-                  <strong class="accent">Con $y$ constante:</strong><br />
-                  $\displaystyle \frac{\partial f}{\partial x}(x,y) = 2e^{2y} + y^2\cos(xy^2) + 2$
-                </div>
-                <div style="font-size: 17px; line-height: 1.65; border-top: 1px solid #c9caee; padding-top: 12px;">
-                  <strong class="teal">Con $x$ constante:</strong><br />
-                  $\displaystyle \frac{\partial f}{\partial y}(x,y) = 4xe^{2y} + 2xy\cos(xy^2)$
-                </div>
+              <div style="font-size: 16.5px; display:flex; flex-direction:column; gap: 12px; border-top: 1px solid #dfe1f4; padding-top: 12px;">
+                <div>•&nbsp;&nbsp;${\color{#3333b3}\text{($y$ fija)}}\;\Rightarrow\; \dfrac{\partial f}{\partial x} = 2x{\color{#3333b3}y^3} + {\color{#3333b3}y}\cos(x{\color{#3333b3}y})$</div>
+                <div>•&nbsp;&nbsp;${\color{#007777}\text{($x$ fija)}}\;\Rightarrow\; \dfrac{\partial f}{\partial y} = 3{\color{#007777}x^2}y^2 + {\color{#007777}x}\cos({\color{#007777}x}y)$</div>
+              </div>
+              <div style="font-size: 14.5px; color: #4b5066;">
+                Valen todas las reglas de MAT070: producto, cociente y cadena.
               </div>
             </div>
 
-            <!-- Exercise 2 (p. 11) -->
-            <div style="display:flex; flex-direction:column; gap: 10px;">
-              <div class="step-card step-teal" data-step="4" style="margin: 0; padding: 12px 16px;">
-                <div class="step-label teal">Ejercicio 2 (Clase 6, p. 11)</div>
-                <div style="font-size: 16px; text-align:center; margin: 4px 0; line-height: 1.55;">
-                  <div>Verifique $\;x\dfrac{\partial z}{\partial x} + y\dfrac{\partial z}{\partial y} = xy + z$</div>
-                  <div style="font-size: 15.5px; color: #2b4a4a;">donde $\;z = xy + x e^{\frac{y}{x}}$</div>
-                </div>
-                <div style="font-size: 15.2px; line-height: 1.72; margin-top: 6px;">
-                  • $\displaystyle \frac{\partial z}{\partial x} = y + e^{\frac{y}{x}} + x e^{\frac{y}{x}}\!\left(-\frac{y}{x^2}\right) = y + e^{\frac{y}{x}} - \frac{y}{x}e^{\frac{y}{x}}$<br />
-                  • $\displaystyle \frac{\partial z}{\partial y} = x + x e^{\frac{y}{x}}\!\left(\frac{1}{x}\right) = x + e^{\frac{y}{x}}$
-                </div>
-              </div>
-
-              <div class="ok-banner" data-step="5" style="flex: 1; display:flex; flex-direction:column; justify-content:center; gap: 6px; padding: 12px 16px;">
-                <div style="font-size: 15.5px; line-height: 1.6;">
-                  <strong>Sustituyendo en el lado izquierdo:</strong><br />
-                  $x\dfrac{\partial z}{\partial x} + y\dfrac{\partial z}{\partial y}
-                  = \big(xy + x e^{\frac{y}{x}} {\color{#b81d24}-\; y e^{\frac{y}{x}}}\big) + \big(xy {\color{#b81d24}+\; y e^{\frac{y}{x}}}\big)$<br />
-                  $= 2xy + x e^{\frac{y}{x}} = xy + \underbrace{\left(xy + x e^{\frac{y}{x}}\right)}_{=\,z} = \mathbf{xy + z} \;\;\checkmark$
-                </div>
-              </div>
+            <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 16px 20px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label teal">Regla rápida vs. Definición por límite</div>
+              <ul class="beamer-list" style="gap: 10px; margin: 0;">
+                <li style="font-size: 16.5px;"><strong>Fórmula única suave</strong> (ej. $(x,y) \neq (0,0)$): usa directamente las <strong>reglas de derivación</strong>.</li>
+                <li style="font-size: 16.5px;"><strong>Punto de quiebre / a trozos</strong> (ej. $(0,0)$): evalúa con la <strong>definición por límite</strong> ($t\to 0$).</li>
+                <li style="font-size: 16.5px;"><strong>Notaciones equivalentes:</strong> $\dfrac{\partial f}{\partial x} = f_x = D_x f$.</li>
+              </ul>
             </div>
           </div>
         </div>
 
         <div class="slide-footer">
           <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
-          <span class="page-num">14 / 14</span>
+          <span class="page-num">12 / 12</span>
         </div>
       </section>
 
@@ -1124,7 +878,7 @@
   <!-- Floating Presenter Toolbar -->
   <nav id="hud" data-no-advance="true" aria-label="Controles de presentación">
     <button class="hud-btn" id="btn-prev" title="Anterior (←)">‹</button>
-    <span class="hud-step-info" id="hud-counter">1 / 14</span>
+    <span class="hud-step-info" id="hud-counter">1 / 12</span>
     <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">›</button>
     <div class="hud-divider"></div>
     <button class="hud-btn primary" id="btn-remote" title="Conectar teléfono (Tecla R)">

@@ -23,7 +23,7 @@ Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a pa
 │   ├── index.html              # #1 — Resumen Clases 1, 2 y 3 (14 diapositivas)
 │   └── diagrams.js             # Gráficos 3D/2D en Canvas (paraboloide y curvas de nivel)
 ├── mat00225-clases-4-5-6/
-│   ├── index.html              # #2 — Resumen Clases 4, 5 y 6 (14 diapositivas)
+│   ├── index.html              # #2 — Resumen Clases 4, 5 y 6 (12 diapositivas)
 │   └── diagrams.js             # Superficies 3D interactivas (continuidad y derivada direccional)
 └── .nojekyll                   # Sirve archivos estáticos directos en GitHub Pages
 ```
