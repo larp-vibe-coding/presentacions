@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentaciones Interactivas — USM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f5fb;
+      --surface: #ffffff;
+      --border: #dfe2f2;
+      --header-bg: #dadaf2;
+      --accent: #3333b3;
+      --accent-dark: #22228a;
+      --teal: #007777;
+      --text: #14161f;
+      --muted: #5a6075;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #25258f 0%, #3333b3 58%, #4747cc 100%);
+      color: #ffffff;
+      padding: 44px 24px 38px;
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin-top: 8px;
+      font-size: 16.5px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 600px;
+      line-height: 1.45;
+    }
+
+    .remote-shortcut {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 18, 56, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .remote-shortcut:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15, 18, 56, 0.28);
+    }
+
+    main {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 34px 24px 56px;
+      flex: 1;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .section-title h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .section-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #e9ebf8;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .deck-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 18px rgba(25, 30, 75, 0.05);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .deck-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px rgba(51, 51, 179, 0.14);
+    }
+
+    .deck-banner {
+      background: var(--header-bg);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #c9c9ea;
+    }
+
+    .deck-course {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .deck-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .deck-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal);
+      background: rgba(0, 119, 119, 0.1);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .deck-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .deck-body h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .deck-body p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.48;
+      flex: 1;
+    }
+
+    .deck-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #363c59;
+      background: #f0f2fa;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .deck-footer {
+      padding: 13px 20px;
+      border-top: 1px solid #eff1f8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .tip-box {
+      margin-top: 34px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .tip-box strong { color: var(--text); }
+
+    footer {
+      text-align: center;
+      padding: 18px 24px 28px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">USM · Presentaciones Web con Control Remoto</span>
+        <h1>Mis Presentaciones</h1>
+        <p>Diapositivas interactivas con revelación paso a paso al hacer clic, fórmulas LaTeX y control remoto en vivo desde el teléfono mediante código QR.</p>
+      </div>
+      <a class="remote-shortcut" href="shared/remote.html">
+        <span>📱</span>
+        <span>Abrir Control Remoto</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-title">
+      <h2>MAT00225 — Cálculo en Varias Variables</h2>
+      <span class="section-badge">1 presentación</span>
+    </div>
+
+    <section class="deck-grid">
+      <a class="deck-card" href="mat00225-clases-1-2/">
+        <div class="deck-banner">
+          <span class="deck-course"><span class="deck-num">#1</span> MAT00225 · CLASES 1, 2 Y 3</span>
+          <span class="deck-meta">14 diapositivas</span>
+        </div>
+        <div class="deck-body">
+          <h3>1. Topología en ℝ², Dominio, Curvas de Nivel y Límites</h3>
+          <p>Resumen estilo Beamer con animaciones clic a clic, dominio acotado paso a paso, curvas de nivel 3D/2D y límites en ℝ² (construcción interactiva δ–ε, trayectorias, iterados y polares + Sándwich).</p>
+          <div class="deck-tags">
+            <span class="tag">Abiertos y compactos</span>
+            <span class="tag">Dominio</span>
+            <span class="tag">Curvas de nivel 3D</span>
+            <span class="tag">Límites δ–ε</span>
+            <span class="tag">Trayectorias e iterados</span>
+            <span class="tag">Polares + Sándwich</span>
+          </div>
+        </div>
+        <div class="deck-footer">
+          <span>Abrir presentación #1</span>
+          <span>→</span>
+        </div>
+      </a>
+    </section>
+
+    <div class="tip-box">
+      <strong>Cómo presentar con tu teléfono:</strong> abre una presentación en tu laptop, presiona <strong>F</strong> para pantalla completa y <strong>R</strong> para mostrar el <strong>código QR</strong>. Escanéalo con la cámara de tu celular para controlar las animaciones, leer tus notas y usar el puntero láser en vivo.
+    </div>
+  </main>
+
+  <footer>
+    Alojado en GitHub Pages · larp-vibe-coding/presentacions
+  </footer>
+</body>
+</html>

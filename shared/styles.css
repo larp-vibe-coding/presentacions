@@ -1,0 +1,1136 @@
+/* ==========================================================================
+   MAT00225 — Beamer-Style Presentation Theme (USM)
+   16:9 fixed-coordinate stage (1280x720) scaled cleanly to any projector.
+   ========================================================================== */
+
+:root {
+  --beamer-header-bg: #dadaf2;
+  --beamer-header-border: #c5c5e8;
+  --beamer-structure: #3333b3;
+  --beamer-structure-dark: #22228a;
+  --beamer-teal: #007777;
+  --beamer-red: #b81d24;
+  --beamer-set-fill: rgba(114, 168, 232, 0.38);
+  --beamer-set-stroke: #4682cc;
+  --beamer-muted: #6e7280;
+  --beamer-text: #14161f;
+  --beamer-bg: #ffffff;
+  --stage-surround: #151722;
+  --slide-w: 1280px;
+  --slide-h: 720px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--stage-surround);
+  font-family: 'Source Sans 3', 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--beamer-text);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Viewport & Scaling Wrapper */
+#viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#deck-stage {
+  position: relative;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  background: var(--beamer-bg);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transform-origin: center center;
+}
+
+/* Individual Slides */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--beamer-bg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* Beamer Top Header Bar */
+.slide-header {
+  height: 76px;
+  background: var(--beamer-header-bg);
+  padding: 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.slide-header h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0b0c12;
+  letter-spacing: -0.015em;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.slide-header .header-tag {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--beamer-structure);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(51, 51, 179, 0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+/* Main Slide Body */
+.slide-body {
+  flex: 1;
+  padding: 26px 54px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Beamer Footer (USM corner logo + page counter) */
+.slide-footer {
+  position: absolute;
+  right: 22px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.usm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a4e64;
+  letter-spacing: 0.04em;
+}
+
+.usm-crest {
+  height: 34px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.page-num {
+  font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
+  font-size: 16px;
+  color: #222;
+  min-width: 48px;
+  text-align: right;
+}
+
+/* Subtle bottom progress line */
+#progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(51, 51, 179, 0.1);
+  z-index: 10;
+}
+
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--beamer-structure);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Progressive Domain Narrowing (Slide 7 Interactive Visual)
+   ========================================================================== */
+#slide-domain-example .dom-shade-layer-1 {
+  opacity: 0;
+  transition: opacity 0.42s ease;
+}
+
+#slide-domain-example .dom-shade-layer-2 {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+#slide-domain-example[data-current-step="1"] .dom-shade-layer-1 {
+  opacity: 1;
+}
+
+#slide-domain-example[data-current-step="2"] .dom-shade-layer-2,
+#slide-domain-example[data-current-step="3"] .dom-shade-layer-2,
+#slide-domain-example[data-current-step="4"] .dom-shade-layer-2 {
+  opacity: 1;
+}
+
+#slide-domain-example .circle-arc-top {
+  stroke: #3333b3;
+  stroke-width: 2.6;
+  opacity: 1;
+  transition: opacity 0.38s ease, stroke 0.38s ease, stroke-width 0.38s ease;
+}
+
+#slide-domain-example[data-current-step="2"] .circle-arc-top,
+#slide-domain-example[data-current-step="3"] .circle-arc-top,
+#slide-domain-example[data-current-step="4"] .circle-arc-top {
+  stroke: #858bc2;
+  stroke-width: 1.7;
+  stroke-dasharray: 4 4;
+  opacity: 0.55;
+}
+
+.dom-stage-bar {
+  position: relative;
+  width: 390px;
+  max-width: 100%;
+  height: 30px;
+  margin-top: 2px;
+}
+
+.dom-stage-pill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  pointer-events: none;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+#slide-domain-example[data-current-step="0"] .dom-stage-pill[data-stage="0"],
+#slide-domain-example[data-current-step="1"] .dom-stage-pill[data-stage="1"],
+#slide-domain-example[data-current-step="2"] .dom-stage-pill[data-stage="2"],
+#slide-domain-example[data-current-step="3"] .dom-stage-pill[data-stage="3"],
+#slide-domain-example[data-current-step="4"] .dom-stage-pill[data-stage="4"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dom-stage-pill.stage-0 { background: #f2f3f8; color: #676c82; border: 1px solid #dfe2ee; }
+.dom-stage-pill.stage-1 { background: #eeeeff; color: #2b2ba3; border: 1px solid #c9cbf2; }
+.dom-stage-pill.stage-2 { background: #e8f6f6; color: #006666; border: 1px solid #b5dfdf; }
+.dom-stage-pill.stage-3 { background: #fdf0f0; color: #a3181e; border: 1px solid #efc6c8; }
+.dom-stage-pill.stage-4 { background: #e3e6ff; color: #1f2278; border: 1px solid #aab0ec; }
+
+/* ==========================================================================
+   Slide 11: Interactive Delta-Epsilon Limit Construction
+   ========================================================================== */
+#slide-limit-construction #lim-qmark {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+#slide-limit-construction[data-current-step="1"] #lim-qmark,
+#slide-limit-construction[data-current-step="2"] #lim-qmark,
+#slide-limit-construction[data-current-step="3"] #lim-qmark {
+  opacity: 0;
+}
+
+#slide-limit-construction #lim-delta-group {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+#slide-limit-construction[data-current-step="1"] #lim-delta-group,
+#slide-limit-construction[data-current-step="2"] #lim-delta-group,
+#slide-limit-construction[data-current-step="3"] #lim-delta-group {
+  opacity: 1;
+}
+
+#slide-limit-construction .lim-lead-0 {
+  display: block;
+}
+
+#slide-limit-construction .lim-lead-1 {
+  display: none;
+}
+
+#slide-limit-construction[data-current-step="1"] .lim-lead-0,
+#slide-limit-construction[data-current-step="2"] .lim-lead-0,
+#slide-limit-construction[data-current-step="3"] .lim-lead-0 {
+  display: none;
+}
+
+#slide-limit-construction[data-current-step="1"] .lim-lead-1,
+#slide-limit-construction[data-current-step="2"] .lim-lead-1,
+#slide-limit-construction[data-current-step="3"] .lim-lead-1 {
+  display: block;
+}
+
+/* Three-column trajectory cards (Slide 12) */
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.traj-card {
+  background: #fafbff;
+  border: 1px solid #dadcf0;
+  border-top: 3px solid var(--beamer-structure);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.traj-card.traj-teal { border-top-color: var(--beamer-teal); }
+.traj-card.traj-red  { border-top-color: var(--beamer-red); }
+
+.traj-card h4 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #161829;
+  font-family: 'STIX Two Text', Georgia, serif;
+  font-style: italic;
+}
+
+.traj-ex {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e4e6f2;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #202333;
+}
+
+.warn-banner {
+  background: #fff6ed;
+  border: 1px solid #f2c48d;
+  border-left: 4px solid #c96010;
+  border-radius: 8px;
+  padding: 9px 15px;
+  font-size: 15.5px;
+  color: #5b2e07;
+  line-height: 1.4;
+}
+
+.ok-banner {
+  background: #eef9f3;
+  border: 1px solid #a7dfc0;
+  border-left: 4px solid #167a44;
+  border-radius: 8px;
+  padding: 9px 15px;
+  font-size: 15.5px;
+  color: #114c2c;
+  line-height: 1.4;
+}
+
+.danger-banner {
+  background: #fef2f2;
+  border: 1px solid #f0bdbd;
+  border-left: 4px solid var(--beamer-red);
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 15.5px;
+  color: #5e1418;
+  line-height: 1.42;
+}
+
+/* ==========================================================================
+   Title Slide (Exact MAT00225 Cover Layout)
+   ========================================================================== */
+.slide-cover {
+  padding: 32px 84px 60px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.cover-banner {
+  width: 100%;
+  background: var(--beamer-header-bg);
+  padding: 20px 32px;
+  border-radius: 2px;
+}
+
+.cover-banner .cover-kicker {
+  font-size: 27px;
+  font-weight: 700;
+  color: #0b0c12;
+  margin-bottom: 6px;
+}
+
+.cover-banner h1 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #0b0c12;
+  letter-spacing: -0.01em;
+}
+
+.cover-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.cover-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cover-topics {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.cover-chip {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--beamer-structure);
+  background: #f1f1fc;
+  border: 1px solid #d5d5f0;
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+.cover-course {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+.cover-inst {
+  font-size: 17px;
+  color: #333;
+  line-height: 1.4;
+}
+
+.cover-hint {
+  font-size: 14px;
+  color: var(--beamer-muted);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Typography & Beamer Content Helpers
+   ========================================================================== */
+.lead-text {
+  font-size: 23px;
+  line-height: 1.48;
+  color: var(--beamer-text);
+  margin-bottom: 14px;
+}
+
+.small-text {
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--beamer-text);
+}
+
+.accent {
+  color: var(--beamer-structure);
+  font-weight: 600;
+}
+
+.accent-plain {
+  color: var(--beamer-structure);
+}
+
+.teal {
+  color: var(--beamer-teal);
+  font-weight: 600;
+}
+
+.crimson {
+  color: var(--beamer-red);
+  font-weight: 600;
+}
+
+.muted-code {
+  color: var(--beamer-muted);
+  font-weight: 600;
+}
+
+.center-question {
+  text-align: center;
+  font-size: 23px;
+  color: var(--beamer-structure);
+  font-weight: 600;
+  margin: 10px 0 14px;
+}
+
+/* Beamer triangle bullet list */
+.beamer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 8px 0;
+}
+
+.beamer-list li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 21px;
+  line-height: 1.42;
+}
+
+.beamer-list li::before {
+  content: '▶';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 14px;
+  color: var(--beamer-structure);
+}
+
+/* Highlighted formula boxes */
+.formula-box {
+  align-self: center;
+  border: 2px solid #222;
+  background: #ffffff;
+  padding: 12px 30px;
+  border-radius: 2px;
+  font-size: 25px;
+  margin: 10px 0;
+  box-shadow: 0 3px 10px rgba(51, 51, 179, 0.08);
+}
+
+.beamer-block {
+  border-left: 4px solid var(--beamer-structure);
+  background: #f5f5fd;
+  padding: 12px 20px;
+  border-radius: 0 6px 6px 0;
+  margin: 8px 0;
+}
+
+.beamer-block-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--beamer-structure);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.beamer-footnote {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #888;
+  width: 44%;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Grid & Split Layouts */
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  width: 100%;
+}
+
+.two-col-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 24px;
+  align-items: center;
+  width: 100%;
+}
+
+.diagram-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+  justify-items: center;
+  margin: 4px 0 8px;
+}
+
+.example-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  text-align: center;
+  font-size: 22px;
+  margin: 4px 0 10px;
+}
+
+/* Step Cards for Worked Example */
+.step-card {
+  background: #fafaff;
+  border: 1px solid #dcdcfa;
+  border-left: 4px solid var(--beamer-structure);
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin-bottom: 7px;
+  font-size: 17px;
+  line-height: 1.36;
+}
+
+.step-card.step-teal {
+  border-left-color: var(--beamer-teal);
+  background: #f4fbfb;
+  border-color: #cde7e7;
+}
+
+.step-card.step-red {
+  border-left-color: var(--beamer-red);
+  background: #fdf6f6;
+  border-color: #f0d0d2;
+}
+
+.step-card.step-result {
+  border-left-color: #1f2278;
+  background: #ececfa;
+  border-color: #c7c7ee;
+}
+
+.step-label {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+/* Summary Table (Slide 10) */
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+  font-size: 16.5px;
+  line-height: 1.34;
+}
+
+.summary-table th {
+  background: var(--beamer-header-bg);
+  color: #111;
+  font-weight: 700;
+  text-align: left;
+  padding: 9px 14px;
+  border-bottom: 2px solid var(--beamer-structure);
+}
+
+.summary-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid #e2e4f0;
+  vertical-align: middle;
+}
+
+.summary-table tbody tr:nth-child(even) {
+  background: #fafaff;
+}
+
+.pill-tag {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eaeafd;
+  color: var(--beamer-structure);
+}
+
+.pill-tag.teal-pill {
+  background: #e2f4f4;
+  color: var(--beamer-teal);
+}
+
+.pill-tag.dark-pill {
+  background: #e4e6f2;
+  color: #26294a;
+}
+
+/* ==========================================================================
+   Click-to-Reveal (Incremental Steps)
+   ========================================================================== */
+[data-step] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.36s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+[data-step].revealed {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* SVG elements with data-step should fade cleanly without vertical shift bugs */
+svg [data-step] {
+  transform: none;
+  transition: opacity 0.42s ease;
+}
+
+svg [data-step].revealed {
+  opacity: 1;
+}
+
+tr[data-step] {
+  transform: translateX(-8px);
+}
+
+tr[data-step].revealed {
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   Interactive Controls inside Slide 9 (Level Curve Slider)
+   ========================================================================== */
+.interactive-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #f5f5fd;
+  border: 1px solid #d5d5f0;
+  border-radius: 10px;
+  padding: 10px 22px;
+  margin-top: 8px;
+  cursor: default;
+}
+
+.interactive-panel label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--beamer-structure);
+  white-space: nowrap;
+}
+
+.interactive-panel input[type="range"] {
+  width: 240px;
+  accent-color: var(--beamer-structure);
+  cursor: pointer;
+}
+
+.c-status-badge {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1e2030;
+  min-width: 290px;
+}
+
+/* ==========================================================================
+   Floating Presenter HUD (Auto-hides softly; stays out of the way)
+   ========================================================================== */
+#hud {
+  position: fixed;
+  left: 20px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 22, 34, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: #eef0ff;
+  z-index: 40;
+  transition: opacity 0.25s ease;
+  opacity: 0.92;
+  cursor: default;
+}
+
+#hud.idle {
+  opacity: 0.22;
+}
+
+#hud:hover {
+  opacity: 1 !important;
+}
+
+.hud-btn {
+  appearance: none;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #eef0ff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hud-btn:active {
+  transform: scale(0.96);
+}
+
+.hud-btn.primary {
+  background: #4848d0;
+  color: #fff;
+}
+
+.hud-btn.primary:hover {
+  background: #5c5ce0;
+}
+
+.hud-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hud-step-info {
+  font-size: 12.5px;
+  color: #c8ccf0;
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  display: inline-block;
+}
+
+.status-dot.connected {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.status-dot.offline {
+  background: #94a3b8;
+}
+
+/* ==========================================================================
+   Virtual Laser Pointer Overlay
+   ========================================================================== */
+#laser-dot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #ff2a2a 42%, rgba(255, 20, 20, 0) 75%);
+  box-shadow: 0 0 18px 6px rgba(255, 32, 32, 0.65);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  z-index: 30;
+}
+
+#laser-dot.active {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Blackout Overlay
+   ========================================================================== */
+#blackout-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#blackout-overlay.active {
+  display: flex;
+}
+
+/* ==========================================================================
+   QR Remote Modal
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 14, 24, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 70;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  cursor: default;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 540px;
+  background: #ffffff;
+  color: #14161f;
+  border-radius: 16px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.modal-top {
+  background: var(--beamer-header-bg);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-top h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+}
+
+.modal-close {
+  border: none;
+  background: rgba(0, 0, 0, 0.08);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  color: #111;
+}
+
+.modal-close:hover {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.modal-content {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+#qr-box {
+  padding: 14px;
+  background: #fff;
+  border: 2px solid #e4e6f5;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 210px;
+  min-height: 210px;
+}
+
+#qr-box svg {
+  width: 192px;
+  height: 192px;
+  display: block;
+}
+
+.room-code-pill {
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--beamer-structure);
+  background: #f1f1fd;
+  border: 1px dashed var(--beamer-structure);
+  padding: 6px 20px;
+  border-radius: 10px;
+}
+
+.remote-url-row {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+.remote-url-row input {
+  flex: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  padding: 8px 10px;
+  border: 1px solid #d1d5e8;
+  border-radius: 8px;
+  color: #333;
+  background: #f8f9fd;
+}
+
+.remote-url-row button {
+  border: none;
+  background: var(--beamer-structure);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.remote-status-box {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #f6f7fc;
+  color: #3a3f55;
+  border: 1px solid #e2e4f0;
+  text-align: left;
+  line-height: 1.45;
+}
+
+.remote-status-box.ok {
+  background: #ecfdf3;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.remote-status-box.warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+/* ==========================================================================
+   Slide Overview Grid Modal
+   ========================================================================== */
+#overview-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 18, 28, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 65;
+  display: none;
+  flex-direction: column;
+  padding: 28px 40px;
+  overflow-y: auto;
+  cursor: default;
+}
+
+#overview-modal.open {
+  display: flex;
+}
+
+.overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  margin-bottom: 22px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.overview-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+  text-align: left;
+}
+
+.overview-card:hover {
+  transform: translateY(-3px);
+  border-color: #7c7cf0;
+}
+
+.overview-card.current {
+  border-color: #4848d0;
+  box-shadow: 0 0 0 3px rgba(92, 92, 224, 0.35);
+}
+
+.overview-card-top {
+  background: var(--beamer-header-bg);
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #111;
+  display: flex;
+  justify-content: space-between;
+}
+
+.overview-card-body {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #4b5066;
+  line-height: 1.4;
+}
+
+/* Print / PDF Export clean mode */
+@media print {
+  body { background: #fff; overflow: visible; }
+  #hud, .modal-backdrop, #overview-modal, #blackout-overlay, #laser-dot, #progress-track { display: none !important; }
+  #viewport { position: static; display: block; }
+  #deck-stage { transform: none !important; width: auto; height: auto; box-shadow: none; }
+  .slide {
+    position: relative;
+    opacity: 1 !important;
+    visibility: visible !important;
+    page-break-after: always;
+    width: 1280px;
+    height: 720px;
+  }
+  [data-step] { opacity: 1 !important; transform: none !important; }
+}

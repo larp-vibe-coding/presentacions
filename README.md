@@ -1,0 +1,46 @@
+# Presentaciones Interactivas (con Control Remoto QR)
+
+Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a paso al hacer clic**, fórmulas matemáticas en **LaTeX (KaTeX)**, gráficos interactivos y **control remoto desde el teléfono mediante código QR** (WebRTC / PeerJS, 100% estático en **GitHub Pages**).
+
+## Sitio en vivo (GitHub Pages)
+* **Menú principal:** https://larp-vibe-coding.github.io/presentacions/
+* **Control remoto directo (código manual):** https://larp-vibe-coding.github.io/presentacions/shared/remote.html
+* **#1 · MAT00225 — Clases 1, 2 y 3:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-1-2/
+
+---
+
+## Estructura del repositorio
+
+```text
+.
+├── index.html                  # Menú principal con todas las presentaciones
+├── shared/
+│   ├── styles.css              # Tema visual Beamer reutilizable (16:9 escalable)
+│   ├── app.js                  # Motor de diapositivas, pasos por clic y host QR/PeerJS
+│   └── remote.html             # Control remoto móvil universal
+├── mat00225-clases-1-2/
+│   ├── index.html              # Resumen Clases 1 y 2 (10 diapositivas)
+│   └── diagrams.js             # Gráficos 3D/2D en Canvas (paraboloide y curvas de nivel)
+└── .nojekyll                   # Sirve archivos estáticos directos en GitHub Pages
+```
+
+Para agregar futuras presentaciones basta con crear una carpeta nueva (ej. `mat00225-clases-3-4/index.html`) que importe `../shared/styles.css` y `../shared/app.js`, añadir su tarjeta en `index.html` y hacer `git push`.
+
+---
+
+## Cómo presentar usando tu teléfono
+
+1. Abre la presentación en tu **laptop** y presiona **`F`** para pantalla completa.
+2. Presiona **`R`** (o haz clic en **Teléfono (QR)** abajo a la izquierda).
+3. **Escanea el código QR** con la cámara de tu teléfono.
+4. Desde el celular podrás avanzar animaciones clic a clic, ver tus notas, controlar el cronómetro, usar el puntero láser virtual y mover gráficos interactivos en vivo.
+
+### Atajos de teclado en la laptop
+| Tecla | Acción |
+| --- | --- |
+| `Clic` / `→` / `Espacio` | Siguiente animación o diapositiva |
+| `←` / `Backspace` | Retroceder animación o diapositiva |
+| `R` | Mostrar/ocultar código QR del control remoto |
+| `F` | Pantalla completa |
+| `O` | Vista general (y enlace para volver al menú) |
+| `B` | Pantalla negra (pausa) |

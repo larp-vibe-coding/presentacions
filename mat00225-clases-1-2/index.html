@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAT00225 — Resumen Clases 1, 2 y 3 (Presentación Interactiva)</title>
+
+  <!-- Fonts: clean Beamer-like sans + STIX math fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for authentic LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- QR generator + PeerJS (WebRTC P2P for GitHub Pages static remote control) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+
+  <!-- Shared SVG symbols (arrowheads) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#181a24" />
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b81d24" />
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- Main Presentation Viewport -->
+  <main id="viewport" title="Haz clic para avanzar">
+    <div id="deck-stage">
+
+      <!-- Virtual Laser Pointer controlled from phone -->
+      <div id="laser-dot" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SLIDE 1: PORTADA (Formato Beamer MAT00225)
+           ================================================================= -->
+      <section class="slide slide-cover active"
+               data-title="Portada — MAT00225"
+               data-notes="Bienvenidos al resumen de las Clases 1, 2 y 3 de MAT00225. Cubriremos: conjuntos abiertos, cerrados y compactos en R², dominio y curvas de nivel, y límites en varias variables (definición interactiva delta-epsilon, trayectorias notables, límites iterados y coordenadas polares con Teorema del Sándwich).">
+        <div class="cover-banner">
+          <h1>Resumen Clases 1, 2 y 3</h1>
+        </div>
+
+        <div class="cover-visual">
+          <canvas id="cover-paraboloid" aria-label="Gráfica 3D de paraboloide z = x² + y²"></canvas>
+        </div>
+
+        <div class="cover-meta">
+          <div class="cover-topics">
+            <span class="cover-chip">Abiertos, Cerrados y Compactos</span>
+            <span class="cover-chip">Dominio de Funciones</span>
+            <span class="cover-chip">Curvas de Nivel</span>
+            <span class="cover-chip">Límites en ℝ²</span>
+          </div>
+          <div class="cover-course">Cálculo en Varias Variables · MAT00225</div>
+          <div class="cover-inst">
+            Departamento de Matemática<br />
+            Universidad Técnica Federico Santa María
+          </div>
+          <div class="cover-hint">Haz clic o usa → para revelar paso a paso · Tecla R para conectar tu teléfono</div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">1 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2: TOPOLOGÍA EN R² (Motivación — Clase 1 p.16)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Topología en ℝ²"
+               data-notes="Motivar por qué clasificamos conjuntos en R². En la recta real solo hay dos sentidos; en el plano hay infinitas direcciones. Haz clic para mostrar el diagrama, las dos viñetas y la conclusión.">
+        <header class="slide-header">
+          <h2>Topología en $\mathbb{R}^2$</h2>
+          <span class="header-tag">Clase 1</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="lead-text">
+            Para hablar de <strong>diferenciabilidad</strong> necesitamos comprender
+            <span class="accent-plain">cómo podemos movernos en el dominio</span>.
+          </p>
+
+          <div class="diagram-pair" data-step="1" style="margin: 12px 0 18px;">
+            <!-- Left SVG: R with 2 directions -->
+            <svg viewBox="0 0 420 210" width="420" height="210" aria-label="Direcciones en R">
+              <text x="26" y="42" font-family="STIX Two Text, serif" font-size="30" fill="#14161f">ℝ</text>
+              <line x1="28" y1="125" x2="372" y2="125" stroke="#181a24" stroke-width="2.4" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <line x1="200" y1="115" x2="200" y2="135" stroke="#181a24" stroke-width="2.4" />
+              <circle cx="200" cy="125" r="5.5" fill="#b81d24" stroke="#181a24" stroke-width="1.3" />
+              <text x="200" y="160" text-anchor="middle" font-family="STIX Two Text, serif" font-size="22" fill="#14161f">0</text>
+              <text x="386" y="131" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#14161f">x</text>
+              <!-- Two red arrows -->
+              <line x1="184" y1="102" x2="112" y2="102" stroke="#b81d24" stroke-width="2.4" marker-end="url(#arr-red)" />
+              <line x1="216" y1="102" x2="288" y2="102" stroke="#b81d24" stroke-width="2.4" marker-end="url(#arr-red)" />
+            </svg>
+
+            <!-- Right SVG: R^2 with infinite directions -->
+            <svg viewBox="0 0 420 245" width="420" height="245" aria-label="Infinitas direcciones en R²">
+              <text x="48" y="42" font-family="STIX Two Text, serif" font-size="30" fill="#14161f">ℝ²</text>
+              <!-- Axes -->
+              <line x1="56" y1="125" x2="360" y2="125" stroke="#181a24" stroke-width="2.2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <line x1="208" y1="226" x2="208" y2="24" stroke="#181a24" stroke-width="2.2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <text x="372" y="131" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#14161f">x</text>
+              <text x="208" y="16" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#14161f">y</text>
+              <text x="193" y="148" text-anchor="end" font-family="STIX Two Text, serif" font-size="20" fill="#14161f">0</text>
+              <!-- 8 radial red arrows -->
+              <g stroke="#b81d24" stroke-width="2.2" marker-end="url(#arr-red)">
+                <line x1="208" y1="125" x2="262" y2="125" />
+                <line x1="208" y1="125" x2="154" y2="125" />
+                <line x1="208" y1="125" x2="208" y2="71" />
+                <line x1="208" y1="125" x2="208" y2="179" />
+                <line x1="208" y1="125" x2="246" y2="87" />
+                <line x1="208" y1="125" x2="170" y2="87" />
+                <line x1="208" y1="125" x2="246" y2="163" />
+                <line x1="208" y1="125" x2="170" y2="163" />
+              </g>
+              <circle cx="208" cy="125" r="5.5" fill="#b81d24" stroke="#181a24" stroke-width="1.3" />
+            </svg>
+          </div>
+
+          <ul class="beamer-list" style="margin-left: 16px;">
+            <li data-step="2">En $\mathbb{R}$ solo existen dos direcciones posibles: <strong>izquierda o derecha</strong>.</li>
+            <li data-step="3">En $\mathbb{R}^2$, en cambio, podemos movernos en <strong>infinitas direcciones</strong>.</li>
+          </ul>
+
+          <p class="center-question" data-step="4" style="margin-top: 22px;">
+            Por esto clasificamos los conjuntos según su borde y tamaño: <strong>abiertos</strong>, <strong>cerrados</strong>, <strong>acotados</strong> y <strong>compactos</strong>.
+          </p>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">2 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3: CONJUNTOS ABIERTOS (Clase 1 p.17)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Conjuntos abiertos"
+               data-notes="Recalcar la intuición: un abierto NO contiene su borde. Desde cualquier punto interior cabe un pequeño círculo dentro de A. En los ejercicios suele reconocerse por desigualdades estrictas (<, >).">
+        <header class="slide-header">
+          <h2>Conjuntos abiertos</h2>
+          <span class="header-tag">Clase 1 · Tipos de conjunto</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="lead-text">
+            Intuitivamente, un <strong>conjunto es abierto</strong> si <strong>no contiene su borde</strong>.
+          </p>
+          <p class="small-text" data-step="1" style="margin-bottom: 10px;">
+            Esto significa que, desde cualquier punto del conjunto, podemos
+            <span class="accent-plain">movernos un poco en cualquier dirección</span> y <strong>seguimos dentro del conjunto</strong>.
+          </p>
+
+          <div class="diagram-pair" data-step="2">
+            <!-- Open interval in R -->
+            <svg viewBox="0 0 430 185" width="430" height="185" aria-label="Intervalo abierto en R">
+              <rect x="108" y="88" width="214" height="24" fill="rgba(114, 168, 232, 0.42)" />
+              <line x1="36" y1="100" x2="386" y2="100" stroke="#181a24" stroke-width="2.2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <line x1="215" y1="88" x2="215" y2="112" stroke="#181a24" stroke-width="2.2" />
+              <!-- Outward brackets ]  [ -->
+              <path d="M 100 84 H 108 V 116 H 100" fill="none" stroke="#4682cc" stroke-width="3" />
+              <path d="M 330 84 H 322 V 116 H 330" fill="none" stroke="#4682cc" stroke-width="3" />
+              <text x="195" y="66" font-family="STIX Two Text, serif" font-style="italic" font-size="28" fill="#4682cc">A</text>
+              <text x="215" y="138" text-anchor="middle" font-family="STIX Two Text, serif" font-size="22" fill="#14161f">0</text>
+              <text x="400" y="106" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#14161f">x</text>
+            </svg>
+
+            <!-- Open blob in R^2 with dashed boundary & interior neighborhood -->
+            <svg viewBox="0 0 430 245" width="430" height="245" aria-label="Conjunto abierto en R² con borde punteado">
+              <!-- Organic blob matching Beamer slide -->
+              <path d="M 152 62 C 175 74, 210 72, 248 70 C 292 68, 326 105, 320 132 C 314 158, 275 162, 246 184 C 222 204, 198 205, 182 184 C 156 150, 128 96, 134 68 C 137 56, 145 57, 152 62 Z"
+                    fill="rgba(114, 168, 232, 0.38)" stroke="#4682cc" stroke-width="3" stroke-dasharray="8 6" />
+              <!-- Axes -->
+              <line x1="52" y1="130" x2="366" y2="130" stroke="#181a24" stroke-width="2.2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <line x1="215" y1="230" x2="215" y2="24" stroke="#181a24" stroke-width="2.2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <text x="378" y="136" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#14161f">x</text>
+              <text x="215" y="16" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#14161f">y</text>
+              <text x="200" y="152" text-anchor="end" font-family="STIX Two Text, serif" font-size="20" fill="#14161f">0</text>
+              <text x="136" y="48" font-family="STIX Two Text, serif" font-style="italic" font-size="28" fill="#4682cc">A</text>
+              <!-- Interior ball intuition -->
+              <circle cx="268" cy="110" r="20" fill="rgba(184, 29, 36, 0.12)" stroke="#b81d24" stroke-width="1.6" stroke-dasharray="4 3" />
+              <circle cx="268" cy="110" r="3.5" fill="#b81d24" />
+            </svg>
+          </div>
+
+          <div data-step="3" style="margin-top: 2px;">
+            <div style="font-weight: 700; font-size: 19px; margin-bottom: 4px;">Ejemplo</div>
+            <div class="example-row">
+              <div>$A = \{x \in \mathbb{R} : a < x < b\}$</div>
+              <div>$A = \{(x, y) \in \mathbb{R}^2 : x^2 + y^2 < 1\}$</div>
+            </div>
+          </div>
+
+          <p class="small-text" data-step="4" style="margin-top: 12px;">
+            Algebraicamente, los conjuntos abiertos suelen representarse con
+            <span class="accent">desigualdades estrictas ($<,\; >$)</span> (y se dibujan con <strong>borde punteado</strong>).
+          </p>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">3 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4: CONJUNTOS CERRADOS (Clase 1 p.18, 19, 21)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Conjuntos cerrados"
+               data-notes="Un conjunto cerrado SÍ contiene su borde (todos sus puntos límite). Mencionar el recuadro final: un punto aislado (singleton) o una curva frontera sola también son cerrados, y todo R o R² es abierto y cerrado a la vez (clopen).">
+        <header class="slide-header">
+          <h2>Conjuntos cerrados</h2>
+          <span class="header-tag">Clase 1 · Tipos de conjunto</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="lead-text" style="margin-bottom: 6px;">
+            Un <strong>conjunto es cerrado</strong> si <strong>contiene su borde</strong>. En este caso, cualquier punto límite pertenece al conjunto.
+          </p>
+
+          <div class="diagram-pair" data-step="1">
+            <!-- Closed interval in R -->
+            <svg viewBox="0 0 430 165" width="430" height="165" aria-label="Intervalo cerrado en R">
+              <rect x="108" y="76" width="214" height="24" fill="rgba(114, 168, 232, 0.42)" />
+              <line x1="36" y1="88" x2="386" y2="88" stroke="#181a24" stroke-width="2.2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <line x1="215" y1="76" x2="215" y2="100" stroke="#181a24" stroke-width="2.2" />
+              <!-- Inward brackets [  ] -->
+              <path d="M 116 72 H 108 V 104 H 116" fill="none" stroke="#4682cc" stroke-width="3" />
+              <path d="M 314 72 H 322 V 104 H 314" fill="none" stroke="#4682cc" stroke-width="3" />
+              <text x="195" y="54" font-family="STIX Two Text, serif" font-style="italic" font-size="28" fill="#4682cc">A</text>
+              <text x="215" y="126" text-anchor="middle" font-family="STIX Two Text, serif" font-size="22" fill="#14161f">0</text>
+              <text x="400" y="94" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#14161f">x</text>
+            </svg>
+
+            <!-- Closed blob in R^2 with solid boundary -->
+            <svg viewBox="0 0 430 220" width="430" height="220" aria-label="Conjunto cerrado en R² con borde sólido">
+              <path d="M 152 54 C 175 66, 210 64, 248 62 C 292 60, 326 95, 320 120 C 314 146, 275 150, 246 170 C 222 188, 198 189, 182 170 C 156 138, 128 86, 134 60 C 137 48, 145 49, 152 54 Z"
+                    fill="rgba(114, 168, 232, 0.38)" stroke="#4682cc" stroke-width="3.2" />
+              <line x1="52" y1="118" x2="366" y2="118" stroke="#181a24" stroke-width="2.2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <line x1="215" y1="208" x2="215" y2="20" stroke="#181a24" stroke-width="2.2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <text x="378" y="124" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#14161f">x</text>
+              <text x="215" y="14" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#14161f">y</text>
+              <text x="200" y="140" text-anchor="end" font-family="STIX Two Text, serif" font-size="20" fill="#14161f">0</text>
+              <text x="136" y="42" font-family="STIX Two Text, serif" font-style="italic" font-size="28" fill="#4682cc">A</text>
+            </svg>
+          </div>
+
+          <div data-step="2">
+            <div style="font-weight: 700; font-size: 18px; margin-bottom: 2px;">Ejemplo</div>
+            <div class="example-row" style="font-size: 21px;">
+              <div>$A = \{x \in \mathbb{R} : a \le x \le b\}$</div>
+              <div>$A = \{(x, y) \in \mathbb{R}^2 : x^2 + y^2 \le 1\}$</div>
+            </div>
+          </div>
+
+          <p class="small-text" data-step="3" style="margin-top: 4px;">
+            Algebraicamente, aparecen <span class="accent">desigualdades no estrictas ($\le,\; \ge$)</span> (y se dibujan con <strong>borde sólido</strong>).
+          </p>
+
+          <div class="beamer-block" data-step="4" style="margin-top: 10px;">
+            <div class="beamer-block-title">Casos especiales vistos en Clase 1</div>
+            <ul class="beamer-list" style="gap: 4px; margin: 2px 0;">
+              <li style="font-size: 17.5px;">Un único punto (<em>singleton</em>) en $\mathbb{R}$ o solo la curva frontera en $\mathbb{R}^2$ son <strong>conjuntos cerrados</strong>.</li>
+              <li style="font-size: 17.5px;">Todo $\mathbb{R}$ o todo $\mathbb{R}^2$ no tiene frontera en el espacio: es <strong>abierto y cerrado a la vez</strong> (<em>clopen</em>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">4 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5: CONJUNTOS ACOTADOS Y COMPACTOS (Clase 1 p.20)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Conjuntos acotados y compactos"
+               data-notes="Conectar con el caso de todo R²: ser cerrado no garantiza estar 'encerrado'. Un conjunto es acotado si cabe dentro de una bola abierta suficientemente grande. En R^n, compacto = cerrado + acotado (Teorema de Heine-Borel).">
+        <header class="slide-header">
+          <h2>Conjuntos acotados y compactos</h2>
+          <span class="header-tag">Clase 1 · Tipos de conjunto</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="small-text" style="margin-bottom: 8px;">
+            Que un conjunto sea <strong>cerrado no es suficiente</strong> para tener <span class="accent-plain">"control geométrico"</span> (ej: $\mathbb{R}^2$ es cerrado pero infinito).
+          </p>
+
+          <p class="lead-text" data-step="1" style="font-size: 21px; margin-bottom: 4px;">
+            Un conjunto es <strong>acotado</strong> si puede quedar contenido dentro de una <span class="accent">bola abierta</span> suficientemente grande.
+          </p>
+
+          <div class="diagram-pair" data-step="2" style="margin: 2px 0 8px;">
+            <!-- Bounded set in R -->
+            <svg viewBox="0 0 430 165" width="430" height="165" aria-label="Conjunto acotado en R">
+              <!-- Outer gray open ball (interval) -->
+              <rect x="68" y="68" width="294" height="36" fill="rgba(160, 165, 180, 0.28)" />
+              <path d="M 60 66 H 68 V 106 H 60" fill="none" stroke="#333" stroke-width="2.6" />
+              <path d="M 370 66 H 362 V 106 H 370" fill="none" stroke="#333" stroke-width="2.6" />
+              <!-- Inner closed set A -->
+              <rect x="108" y="75" width="214" height="22" fill="rgba(114, 168, 232, 0.48)" />
+              <path d="M 116 72 H 108 V 100 H 116" fill="none" stroke="#4682cc" stroke-width="2.8" />
+              <path d="M 314 72 H 322 V 100 H 314" fill="none" stroke="#4682cc" stroke-width="2.8" />
+              <!-- Axis -->
+              <line x1="28" y1="86" x2="394" y2="86" stroke="#181a24" stroke-width="2.2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <line x1="215" y1="75" x2="215" y2="97" stroke="#181a24" stroke-width="2.2" />
+              <text x="195" y="54" font-family="STIX Two Text, serif" font-style="italic" font-size="28" fill="#4682cc">A</text>
+              <text x="215" y="124" text-anchor="middle" font-family="STIX Two Text, serif" font-size="21" fill="#14161f">0</text>
+              <text x="406" y="92" font-family="STIX Two Text, serif" font-style="italic" font-size="23" fill="#14161f">x</text>
+            </svg>
+
+            <!-- Bounded & closed = compact in R^2 -->
+            <svg viewBox="0 0 430 245" width="430" height="245" aria-label="Conjunto compacto en R² encerrado en una bola abierta">
+              <!-- Outer gray dashed open ball -->
+              <circle cx="215" cy="126" r="100" fill="rgba(165, 170, 185, 0.26)" stroke="#7d8294" stroke-width="2.5" stroke-dasharray="7 5" />
+              <!-- Inner closed blob A -->
+              <path d="M 164 68 C 184 78, 212 76, 245 74 C 282 72, 304 102, 299 126 C 294 148, 262 152, 238 172 C 218 188, 198 189, 184 172 C 162 144, 142 96, 148 73 C 151 62, 158 63, 164 68 Z"
+                    fill="rgba(114, 168, 232, 0.46)" stroke="#4682cc" stroke-width="3" />
+              <!-- Axes -->
+              <line x1="60" y1="126" x2="368" y2="126" stroke="#181a24" stroke-width="2.1" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <line x1="215" y1="238" x2="215" y2="18" stroke="#181a24" stroke-width="2.1" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <text x="380" y="132" font-family="STIX Two Text, serif" font-style="italic" font-size="23" fill="#14161f">x</text>
+              <text x="215" y="14" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="23" fill="#14161f">y</text>
+              <text x="200" y="148" text-anchor="end" font-family="STIX Two Text, serif" font-size="20" fill="#14161f">0</text>
+              <text x="166" y="56" font-family="STIX Two Text, serif" font-style="italic" font-size="27" fill="#4682cc">A</text>
+              <text x="310" y="52" font-family="Source Sans 3, sans-serif" font-size="14" font-weight="600" fill="#63687a">Bola abierta</text>
+            </svg>
+          </div>
+
+          <div class="beamer-block" data-step="3">
+            <p class="lead-text" style="margin-bottom: 4px; font-size: 22px;">
+              En $\mathbb{R}^n$, un conjunto es <strong>compacto</strong><sup>1</sup> si es
+              <span class="accent">cerrado</span> y <span class="accent">acotado</span>.
+            </p>
+            <p class="small-text" style="font-size: 17.5px; color: #30344a;">
+              <strong>Ejemplo:</strong> $D = \{(x,y)\in\mathbb{R}^2 : x^2+y^2 \le 1\}$ es cerrado (usa $\le$) y acotado (cabe en la bola $x^2+y^2 < 4$) $\implies$ <strong>es compacto</strong>.
+            </p>
+          </div>
+
+          <div class="beamer-footnote" data-step="3">
+            <sup>1</sup> ¡Muy útiles para optimizar! (Garantizan extremos globales en funciones continuas).
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">5 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6: DOMINIO DE UNA FUNCIÓN EN R² (Clase 2 p.7–8)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Dominio de una función en ℝ²"
+               data-notes="Pasamos a la Clase 2: dominio de funciones de dos variables. Mostrar cómo se extrapola la idea desde R hacia R², definir dom(f) y repasar las 3 restricciones clásicas que siempre se revisan.">
+        <header class="slide-header">
+          <h2>Dominio de una función en $\mathbb{R}^2$</h2>
+          <span class="header-tag">Clase 2 · Caso bivariado</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="lead-text" style="font-size: 21.5px; margin-bottom: 14px;">
+            Dada $f : \mathbb{R}^2 \to \mathbb{R}$, <strong>no necesariamente</strong> todos los pares $(x,y) \in \mathbb{R}^2$ representan valores <span class="accent-plain">admisibles</span> para la función.
+          </p>
+
+          <div class="two-col" style="gap: 30px; align-items: center;">
+            <!-- Left: Exact TikZ-style diagram from Clase 2 p.7 -->
+            <div data-step="1" style="display:flex; flex-direction:column; align-items:center;">
+              <svg viewBox="0 0 540 340" width="540" height="340" aria-label="Diagrama de dominio de f en R² hacia R">
+                <!-- Tilted gray xy-plane -->
+                <polygon points="105,115 365,115 280,265 20,265" fill="#f1f2f6" />
+                <!-- Blue domain region dom(f) -->
+                <path d="M 148 164 C 175 154, 212 162, 232 178 C 254 196, 260 220, 234 234 C 204 250, 152 246, 136 220 C 122 198, 125 172, 148 164 Z"
+                      fill="rgba(114, 168, 232, 0.45)" stroke="#4682cc" stroke-width="2.5" />
+                <!-- Axes on tilted plane -->
+                <line x1="90" y1="190" x2="310" y2="190" stroke="#181a24" stroke-width="2.1" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <line x1="255" y1="125" x2="128" y2="262" stroke="#181a24" stroke-width="2.1" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <text x="320" y="196" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#14161f">y</text>
+                <text x="116" y="276" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#14161f">x</text>
+
+                <!-- Projections for (x0, y0) -->
+                <line x1="166" y1="220" x2="218" y2="220" stroke="#181a24" stroke-width="1.8" stroke-dasharray="6 4" />
+                <line x1="242" y1="190" x2="218" y2="220" stroke="#181a24" stroke-width="1.8" stroke-dasharray="6 4" />
+                <text x="148" y="224" text-anchor="end" font-family="STIX Two Text, serif" font-style="italic" font-size="22" fill="#b81d24">x₀</text>
+                <text x="248" y="178" font-family="STIX Two Text, serif" font-style="italic" font-size="22" fill="#b81d24">y₀</text>
+                <text x="166" y="274" font-family="STIX Two Text, serif" font-size="24" fill="#4682cc">dom(f)</text>
+
+                <!-- Point (x0, y0) -->
+                <circle cx="218" cy="220" r="5.5" fill="#b81d24" stroke="#181a24" stroke-width="1.2" />
+
+                <!-- Vertical target line R -->
+                <line x1="448" y1="45" x2="448" y2="295" stroke="#181a24" stroke-width="2.2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <line x1="439" y1="195" x2="457" y2="195" stroke="#181a24" stroke-width="2" />
+                <text x="448" y="34" text-anchor="middle" font-family="STIX Two Text, serif" font-size="22" fill="#14161f">+∞</text>
+                <text x="448" y="318" text-anchor="middle" font-family="STIX Two Text, serif" font-size="22" fill="#14161f">−∞</text>
+                <text x="466" y="201" font-family="STIX Two Text, serif" font-size="21" fill="#14161f">0</text>
+
+                <!-- Red dashed curved arrow f -->
+                <path d="M 225 224 C 310 265, 345 128, 438 118" fill="none" stroke="#b81d24" stroke-width="2.1" stroke-dasharray="6 5" marker-end="url(#arr-red)" />
+                <text x="342" y="226" font-family="STIX Two Text, serif" font-style="italic" font-size="26" fill="#b81d24">f</text>
+
+                <!-- Image point f(x0, y0) -->
+                <circle cx="448" cy="118" r="5.5" fill="#b81d24" stroke="#181a24" stroke-width="1.2" />
+                <text x="460" y="124" font-family="STIX Two Text, serif" font-style="italic" font-size="21" fill="#b81d24">f(x₀,y₀)</text>
+              </svg>
+            </div>
+
+            <!-- Right: Formal definition & checklist -->
+            <div style="display:flex; flex-direction:column; gap: 14px;">
+              <div class="beamer-block" data-step="2">
+                <div class="beamer-block-title">Definición formal</div>
+                <div style="font-size: 21px; color: var(--beamer-structure); margin: 6px 0; text-align:center;">
+                  $$\operatorname{dom}(f) = \{(x, y) \in \mathbb{R}^2 : f(x, y) \in \mathbb{R}\}$$
+                </div>
+                <div style="font-size: 16.5px; color: #464b62; margin-top: 6px;">
+                  Asociado al dominio, el <strong>recorrido</strong> son los valores $z$ alcanzados:<br />
+                  $\operatorname{rec}(f) = \{z \in \mathbb{R} : \exists\,(x,y)\in\operatorname{dom}(f),\; z = f(x,y)\}$.
+                </div>
+              </div>
+
+              <div data-step="3">
+                <div style="font-weight: 700; font-size: 19px; color: #14161f; margin-bottom: 6px;">
+                  ¿Cómo encontrar $\operatorname{dom}(f)$ paso a paso?
+                </div>
+                <ul class="beamer-list" style="gap: 8px;">
+                  <li style="font-size: 18.5px;"><strong>Fracciones:</strong> denominador $\neq 0$.</li>
+                  <li style="font-size: 18.5px;"><strong>Raíces pares</strong> ($\sqrt{\cdot}$): argumento $\ge 0$.</li>
+                  <li style="font-size: 18.5px;"><strong>Logaritmos</strong> ($\ln$): argumento $> 0$.</li>
+                  <li style="font-size: 18.5px;"><strong>Intersectar</strong> todas las condiciones y graficar la región en $\mathbb{R}^2$ (<span class="accent-plain">sólido</span> si $\le,\ge$; <span class="accent-plain">punteado</span> si $<,>,\neq$).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">6 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7: EJEMPLO RESUELTO DE DOMINIO (Clase 2 p.9 y p.10)
+           ================================================================= -->
+      <section class="slide"
+               id="slide-domain-example"
+               data-title="Ejemplo: Encontrar el dominio"
+               data-notes="Este es el ejercicio de pizarra de la Clase 2 (pág. 9). Cada clic acota visualmente el dominio sombreado en R²: primero todo el exterior del círculo unitario, luego se recorta la zona superior con y < |x|, después se excluye la curva roja y = |x| − 1, y finalmente se concluye dom(f) y el contraste con ln(x²+y²+1).">
+        <header class="slide-header">
+          <h2>Ejemplo: Encontrar el dominio</h2>
+          <span class="header-tag">Clase 2 · Desarrollo paso a paso</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 48px 46px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 8px;">
+            <div style="font-size: 19px;">
+              Halle y grafique el dominio de:
+              <span style="margin-left: 10px; font-size: 20px;">$f(x,y) = \dfrac{\sqrt{x^2 + y^2 - 1}}{\ln(|x| - y)}$</span>
+            </div>
+          </div>
+
+          <div class="two-col-wide" style="align-items: center;">
+            <!-- Left column: 4 incremental algebraic steps -->
+            <div>
+              <div class="step-card" data-step="1">
+                <div class="step-label accent">1. Raíz cuadrada ($\ge 0$)</div>
+                <div>$x^2 + y^2 - 1 \ge 0 \iff x^2 + y^2 \ge 1$</div>
+                <div style="font-size: 14.5px; color: #474d66;">Todo $\mathbb{R}^2$ exterior a la circunferencia unitaria (incluye el borde <strong>sólido</strong>).</div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2">
+                <div class="step-label teal">2. Argumento del logaritmo ($> 0$)</div>
+                <div>$|x| - y > 0 \iff y < |x|$</div>
+                <div style="font-size: 14.5px; color: #365a5a;">Acota la región a solo lo estrictamente bajo la "V" $y = |x|$ (borde <strong>punteado</strong>).</div>
+              </div>
+
+              <div class="step-card step-red" data-step="3">
+                <div class="step-label crimson">3. Denominador distinto de cero ($\neq 0$)</div>
+                <div>$\ln(|x| - y) \neq 0 \iff |x| - y \neq 1 \iff y \neq |x| - 1$</div>
+                <div style="font-size: 14.5px; color: #6e3538;">Se excluye la curva $y = |x|-1$ y sus cortes $(-1,0),(0,-1),(1,0)$.</div>
+              </div>
+
+              <div class="step-card step-result" data-step="4" style="margin-bottom: 0; padding: 7px 14px;">
+                <div class="step-label" style="color:#1f2278;">4. Dominio final</div>
+                <div style="font-size: 16px; margin: 1px 0;">
+                  $\operatorname{dom}(f) = \{(x,y)\in\mathbb{R}^2 : x^2+y^2 \ge 1,\; y < |x|,\; y \neq |x|-1\}$
+                </div>
+                <div style="font-size: 13.8px; color: #3e4260; margin-top: 3px; border-top: 1px solid #d1d3ee; padding-top: 3px;">
+                  <strong>Contraste (Clase 2):</strong> en $g(x,y) = \ln(x^2+y^2+1)$, como $x^2+y^2+1 \ge 1 > 0$, $\operatorname{dom}(g) = \mathbb{R}^2$ y $\operatorname{rec}(g) = [0,+\infty)$.
+                </div>
+              </div>
+            </div>
+
+            <!-- Right column: Progressive narrowing SVG plot of dom(f) -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <svg viewBox="0 0 420 400" width="390" height="372" style="max-width:100%; height:auto;" aria-label="Gráfico del dominio de f(x,y)">
+                <defs>
+                  <clipPath id="plot-clip">
+                    <rect x="26" y="22" width="368" height="356" />
+                  </clipPath>
+                  <!-- Mask for Step 1: whole plane R^2 EXCEPT interior of unit circle (x^2 + y^2 >= 1) -->
+                  <mask id="mask-ext-circle">
+                    <rect x="26" y="22" width="368" height="356" fill="white" />
+                    <circle cx="210" cy="200" r="55" fill="black" />
+                  </mask>
+                  <!-- Mask for Steps 2-4: narrowed to y < |x| AND x^2 + y^2 >= 1 -->
+                  <mask id="dom-region-mask">
+                    <rect x="0" y="0" width="420" height="400" fill="black" />
+                    <polygon points="26,16 210,200 394,16 394,378 26,378" fill="white" />
+                    <circle cx="210" cy="200" r="55" fill="black" />
+                  </mask>
+                </defs>
+
+                <!-- Subtle coordinate grid (unit = 55px, origin = 210, 200) -->
+                <g stroke="#eceef7" stroke-width="1">
+                  <line x1="45" y1="22" x2="45" y2="378" />
+                  <line x1="100" y1="22" x2="100" y2="378" />
+                  <line x1="155" y1="22" x2="155" y2="378" />
+                  <line x1="265" y1="22" x2="265" y2="378" />
+                  <line x1="320" y1="22" x2="320" y2="378" />
+                  <line x1="375" y1="22" x2="375" y2="378" />
+                  <line x1="26" y1="35" x2="394" y2="35" />
+                  <line x1="26" y1="90" x2="394" y2="90" />
+                  <line x1="26" y1="145" x2="394" y2="145" />
+                  <line x1="26" y1="255" x2="394" y2="255" />
+                  <line x1="26" y1="310" x2="394" y2="310" />
+                  <line x1="26" y1="365" x2="394" y2="365" />
+                </g>
+
+                <!-- PROGRESSIVE SHADING: Step 1 (exterior of circle) -> narrows at Step 2+ to (exterior of circle AND y < |x|) -->
+                <g clip-path="url(#plot-clip)">
+                  <rect class="dom-shade-layer-1" x="26" y="22" width="368" height="356" fill="rgba(100, 158, 232, 0.35)" mask="url(#mask-ext-circle)" />
+                  <rect class="dom-shade-layer-2" x="26" y="22" width="368" height="356" fill="rgba(100, 158, 232, 0.35)" mask="url(#dom-region-mask)" />
+                </g>
+
+                <!-- Axes -->
+                <line x1="26" y1="200" x2="396" y2="200" stroke="#181a24" stroke-width="1.8" marker-end="url(#arr-black)" />
+                <line x1="210" y1="378" x2="210" y2="20" stroke="#181a24" stroke-width="1.8" marker-end="url(#arr-black)" />
+                <text x="398" y="218" font-family="STIX Two Text, serif" font-style="italic" font-size="18" fill="#14161f">x</text>
+                <text x="220" y="26" font-family="STIX Two Text, serif" font-style="italic" font-size="18" fill="#14161f">y</text>
+
+                <!-- Tick numbers shifted cleanly away from circle and hollow dots -->
+                <text x="278" y="219" text-anchor="start" font-size="12.5" font-weight="600" fill="#3c4054">1</text>
+                <text x="142" y="219" text-anchor="end" font-size="12.5" font-weight="600" fill="#3c4054">−1</text>
+                <text x="196" y="272" text-anchor="end" font-size="12.5" font-weight="600" fill="#3c4054">−1</text>
+                <text x="197" y="140" text-anchor="end" font-size="12.5" font-weight="600" fill="#3c4054">1</text>
+
+                <!-- STEP 1: Unit circle x^2 + y^2 = 1 (split into bottom valid arc + top arc that dims at Step 2) -->
+                <g data-step="1">
+                  <!-- Top 90-deg arc (included in Step 1, dimmed/dashed in Step 2+ when y >= |x| is cut) -->
+                  <path class="circle-arc-top" d="M 171.11 161.11 A 55 55 0 0 1 248.89 161.11" fill="none" />
+                  <!-- Bottom 270-deg arc (remains solid included boundary throughout) -->
+                  <path d="M 171.11 161.11 A 55 55 0 1 0 248.89 161.11" fill="none" stroke="#3333b3" stroke-width="2.6" />
+                  <!-- Clean callout label outside circle pointing to boundary -->
+                  <rect x="44" y="274" width="110" height="24" rx="5" fill="#ffffff" fill-opacity="0.94" stroke="#3333b3" stroke-width="1" />
+                  <text x="99" y="290" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3333b3">x² + y² = 1</text>
+                  <line x1="142" y1="274" x2="171" y2="241" stroke="#3333b3" stroke-width="1.3" stroke-dasharray="3 2" />
+                </g>
+
+                <!-- STEP 2: Dashed V-curve y = |x| (cuts away the upper wedge) -->
+                <g data-step="2" clip-path="url(#plot-clip)">
+                  <polyline points="32,22 210,200 388,22" fill="none" stroke="#007777" stroke-width="2.6" stroke-dasharray="7 5" />
+                  <rect x="242" y="34" width="62" height="22" rx="4" fill="#ffffff" fill-opacity="0.94" />
+                  <text x="273" y="49" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="700" fill="#007777">y = |x|</text>
+                  <!-- Open circles where y = |x| hits unit circle -->
+                  <circle cx="171.11" cy="161.11" r="4.3" fill="#fff" stroke="#007777" stroke-width="2" />
+                  <circle cx="248.89" cy="161.11" r="4.3" fill="#fff" stroke="#007777" stroke-width="2" />
+                </g>
+
+                <!-- STEP 3: Excluded shifted V-curve y = |x| - 1 (slices a crisp white exclusion line through the shaded region) -->
+                <g data-step="3" clip-path="url(#plot-clip)">
+                  <polyline points="26,71 210,255 394,71" fill="none" stroke="#ffffff" stroke-width="5.5" />
+                  <polyline points="26,71 210,255 394,71" fill="none" stroke="#b81d24" stroke-width="2.5" stroke-dasharray="6 5" />
+                  <rect x="294" y="164" width="90" height="22" rx="4" fill="#ffffff" fill-opacity="0.94" />
+                  <text x="339" y="179" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="700" fill="#b81d24">y ≠ |x| − 1</text>
+                  <!-- Hollow points at (-1,0), (0,-1), (1,0) -->
+                  <circle cx="155" cy="200" r="4.5" fill="#fff" stroke="#b81d24" stroke-width="2.2" />
+                  <circle cx="210" cy="255" r="4.5" fill="#fff" stroke="#b81d24" stroke-width="2.2" />
+                  <circle cx="265" cy="200" r="4.5" fill="#fff" stroke="#b81d24" stroke-width="2.2" />
+                </g>
+
+                <!-- STEP 4: Final dom(f) label -->
+                <g data-step="4">
+                  <text x="292" y="346" text-anchor="middle" font-family="STIX Two Text, serif" font-weight="600" font-size="22" fill="#2b5ea8">dom(f)</text>
+                </g>
+              </svg>
+
+              <!-- Live status pill showing how the shaded domain narrows at each click -->
+              <div class="dom-stage-bar" aria-live="polite">
+                <div class="dom-stage-pill stage-0" data-stage="0">Plano ℝ² — haz clic para aplicar cada restricción</div>
+                <div class="dom-stage-pill stage-1" data-stage="1">Paso 1: todo ℝ² excepto el interior del círculo</div>
+                <div class="dom-stage-pill stage-2" data-stage="2">Paso 2: acotado a la región bajo y = |x|</div>
+                <div class="dom-stage-pill stage-3" data-stage="3">Paso 3: se excluye la curva roja y = |x| − 1</div>
+                <div class="dom-stage-pill stage-4" data-stage="4">Paso 4: dominio final dom(f)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">7 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 8: CURVAS DE NIVEL — INTUICIÓN Y DEFINICIÓN (Clase 2 p.18–19)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Curvas de nivel"
+               data-notes="Conectar con mapas topográficos: para dibujar una superficie 3D en una hoja 2D, hacemos cortes horizontales a altura constante z = c y los proyectamos al plano xy. Enfatizar la fórmula en caja L_c(f).">
+        <header class="slide-header">
+          <h2>Curvas de nivel</h2>
+          <span class="header-tag">Clase 2 · Mapas topográficos</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="center-question" style="margin-top: 0; margin-bottom: 12px;">
+            ¿Cómo podemos "esbozar" en 2D la gráfica de una función $z = f(x,y)$?
+            <span style="color:#14161f; margin-left: 8px;">¡Mapas topográficos!</span>
+          </p>
+
+          <div class="two-col" style="gap: 28px; align-items: center;">
+            <!-- Left: Concept & boxed formula -->
+            <div style="display:flex; flex-direction:column; gap: 12px;">
+              <ul class="beamer-list" data-step="1">
+                <li style="font-size: 20px;">Supongamos que la altura de una montaña está dada por $z = f(x,y)$.</li>
+                <li style="font-size: 20px;">Hacemos un <strong>corte horizontal</strong> a una altura constante $z = c$ y proyectamos la intersección al plano $xy$.</li>
+              </ul>
+
+              <div class="formula-box" data-step="3" style="font-size: 20px; padding: 10px 22px; margin: 10px 0;">
+                $$L_c(f) = \{(x, y) \in \mathbb{R}^2 : f(x, y) = c\}$$
+              </div>
+
+              <div class="beamer-block" data-step="4">
+                <div class="beamer-block-title">Interpretación geométrica</div>
+                <ul class="beamer-list" style="gap: 6px; margin: 2px 0;">
+                  <li style="font-size: 17.5px;">Curvas <strong>más juntas</strong> $\implies$ pendiente más empinada.</li>
+                  <li style="font-size: 17.5px;">Curvas de <strong>distinto nivel</strong> ($c_1 \neq c_2$) nunca se intersectan.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right: Clean Topographic Mountain + Projected Contours SVG -->
+            <div data-step="2" style="display:flex; justify-content:center; width:100%;">
+              <svg viewBox="0 0 510 412" width="495" height="400" style="max-width:100%; height:auto;" aria-label="Cortes horizontales de una montaña proyectados como curvas de nivel">
+                <!-- Upper plane (3D terrain base) -->
+                <polygon points="85,175 265,135 460,185 280,235" fill="#e6e8f2" stroke="#555a70" stroke-width="1.6" />
+
+                <!-- Horizontal slicing planes (dashed guides) -->
+                <g stroke="#b6bad0" stroke-width="1.2" stroke-dasharray="5 4" fill="none">
+                  <line x1="85" y1="145" x2="460" y2="145" />
+                  <line x1="85" y1="108" x2="460" y2="108" />
+                  <line x1="85" y1="72" x2="460" y2="72" />
+                </g>
+
+                <!-- 3D Mountain silhouette -->
+                <path d="M 122 182 C 150 170, 174 128, 200 124 C 224 121, 240 144, 266 138 C 296 130, 326 42, 354 44 C 380 46, 396 146, 424 176 C 392 198, 328 212, 268 206 C 206 200, 152 198, 122 182 Z"
+                      fill="#ffffff" stroke="#181a24" stroke-width="2.2" />
+
+                <!-- Level contours drawn on the 3D mountain -->
+                <path d="M 148 166 C 185 182, 345 190, 405 162" fill="none" stroke="#4682cc" stroke-width="2" />
+                <path d="M 176 142 C 200 152, 248 156, 286 144 C 318 148, 366 148, 386 132" fill="none" stroke="#3333b3" stroke-width="2" />
+                <path d="M 310 105 C 332 115, 366 112, 376 98" fill="none" stroke="#3333b3" stroke-width="2.2" />
+                <path d="M 332 70 C 344 77, 362 75, 368 66" fill="none" stroke="#b81d24" stroke-width="2.2" />
+
+                <!-- Elevation labels on 3D mountain -->
+                <text x="412" y="160" font-size="13" font-weight="700" fill="#4682cc">c = 1</text>
+                <text x="394" y="130" font-size="13" font-weight="700" fill="#3333b3">c = 2</text>
+                <text x="385" y="99" font-size="13" font-weight="700" fill="#3333b3">c = 3</text>
+                <text x="376" y="68" font-size="13" font-weight="700" fill="#b81d24">c = 4</text>
+
+                <!-- Vertical dashed projection lines -->
+                <g stroke="#8e94ad" stroke-width="1.4" stroke-dasharray="5 5">
+                  <line x1="122" y1="182" x2="122" y2="324" />
+                  <line x1="424" y1="176" x2="424" y2="318" />
+                  <line x1="354" y1="44" x2="354" y2="310" />
+                  <line x1="200" y1="124" x2="200" y2="322" />
+                </g>
+
+                <!-- Lower plane (2D contour map in R^2) -->
+                <polygon points="85,318 265,278 460,328 280,378" fill="#dfe2f0" stroke="#555a70" stroke-width="1.6" />
+
+                <!-- Projected concentric contours on the lower plane -->
+                <path d="M 134 324 C 165 304, 245 300, 310 304 C 378 308, 418 320, 405 332 C 392 346, 308 358, 232 350 C 166 344, 118 336, 134 324 Z"
+                      fill="rgba(114, 168, 232, 0.25)" stroke="#4682cc" stroke-width="2" />
+                <path d="M 164 323 C 185 312, 224 314, 256 320 C 296 312, 362 308, 384 320 C 394 328, 356 340, 300 338 C 254 336, 178 336, 164 323 Z"
+                      fill="rgba(51, 51, 179, 0.14)" stroke="#3333b3" stroke-width="2" />
+                <!-- Secondary peak loop -->
+                <ellipse cx="200" cy="322" rx="18" ry="6" fill="rgba(51, 51, 179, 0.18)" stroke="#3333b3" stroke-width="1.8" />
+                <!-- Main peak loops -->
+                <ellipse cx="348" cy="316" rx="28" ry="10" fill="rgba(51, 51, 179, 0.18)" stroke="#3333b3" stroke-width="2" />
+                <ellipse cx="352" cy="313" rx="13" ry="5" fill="rgba(184, 29, 36, 0.25)" stroke="#b81d24" stroke-width="2.2" />
+
+                <text x="275" y="396" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="16" font-weight="600" fill="#3333b3">
+                  Proyección en el plano xy: mapa de curvas de nivel L_c(f)
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">8 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 9: CURVAS DE NIVEL — EJEMPLO INTERACTIVO (Clase 2 p.20)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Ejemplo: Curvas de nivel de x² + y²"
+               data-notes="Ejemplo de la Clase 2 pág. 20: paraboloide z = x² + y² cortado por el plano z = c. Cuando aparezca el control interactivo en el paso 3, puedes mover el valor de c directamente desde tu teléfono para mostrar c < 0 (vacío), c = 0 (punto) y c > 0 (circunferencia).">
+        <header class="slide-header">
+          <h2>Curvas de nivel: Ejemplo $f(x,y) = x^2 + y^2$</h2>
+          <span class="header-tag">Clase 2 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding-top: 14px;">
+          <p class="small-text" style="margin-bottom: 6px;">
+            Intersectamos la superficie <span style="color:#693088; font-weight:700;">$f(x,y) = x^2 + y^2$</span> con el plano horizontal <span class="teal">$z = c$</span> ($c \in \mathbb{R}$):
+          </p>
+
+          <!-- Step 1: 3D surface + 2D contours side by side -->
+          <div class="two-col" data-step="1" style="gap: 16px; justify-items: center; margin-bottom: 4px;">
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <canvas id="level-surface-3d" aria-label="Paraboloide 3D cortado por el plano z = c"></canvas>
+              <span style="font-size: 14px; color: #555; margin-top: -6px;">Superficie $z = x^2 + y^2$ y plano $z = c$</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <canvas id="level-contours-2d" aria-label="Mapa 2D de curvas de nivel"></canvas>
+              <span style="font-size: 14px; color: #555; margin-top: -6px;">Curvas de nivel $L_c(f)$ en $\mathbb{R}^2$</span>
+            </div>
+          </div>
+
+          <!-- Step 2: 3 cases summary -->
+          <div data-step="2" style="display:grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 12px; margin-top: 4px;">
+            <div class="step-card step-red" style="margin:0; padding: 8px 12px; font-size: 16px;">
+              <strong>Si $c < 0$:</strong> $L_c(f) = \emptyset$ (no corta).
+            </div>
+            <div class="step-card step-teal" style="margin:0; padding: 8px 12px; font-size: 16px;">
+              <strong>Si $c = 0$:</strong> $L_0(f) = \{(0,0)\}$ (un punto).
+            </div>
+            <div class="step-card" style="margin:0; padding: 8px 12px; font-size: 16px;">
+              <strong>Si $c > 0$:</strong> $L_c(f) = \{(x,y) : x^2+y^2 = c\}$ (circunferencia radio $\sqrt{c}$).
+            </div>
+          </div>
+
+          <!-- Step 3: Live interactive slider (synced with phone remote!) -->
+          <div class="interactive-panel" data-step="3" data-no-advance="true">
+            <label for="c-slider">Plano de corte $z = c$:</label>
+            <input id="c-slider" type="range" min="-1" max="5" step="0.5" value="3" />
+            <div id="c-status" class="c-status-badge">
+              $c = 3 \implies L_3(f): x^2 + y^2 = 3$ (radio $\sqrt{3} \approx 1.73$)
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">9 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 10: CONSTRUCCIÓN DEL LÍMITE EN R² (Clase 3 pp. 5–9 · Interactivo)
+           ================================================================= -->
+      <section class="slide"
+               id="slide-limit-construction"
+               data-title="Construcción del límite en ℝ²"
+               data-notes="Clase 3 (págs. 5–9): partimos haciendo un agujero en (a, b) donde f puede no estar definida. Al hacer clic (Paso 1) aparece el círculo de radio delta y el intervalo [L-ε, L+ε]. Usa la palanca de Radio δ en tu teléfono para achicar el círculo en vivo y mostrar cómo los valores de f(x,y) se concentran alrededor de L hasta llegar a la definición formal.">
+        <header class="slide-header">
+          <h2>Construcción del límite en $\mathbb{R}^2$</h2>
+          <span class="header-tag">Clase 3 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 48px 46px; gap: 6px;">
+          <p class="small-text lim-lead-0" style="margin: 0;">
+            Hagamos un <strong>agujero</strong> en $\operatorname{dom}(f)$ en un punto $(a,b)$ <span style="color:#555; font-style:italic;">(donde $f$ usualmente no está definida)</span>.
+            <span class="accent-plain">¿Cómo estudiamos $f$ cerca de $(a,b)$?</span>
+          </p>
+          <p class="small-text lim-lead-1" style="margin: 0;">
+            Centramos un <strong>círculo de radio $\delta$</strong> en $(a,b)$: al achicar $\delta$, los valores $f(x,y)$ se
+            <span class="accent-plain">concentran cada vez más alrededor de $L$</span>.
+          </p>
+
+          <!-- Interactive Beamer SVG matching Clase 3 pp. 5-9 -->
+          <div style="display:flex; justify-content:center; align-items:center;">
+            <svg viewBox="0 0 700 282" width="680" height="250" style="max-width:100%; height:auto;" aria-label="Diagrama interactivo de límite delta-épsilon en R²">
+              <!-- Blue domain blob dom(f) -->
+              <path d="M 78 66 C 72 44, 152 38, 224 38 C 292 38, 326 88, 324 156 C 322 222, 294 246, 212 246 C 144 246, 86 254, 78 232 C 70 212, 92 178, 92 146 C 92 114, 82 86, 78 66 Z"
+                    fill="rgba(114, 168, 232, 0.42)" stroke="#4682cc" stroke-width="2.4" />
+              <text x="236" y="272" text-anchor="middle" font-family="STIX Two Text, serif" font-size="24" fill="#4682cc">dom(f)</text>
+
+              <!-- Axes in R² -->
+              <line x1="46" y1="222" x2="346" y2="222" stroke="#181a24" stroke-width="2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <line x1="115" y1="262" x2="115" y2="24" stroke="#181a24" stroke-width="2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <text x="355" y="228" font-family="STIX Two Text, serif" font-style="italic" font-size="22" fill="#14161f">x</text>
+              <text x="108" y="18" font-family="STIX Two Text, serif" font-style="italic" font-size="22" fill="#14161f">y</text>
+
+              <!-- Dashed coordinate guides for (a, b) -->
+              <line x1="200" y1="148" x2="200" y2="222" stroke="#181a24" stroke-width="1.8" stroke-dasharray="6 5" />
+              <line x1="115" y1="148" x2="200" y2="148" stroke="#181a24" stroke-width="1.8" stroke-dasharray="6 5" />
+              <text x="200" y="242" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="21" fill="#14161f">a</text>
+              <text x="99" y="155" text-anchor="end" font-family="STIX Two Text, serif" font-style="italic" font-size="21" fill="#14161f">b</text>
+
+              <!-- Dynamic golden delta-circle + right-side epsilon-interval (visible Steps 1-3) -->
+              <g id="lim-delta-group">
+                <!-- Golden circle centered at (200, 148) -->
+                <circle id="lim-delta-circle" cx="200" cy="148" r="62" fill="rgba(222, 174, 92, 0.86)" stroke="#241c0c" stroke-width="1.6" />
+                <!-- Radius line & delta label -->
+                <line id="lim-delta-radius" x1="200" y1="148" x2="169" y2="94.3" stroke="#805308" stroke-width="2" />
+                <text id="lim-delta-label" x="191" y="116" font-family="STIX Two Text, serif" font-style="italic" font-size="19" font-weight="600" fill="#704804">δ</text>
+
+                <!-- Golden interval [L-eps, L+eps] on vertical R line -->
+                <rect id="lim-eps-band" x="588" y="80" width="28" height="136" fill="rgba(246, 204, 126, 0.78)" rx="2" />
+                <!-- Ticks for L+eps, L, L-eps -->
+                <line id="lim-tick-plus" x1="595" y1="80" x2="609" y2="80" stroke="#7a5008" stroke-width="1.6" />
+                <text id="lim-lbl-plus" x="622" y="85" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#825608">L + ε</text>
+                <line id="lim-tick-L" x1="595" y1="148" x2="609" y2="148" stroke="#7a5008" stroke-width="1.8" />
+                <text x="622" y="154" font-family="STIX Two Text, serif" font-style="italic" font-size="21" font-weight="600" fill="#7a5008">L</text>
+                <line id="lim-tick-minus" x1="595" y1="216" x2="609" y2="216" stroke="#7a5008" stroke-width="1.6" />
+                <text id="lim-lbl-minus" x="622" y="221" font-family="STIX Two Text, serif" font-style="italic" font-size="20" fill="#825608">L − ε</text>
+              </g>
+
+              <!-- Hole at (a, b) drawn on top of golden circle -->
+              <circle cx="200" cy="148" r="5.8" fill="#ffffff" stroke="#181a24" stroke-width="1.9" />
+
+              <!-- Vertical R codomain axis -->
+              <line x1="602" y1="256" x2="602" y2="38" stroke="#181a24" stroke-width="2" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+              <text x="602" y="24" text-anchor="middle" font-family="STIX Two Text, serif" font-size="20" fill="#14161f">+∞</text>
+              <text x="602" y="276" text-anchor="middle" font-family="STIX Two Text, serif" font-size="20" fill="#14161f">−∞</text>
+
+              <!-- Curved red dashed arrow f -->
+              <path d="M 218 136 Q 372 52 582 148" fill="none" stroke="#b81d24" stroke-width="1.9" stroke-dasharray="6 5" marker-end="url(#arr-red)" />
+              <text x="430" y="90" font-family="STIX Two Text, serif" font-style="italic" font-size="24" fill="#b81d24">f</text>
+
+              <!-- Step 0 question mark before choosing delta -->
+              <text id="lim-qmark" x="574" y="182" font-family="STIX Two Text, serif" font-size="28" font-weight="700" fill="#b81d24">?</text>
+            </svg>
+          </div>
+
+          <!-- Step 2 & Step 3 side-by-side formalization -->
+          <div style="display:grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 16px; align-items: stretch;">
+            <div class="step-card" data-step="2" style="margin: 0; padding: 10px 14px; display:flex; flex-direction:column; justify-content:center; gap: 4px;">
+              <div class="step-label accent">Relación entre los radios $\delta$ y $\varepsilon$</div>
+              <div style="font-size: 16.5px; text-align:center;">
+                $\sqrt{(x-a)^2 + (y-b)^2} \le \delta \;\implies\; |f(x,y) - L| \le \varepsilon$
+              </div>
+              <div style="font-size: 14px; color: #474d66; text-align:center;">
+                Puntos suficientemente cerca de $(a,b)$ caen en $[L-\varepsilon,\, L+\varepsilon]$.
+              </div>
+            </div>
+
+            <div class="step-card step-result" data-step="3" style="margin: 0; padding: 9px 14px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 5px;">
+              <div style="font-size: 15px; color: #b81d24; font-weight: 700;">
+                $\forall\varepsilon > 0,\;\exists\,\delta > 0 \text{ tal que } \sqrt{(x-a)^2+(y-b)^2}\le\delta \Rightarrow |f(x,y)-L|\le\varepsilon$
+              </div>
+              <div class="boxed-formula" style="margin: 0; padding: 5px 18px; font-size: 18px;">
+                $\displaystyle \lim_{(x,y)\to(a,b)} f(x,y) = L$
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Slider (synced live with phone remote!) -->
+          <div class="interactive-panel" data-step="1" data-no-advance="true" style="margin-top: 2px; padding: 9px 18px;">
+            <label for="delta-slider">Radio $\delta$:</label>
+            <input id="delta-slider" type="range" min="0.05" max="1.00" step="0.05" value="0.90" />
+            <div id="delta-status" class="c-status-badge" style="min-width: 310px;">
+              $\delta = 0.90 \implies f(x,y) \in [L-\varepsilon,\, L+\varepsilon]$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">10 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 12: TRAYECTORIAS NOTABLES (Clase 3 pp. 10–19)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Trayectorias notables (límite no existe)"
+               data-notes="Clase 3 (págs. 10–19): en R² hay infinitas formas de acercarse a (a,b). Por unicidad, basta hallar dos trayectorias con límites distintos para probar que el límite NO existe. Recorrer los 3 casos clásicos: ejes, rectas y=mx, y parábolas y=x² (donde incluso todas las rectas fallan!).">
+        <header class="slide-header">
+          <h2>Trayectorias notables: probar que un límite NO existe</h2>
+          <span class="header-tag">Clase 3 · Unicidad</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 46px; gap: 10px;">
+          <!-- Step 1: Uniqueness Theorem -->
+          <div class="callout-box" data-step="1" style="margin: 0; padding: 10px 16px; font-size: 17px;">
+            <strong>Unicidad en $\mathbb{R}^2$:</strong> existen <strong>infinitas trayectorias</strong> hacia $(a,b)$.
+            Si $\lim_{(x,y)\to(a,b)} f(x,y) = L$, debe valer $L$ por <em>toda</em> curva.
+            $\implies$ Si hallamos <strong>dos trayectorias con límites distintos ($L_1 \neq L_2$)</strong>, el límite <strong>NO existe</strong>.
+          </div>
+
+          <!-- Steps 2, 3, 4: 3 Notable Trajectory Families (matching Clase 3 p. 19) -->
+          <div class="three-col">
+            <!-- 1. Coordinate Axes -->
+            <div class="traj-card" data-step="2">
+              <h4>1. Ejes coordenados</h4>
+              <svg viewBox="0 0 180 118" width="168" height="110" aria-label="Trayectorias por ejes coordenados">
+                <line x1="16" y1="62" x2="164" y2="62" stroke="#181a24" stroke-width="1.5" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <line x1="90" y1="110" x2="90" y2="12" stroke="#181a24" stroke-width="1.5" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <line x1="90" y1="22" x2="90" y2="57" stroke="#b81d24" stroke-width="2.5" marker-end="url(#arr-red)" />
+                <line x1="146" y1="62" x2="95" y2="62" stroke="#b81d24" stroke-width="2.5" marker-end="url(#arr-red)" />
+                <circle cx="90" cy="62" r="3.4" fill="#181a24" />
+                <text x="100" y="34" font-family="STIX Two Text, serif" font-size="13.5" fill="#14161f">x = 0</text>
+                <text x="122" y="80" font-family="STIX Two Text, serif" font-size="13.5" fill="#14161f">y = 0</text>
+                <text x="167" y="66" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#14161f">x</text>
+                <text x="96" y="16" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#14161f">y</text>
+              </svg>
+              <div class="traj-ex">
+                <strong>Ej. (p. 13):</strong> $\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^2 - y^2}{x^2 + y^2}$<br />
+                • $x=0 \implies \frac{-y^2}{y^2} = \mathbf{-1}$<br />
+                • $y=0 \implies \frac{x^2}{x^2} = \mathbf{1} \;\neq -1 \implies \nexists$
+              </div>
+            </div>
+
+            <!-- 2. Lines y = mx -->
+            <div class="traj-card traj-teal" data-step="3">
+              <h4>2. Rectas ($y = mx$)</h4>
+              <svg viewBox="0 0 180 118" width="168" height="110" aria-label="Trayectorias por rectas y = mx">
+                <line x1="16" y1="62" x2="164" y2="62" stroke="#181a24" stroke-width="1.5" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <line x1="90" y1="110" x2="90" y2="12" stroke="#181a24" stroke-width="1.5" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <line x1="42" y1="18" x2="86" y2="58" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                <line x1="138" y1="18" x2="94" y2="58" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                <line x1="48" y1="104" x2="86" y2="66" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                <line x1="132" y1="104" x2="94" y2="66" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                <circle cx="90" cy="62" r="3.4" fill="#181a24" />
+                <text x="128" y="38" font-family="STIX Two Text, serif" font-size="13.5" fill="#14161f">y = mx</text>
+                <text x="167" y="66" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#14161f">x</text>
+                <text x="96" y="16" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#14161f">y</text>
+              </svg>
+              <div class="traj-ex">
+                <strong>Ej. (p. 15):</strong> $\displaystyle\lim_{(x,y)\to(0,0)} \frac{xy}{x^2 + y^2}$<br />
+                • Ejes dan $0$, pero por $y = mx$:<br />
+                $\frac{mx^2}{x^2(1+m^2)} = \mathbf{\frac{m}{1+m^2}}$ <span style="color:#555;">(dep. $m$)</span> $\implies \nexists$
+              </div>
+            </div>
+
+            <!-- 3. Parabolas y = x^2 -->
+            <div class="traj-card traj-red" data-step="4">
+              <h4>3. Parábolas ($y = x^2$, $kx^n$)</h4>
+              <svg viewBox="0 0 180 118" width="168" height="110" aria-label="Trayectorias por parábolas y = x^2">
+                <line x1="16" y1="62" x2="164" y2="62" stroke="#181a24" stroke-width="1.5" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <line x1="90" y1="110" x2="90" y2="12" stroke="#181a24" stroke-width="1.5" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                <path d="M 38 18 Q 62 62 88 62" fill="none" stroke="#b81d24" stroke-width="2.2" marker-end="url(#arr-red)" />
+                <path d="M 142 18 Q 118 62 92 62" fill="none" stroke="#b81d24" stroke-width="2.2" marker-end="url(#arr-red)" />
+                <circle cx="90" cy="62" r="3.4" fill="#181a24" />
+                <text x="134" y="42" font-family="STIX Two Text, serif" font-size="13.5" fill="#14161f">y = x²</text>
+                <text x="167" y="66" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#14161f">x</text>
+                <text x="96" y="16" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#14161f">y</text>
+              </svg>
+              <div class="traj-ex">
+                <strong>Ej. (p. 18):</strong> $\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^2 y}{x^4 + y^2}$<br />
+                • Toda recta $y=mx$ da $\mathbf{0}$<br />
+                • Parábola $y=x^2 \implies \frac{x^4}{2x^4} = \mathbf{\frac{1}{2}} \neq 0 \implies \nexists$
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Crucial Warning -->
+          <div class="warn-banner" data-step="5">
+            <strong>¡Clave de certamen!</strong> Que el límite coincida por ejes, rectas o parábolas <strong>NUNCA demuestra que el límite existe</strong>: las trayectorias notables solo sirven para <strong>probar que NO existe</strong> (o proponer un candidato a $L$).
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">11 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 13: LÍMITES ITERADOS (Clase 3 pp. 20–22)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Límites iterados"
+               data-notes="Clase 3 (págs. 20–22): acercarse a (a,b) en dos pasos paralelos a los ejes. Si los límites iterados son distintos, el límite doble NO existe. Mostrar los dos ejercicios de la clase y enfatizar al final que iterados iguales NO garantizan existencia.">
+        <header class="slide-header">
+          <h2>Límites iterados</h2>
+          <span class="header-tag">Clase 3 · Paralelo a los ejes</span>
+        </header>
+
+        <div class="slide-body" style="padding: 16px 48px 46px; gap: 12px;">
+          <!-- Step 1: Definition -->
+          <div class="callout-box" data-step="1" style="margin: 0; padding: 12px 18px;">
+            <div style="font-size: 17px; margin-bottom: 6px;">
+              Consiste en acercarse a $(a,b)$ en <strong>dos pasos</strong>, primero en una variable y luego en la otra:
+            </div>
+            <div style="text-align:center; font-size: 19px; margin: 4px 0;">
+              $\displaystyle \lim_{x\to a}\!\left(\lim_{y\to b} f(x,y)\right) \qquad \text{y} \qquad \lim_{y\to b}\!\left(\lim_{x\to a} f(x,y)\right)$
+            </div>
+            <div style="text-align:center; font-size: 16px; color: var(--beamer-structure); font-weight: 700; margin-top: 4px;">
+              Si estos dos límites existen y son distintos $\implies$ el límite doble NO existe.
+            </div>
+          </div>
+
+          <!-- Steps 2 & 3: Both Solved Examples from Clase 3 pp. 21-22 -->
+          <div class="two-col" style="align-items: stretch; gap: 18px;">
+            <div class="step-card" data-step="2" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; gap: 8px;">
+              <div class="step-label accent">Ejemplo 1 (Clase 3, p. 21)</div>
+              <div style="font-size: 18px; text-align:center;">
+                $\displaystyle \lim_{(x,y)\to(0,0)} \frac{x+y}{x-y}$
+              </div>
+              <div style="font-size: 16.5px; line-height: 1.9;">
+                $\displaystyle \lim_{x\to 0}\!\left(\lim_{y\to 0}\frac{x+y}{x-y}\right) = \lim_{x\to 0}\frac{x}{x} = \mathbf{1}$<br />
+                $\displaystyle \lim_{y\to 0}\!\left(\lim_{x\to 0}\frac{x+y}{x-y}\right) = \lim_{y\to 0}\frac{y}{-y} = \mathbf{-1}$
+              </div>
+              <div style="font-size: 15px; color: #b81d24; font-weight: 700; border-top: 1px solid #e1e3f2; padding-top: 6px;">
+                Como $1 \neq -1 \implies$ el límite NO existe.
+              </div>
+            </div>
+
+            <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; gap: 8px;">
+              <div class="step-label teal">Ejemplo 2 (Clase 3, p. 22)</div>
+              <div style="font-size: 18px; text-align:center;">
+                $\displaystyle \lim_{(x,y)\to(0,0)} \frac{\sin(x+y)}{x+3y}$
+              </div>
+              <div style="font-size: 16.5px; line-height: 1.9;">
+                $\displaystyle \lim_{x\to 0}\!\left(\lim_{y\to 0}\frac{\sin(x+y)}{x+3y}\right) = \lim_{x\to 0}\frac{\sin x}{x} = \mathbf{1}$<br />
+                $\displaystyle \lim_{y\to 0}\!\left(\lim_{x\to 0}\frac{\sin(x+y)}{x+3y}\right) = \lim_{y\to 0}\frac{\sin y}{3y} = \mathbf{\frac{1}{3}}$
+              </div>
+              <div style="font-size: 15px; color: #b81d24; font-weight: 700; border-top: 1px solid #d5e8e8; padding-top: 6px;">
+                Como $1 \neq \frac{1}{3} \implies$ el límite NO existe.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Crucial Caution -->
+          <div class="warn-banner" data-step="4">
+            <strong>¡Cuidado con el recíproco!</strong> Si ambos límites iterados coinciden, <strong>NO podemos concluir que el límite existe</strong> (por ejemplo, en $\frac{xy}{x^2+y^2}$ ambos iterados valen $0$, pero el límite no existe).
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">12 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 14: COORDENADAS POLARES (Clase 3 pp. 23–24)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Límites en coordenadas polares"
+               data-notes="Clase 3 (págs. 23–24): cambio a polares x = r cos θ, y = r sin θ para estudiar (x,y) -> (0,0) mediante r -> 0+. Mostrar la transformación visual de plano cartesiano a polar y el ejemplo resuelto usando acotación y Teorema del Sándwich.">
+        <header class="slide-header">
+          <h2>Límites en coordenadas polares</h2>
+          <span class="header-tag">Clase 3 · Cambio de variables</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 48px 46px;">
+          <div class="two-col" style="align-items: center; gap: 24px;">
+            <!-- Left column: Polar change of coordinates + Cartesian vs Polar SVG -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="callout-box" data-step="1" style="margin: 0; padding: 12px 16px;">
+                <div style="font-size: 16.5px; margin-bottom: 6px;">
+                  Para $(x,y) \to (0,0)$ aplicamos el cambio a <strong>polares</strong>:
+                </div>
+                <div style="text-align:center; font-size: 18px; margin: 4px 0;">
+                  $\begin{cases} x = r\cos\theta \\ y = r\sin\theta \end{cases},\quad r > 0,\;\theta\in[0,2\pi]$
+                </div>
+                <div style="text-align:center; font-size: 17px; color: var(--beamer-structure); margin-top: 6px;">
+                  $\displaystyle \lim_{(x,y)\to(0,0)} f(x,y) = \lim_{\substack{r\to 0^+ \\ \theta\in[0,2\pi]}} f(r\cos\theta,\, r\sin\theta)$
+                </div>
+              </div>
+
+              <!-- Cartesian vs Polar diagram (matching Clase 3 p. 23) -->
+              <div data-step="2" style="display:flex; justify-content:center; gap: 20px; align-items:center; background:#fafbff; border:1px solid #e2e4f2; border-radius:10px; padding: 10px 12px;">
+                <div style="text-align:center;">
+                  <svg viewBox="0 0 180 156" width="175" height="150" aria-label="Plano cartesiano">
+                    <line x1="16" y1="78" x2="164" y2="78" stroke="#181a24" stroke-width="1.5" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                    <line x1="90" y1="146" x2="90" y2="12" stroke="#181a24" stroke-width="1.5" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                    <!-- Curved trajectories -->
+                    <path d="M 38 24 Q 62 72 86 76" fill="none" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <path d="M 134 26 Q 112 68 94 76" fill="none" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <path d="M 24 94 Q 52 118 68 92 T 86 80" fill="none" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <path d="M 156 106 Q 126 138 94 82" fill="none" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <circle cx="90" cy="78" r="3.6" fill="#181a24" />
+                    <text x="168" y="82" font-family="STIX Two Text, serif" font-style="italic" font-size="14">x</text>
+                    <text x="95" y="16" font-family="STIX Two Text, serif" font-style="italic" font-size="14">y</text>
+                  </svg>
+                  <div style="font-family:'STIX Two Text', serif; font-style:italic; font-size:15px; color:#333;">Plano cartesiano</div>
+                </div>
+
+                <div style="font-size: 22px; font-weight: 700; color: var(--beamer-structure);">→</div>
+
+                <div style="text-align:center;">
+                  <svg viewBox="0 0 180 156" width="175" height="150" aria-label="Plano polar">
+                    <!-- Concentric circles -->
+                    <circle cx="90" cy="78" r="22" fill="none" stroke="#c8cde0" stroke-width="1.2" />
+                    <circle cx="90" cy="78" r="42" fill="none" stroke="#c8cde0" stroke-width="1.2" />
+                    <circle cx="90" cy="78" r="62" fill="none" stroke="#c8cde0" stroke-width="1.2" />
+                    <!-- Axes & diagonals -->
+                    <line x1="16" y1="78" x2="164" y2="78" stroke="#181a24" stroke-width="1.2" />
+                    <line x1="90" y1="146" x2="90" y2="12" stroke="#181a24" stroke-width="1.2" />
+                    <line x1="36" y1="24" x2="144" y2="132" stroke="#444" stroke-width="1" />
+                    <line x1="144" y1="24" x2="36" y2="132" stroke="#444" stroke-width="1" />
+                    <!-- Radial red inward arrows -->
+                    <line x1="90" y1="30" x2="90" y2="71" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <line x1="90" y1="126" x2="90" y2="85" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <line x1="42" y1="78" x2="83" y2="78" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <line x1="138" y1="78" x2="97" y2="78" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <line x1="56" y1="44" x2="85" y2="73" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <line x1="124" y1="44" x2="95" y2="73" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <line x1="56" y1="112" x2="85" y2="83" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <line x1="124" y1="112" x2="95" y2="83" stroke="#b81d24" stroke-width="2" marker-end="url(#arr-red)" />
+                    <circle cx="90" cy="78" r="3.6" fill="#181a24" />
+                  </svg>
+                  <div style="font-family:'STIX Two Text', serif; font-style:italic; font-size:15px; color:#333;">Plano polar ($r\to 0^+$)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right column: Solved Example with Sandwich (Clase 3 p. 24) -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card" data-step="3" style="margin: 0; padding: 14px 16px;">
+                <div class="step-label accent">Ejemplo resuelto (Clase 3, p. 24)</div>
+                <div style="font-size: 17.5px; margin: 6px 0; text-align:center;">
+                  $\displaystyle L = \lim_{(x,y)\to(0,0)} \frac{x^3 y^2}{(x^2 + y^2)^2}$
+                </div>
+                <div style="font-size: 16.5px; text-align:center; margin-top: 6px;">
+                  En polares: $\displaystyle L = \lim_{\substack{r\to 0^+ \\ \theta\in[0,2\pi]}} \frac{r^5\cos^3\theta\sin^2\theta}{r^4} = \lim_{\substack{r\to 0^+ \\ \theta\in[0,2\pi]}} r\cos^3\theta\sin^2\theta$
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="4" style="margin: 0; padding: 14px 16px;">
+                <div class="step-label teal">Acotación + Teorema del Sándwich</div>
+                <div style="font-size: 16px; line-height: 1.65;">
+                  Como $|\cos^3\theta| \le 1$ y $|\sin^2\theta| \le 1 \implies |\cos^3\theta\sin^2\theta| \le 1$ para <strong>todo</strong> $\theta$:
+                </div>
+                <div style="font-size: 17.5px; text-align:center; margin: 8px 0; color:#005555;">
+                  $0 \;\le\; \big|r\cos^3\theta\sin^2\theta - 0\big| \;=\; r\,|\cos^3\theta\sin^2\theta| \;\le\; r \;\xrightarrow{r\to 0^+}\; 0$
+                </div>
+                <div style="font-size: 16px; font-weight: 700; color: #167a44; text-align:center;">
+                  Por el Teorema del Sándwich, concluimos que $L = 0$ sí existe.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">13 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 15: POLARES POR SÍ SOLAS VS. TEOREMA DEL SÁNDWICH (FINAL)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Polares vs. Sándwich: cuándo sí existe"
+               data-notes="Punto conceptual fundamental (¡clásico error de prueba!): evaluar el límite en polares dejando θ fijo solo revisa rectas radiales, no trayectorias curvas donde θ = θ(r) cambia con r (como y = x²). En cambio, si acotamos |f(r cos θ, r sin θ) - L| <= g(r) -> 0 con una cota independiente de θ, el Teorema del Sándwich garantiza convergencia uniforme en todo el disco y SÍ demuestra que el límite existe.">
+        <header class="slide-header">
+          <h2>Polares solas vs. Sándwich: ¿cuándo sí existe?</h2>
+          <span class="header-tag">Clase 3 · Clave conceptual</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 48px 46px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 20px;">
+            <!-- Left column: Why polars alone do NOT prove existence -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card step-red" data-step="1" style="margin: 0; padding: 13px 16px;">
+                <div class="step-label crimson">1. ¿Por qué polares por sí solas NO bastan?</div>
+                <p style="font-size: 15.8px; line-height: 1.48; color: #242636;">
+                  Hacer $r \to 0^+$ dejando <strong>$\theta$ fijo</strong> equivale a acercarse solo por <strong>rectas radiales</strong>.
+                  No controla trayectorias <strong>curvas</strong> donde el ángulo $\theta = \theta(r)$ varía mientras $r \to 0$ (como parábolas o espirales).
+                </p>
+              </div>
+
+              <div class="danger-banner" data-step="2" style="flex: 1; display:flex; flex-direction:column; justify-content:center; gap: 6px;">
+                <div style="font-weight: 700; font-size: 15.5px;">Contraejemplo (¡el mismo de la Clase 3!):</div>
+                <div style="text-align:center; font-size: 16.5px;">
+                  $\displaystyle f(x,y) = \frac{x^2 y}{x^4 + y^2} = \frac{r\cos^2\theta\sin\theta}{r^2\cos^4\theta + \sin^2\theta}$
+                </div>
+                <div style="font-size: 14.8px; line-height: 1.45;">
+                  • Para <strong>todo $\theta$ fijo</strong>, $\lim_{r\to 0^+} f(r\cos\theta, r\sin\theta) = \mathbf{0}$.<br />
+                  • Pero sobre $y = x^2$ ($\sin\theta$ depende de $r$), el límite vale $\mathbf{\frac{1}{2}} \neq 0 \implies$ <strong>¡el límite NO existe!</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right column: Why Sandwich (theta-independent bound) DOES prove existence -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 13px 16px;">
+                <div class="step-label teal">2. ¿Por qué acotar (Sándwich) SÍ concluye?</div>
+                <p style="font-size: 15.8px; line-height: 1.48; color: #242636; margin-bottom: 6px;">
+                  Si logramos acotar la expresión con una función $g(r)$ <strong>independiente de $\theta$</strong>:
+                </p>
+                <div style="text-align:center; font-size: 16.5px; color: #005555;">
+                  $0 \;\le\; \big|f(r\cos\theta, r\sin\theta) - L\big| \;\le\; g(r) \;\xrightarrow{r\to 0^+}\; 0$
+                </div>
+              </div>
+
+              <div class="ok-banner" data-step="4" style="flex: 1; display:flex; flex-direction:column; justify-content:center; gap: 6px;">
+                <div style="font-weight: 700; font-size: 15.5px;">Convergencia uniforme en todo el disco:</div>
+                <div style="font-size: 15px; line-height: 1.48;">
+                  • Como $g(r)$ depende <strong>solo del radio $r = \sqrt{x^2+y^2}$</strong> y no de $\theta$, <strong>ninguna trayectoria puede escapar</strong> (ni rectas, ni parábolas, ni espirales).<br />
+                  • Garantiza la definición $\varepsilon$–$\delta$ completa $\implies$ por <strong>Teorema del Sándwich</strong>, el límite <strong>SÍ existe y vale $L$</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Takeaway Box (final beat of deck) -->
+          <div class="callout-box" data-step="5" style="margin: 0; padding: 10px 18px; text-align:center; font-size: 16.5px;">
+            <strong>Regla práctica:</strong>
+            Polares con $\theta$ fijo $\Rightarrow$ solo descarta o da un <em>candidato</em> a $L$. &nbsp;|&nbsp;
+            Polares + cota $g(r) \to 0$ <strong>sin $\theta$</strong> (Sándwich) $\Rightarrow$ <strong style="color:#167a44;">demuestra existencia</strong>.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">14 / 14</span>
+        </div>
+      </section>
+
+      <!-- Bottom progress bar -->
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+  </main>
+
+  <!-- Floating Presenter Toolbar -->
+  <nav id="hud" data-no-advance="true" aria-label="Controles de presentación">
+    <button class="hud-btn" id="btn-prev" title="Anterior (←)">‹</button>
+    <span class="hud-step-info" id="hud-counter">1 / 14</span>
+    <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">›</button>
+    <div class="hud-divider"></div>
+    <button class="hud-btn primary" id="btn-remote" title="Conectar teléfono (Tecla R)">
+      <span class="status-dot offline" id="hud-remote-dot"></span>
+      <span>Teléfono (QR)</span>
+    </button>
+    <button class="hud-btn" id="btn-overview" title="Vista general (O)">Vista</button>
+    <button class="hud-btn" id="btn-blackout" title="Pantalla negra (B)">Pausa</button>
+    <button class="hud-btn" id="btn-fullscreen" title="Pantalla completa (F)">⛶</button>
+  </nav>
+
+  <!-- Blackout Screen -->
+  <div id="blackout-overlay" title="Haz clic o presiona B para volver">
+    Pantalla en pausa — presiona B o toca tu teléfono para volver
+  </div>
+
+  <!-- QR Remote Modal -->
+  <div class="modal-backdrop" id="remote-modal" data-no-advance="true" role="dialog" aria-modal="true" aria-labelledby="remote-modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="remote-modal-title">Conectar control remoto en tu teléfono</h3>
+        <button class="modal-close" id="btn-close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size: 15px; color: #44485c; line-height: 1.45;">
+          Escanea este <strong>código QR</strong> con la cámara de tu teléfono para pasar diapositivas, activar animaciones por clic, ver notas y usar el puntero láser.
+        </p>
+
+        <div id="qr-box">Generando QR…</div>
+
+        <div>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6c7085; margin-bottom: 4px;">
+            Código de sala
+          </div>
+          <div class="room-code-pill" id="room-code-display">----</div>
+        </div>
+
+        <div class="remote-url-row">
+          <input type="text" id="remote-url-input" readonly />
+          <button id="btn-copy-url">Copiar</button>
+        </div>
+
+        <div class="remote-status-box" id="remote-status-box">
+          Inicializando conexión WebRTC (PeerJS)…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide Overview Grid -->
+  <div id="overview-modal" data-no-advance="true">
+    <div class="overview-header">
+      <h3 style="font-size: 22px;">Vista general de diapositivas</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="hud-btn" href="../" style="text-decoration:none;">← Menú</a>
+        <button class="hud-btn" id="btn-close-overview">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script defer src="diagrams.js"></script>
+  <script defer src="../shared/app.js"></script>
+</body>
+</html>
