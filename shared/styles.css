@@ -376,6 +376,109 @@ html, body {
   line-height: 1.42;
 }
 
+/* Reusable grids & cards for inequalities, notable limits, and continuity/derivative examples */
+.ineq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.ineq-card {
+  background: #fafbff;
+  border: 1px solid #d9dcf0;
+  border-top: 3px solid var(--beamer-structure);
+  border-radius: 10px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ineq-card.teal-top { border-top-color: var(--beamer-teal); }
+.ineq-card.red-top  { border-top-color: var(--beamer-red); }
+
+.ineq-tag {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--beamer-structure);
+}
+
+.ineq-card.teal-top .ineq-tag { color: var(--beamer-teal); }
+.ineq-card.red-top  .ineq-tag { color: var(--beamer-red); }
+
+.ineq-math {
+  font-size: 19px;
+  text-align: center;
+  padding: 4px 0;
+  color: #14161f;
+}
+
+.ineq-hint {
+  font-size: 13.5px;
+  color: #4b5066;
+  line-height: 1.35;
+  border-top: 1px solid #e7e9f5;
+  padding-top: 6px;
+}
+
+.notable-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  width: 100%;
+}
+
+.notable-item {
+  background: #ffffff;
+  border: 1px solid #dfe2f4;
+  border-left: 3px solid var(--beamer-structure);
+  border-radius: 7px;
+  padding: 7px 8px;
+  font-size: 14.8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.notable-item.teal-left {
+  border-left-color: var(--beamer-teal);
+}
+
+.status-pill-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pill-inline.is-ok {
+  background: #e6f7ed;
+  color: #126b3b;
+  border: 1px solid #9bdab5;
+}
+
+.status-pill-inline.is-bad {
+  background: #fdecec;
+  color: #a3181e;
+  border: 1px solid #efb8bb;
+}
+
+.theorem-title-green {
+  font-size: 18px;
+  font-weight: 700;
+  color: #116b2e;
+  margin-bottom: 4px;
+}
+
 /* ==========================================================================
    Title Slide (Exact MAT00225 Cover Layout)
    ========================================================================== */
@@ -642,6 +745,12 @@ html, body {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 2px;
+}
+
+.step-label .katex,
+.beamer-block-title .katex {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 /* Summary Table (Slide 10) */

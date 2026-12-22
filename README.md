@@ -6,6 +6,7 @@ Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a pa
 * **Menú principal:** https://larp-vibe-coding.github.io/presentacions/
 * **Control remoto directo (código manual):** https://larp-vibe-coding.github.io/presentacions/shared/remote.html
 * **#1 · MAT00225 — Clases 1, 2 y 3:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-1-2/
+* **#2 · MAT00225 — Clases 4, 5 y 6:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-4-5-6/
 
 ---
 
@@ -19,8 +20,11 @@ Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a pa
 │   ├── app.js                  # Motor de diapositivas, pasos por clic y host QR/PeerJS
 │   └── remote.html             # Control remoto móvil universal
 ├── mat00225-clases-1-2/
-│   ├── index.html              # Resumen Clases 1 y 2 (10 diapositivas)
+│   ├── index.html              # #1 — Resumen Clases 1, 2 y 3 (14 diapositivas)
 │   └── diagrams.js             # Gráficos 3D/2D en Canvas (paraboloide y curvas de nivel)
+├── mat00225-clases-4-5-6/
+│   ├── index.html              # #2 — Resumen Clases 4, 5 y 6 (14 diapositivas)
+│   └── diagrams.js             # Superficies 3D interactivas (continuidad y derivada direccional)
 └── .nojekyll                   # Sirve archivos estáticos directos en GitHub Pages
 ```
 

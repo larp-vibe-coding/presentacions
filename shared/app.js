@@ -127,6 +127,14 @@
     if (deltaSlider && slides[currentSlide].contains(deltaSlider)) {
       updateLimitDiagram(currentLimitDelta, true);
     }
+    if (Array.isArray(window.DeckSliders)) {
+      window.DeckSliders.forEach((cfg) => {
+        const el = document.getElementById(cfg.elementId);
+        if (el && slides[currentSlide].contains(el) && typeof cfg.onChange === 'function') {
+          cfg.onChange(cfg.getValue(), true);
+        }
+      });
+    }
 
     // Broadcast updated state to connected phones
     broadcastState();
@@ -490,8 +498,29 @@
         max: 1.0,
         step: 0.05,
         value: Number(currentLimitDelta.toFixed(2)),
-        valueText: `δ = ${currentLimitDelta.toFixed(2)}`
+        valueText: `δ = ${currentLimitDelta.toFixed(2)}`,
+        prefix: 'δ = ',
+        decimals: 2
       };
+    }
+    if (Array.isArray(window.DeckSliders)) {
+      for (const cfg of window.DeckSliders) {
+        const el = document.getElementById(cfg.elementId);
+        if (el && slideEl.contains(el)) {
+          const val = Number(cfg.getValue());
+          return {
+            id: cfg.id,
+            label: cfg.label,
+            min: cfg.min,
+            max: cfg.max,
+            step: cfg.step,
+            value: val,
+            valueText: typeof cfg.formatValue === 'function' ? cfg.formatValue(val) : String(val),
+            prefix: cfg.prefix || '',
+            decimals: typeof cfg.decimals === 'number' ? cfg.decimals : null
+          };
+        }
+      }
     }
     return null;
   }
@@ -568,6 +597,20 @@
             hudCounter.textContent = `${currentSlide + 1} / ${totalSlides} · Paso ${currentStep}/${maxStep}`;
           }
           updateLimitDiagram(Number(msg.value), true);
+        } else if (Array.isArray(window.DeckSliders)) {
+          const cfg = window.DeckSliders.find((s) => s.id === msg.id);
+          if (cfg) {
+            const el = document.getElementById(cfg.elementId);
+            if (el && slides[currentSlide].contains(el) && cfg.autoAdvanceStep && currentStep < cfg.autoAdvanceStep) {
+              currentStep = cfg.autoAdvanceStep;
+              applyStepVisibility(currentSlide, currentStep);
+              const maxStep = getMaxStep(currentSlide);
+              hudCounter.textContent = `${currentSlide + 1} / ${totalSlides} · Paso ${currentStep}/${maxStep}`;
+            }
+            if (typeof cfg.onChange === 'function') {
+              cfg.onChange(Number(msg.value), true);
+            }
+          }
         }
         broadcastState();
         break;
@@ -799,6 +842,22 @@
     }
     if (deltaSlider) {
       updateLimitDiagram(currentLimitDelta, true);
+    }
+    if (Array.isArray(window.DeckSliders)) {
+      window.DeckSliders.forEach((cfg) => {
+        const el = document.getElementById(cfg.elementId);
+        if (el) {
+          el.addEventListener('input', (e) => {
+            if (typeof cfg.onChange === 'function') {
+              cfg.onChange(parseFloat(e.target.value), false);
+            }
+            broadcastState();
+          });
+          if (typeof cfg.onChange === 'function') {
+            cfg.onChange(cfg.getValue(), true);
+          }
+        }
+      });
     }
 
     // Restore slide from URL hash if present

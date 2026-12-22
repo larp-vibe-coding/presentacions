@@ -588,6 +588,8 @@
       const remoteCSlider = document.getElementById('remote-c-slider');
       const remoteCVal = document.getElementById('remote-c-val');
       let activeSliderId = 'levelC';
+      let activeSliderPrefix = 'c = ';
+      let activeSliderDecimals = null;
 
       const btnBlackout = document.getElementById('btn-blackout');
       const laserSheet = document.getElementById('laser-sheet');
@@ -674,6 +676,12 @@
         levelSliderCard.classList.toggle('visible', hasSlider);
         if (sliderCfg) {
           activeSliderId = sliderCfg.id || 'levelC';
+          activeSliderPrefix = typeof sliderCfg.prefix === 'string' && sliderCfg.prefix
+            ? sliderCfg.prefix
+            : (activeSliderId === 'limitDelta' ? 'δ = ' : 'c = ');
+          activeSliderDecimals = typeof sliderCfg.decimals === 'number'
+            ? sliderCfg.decimals
+            : (activeSliderId === 'limitDelta' ? 2 : null);
           if (remoteSliderLabel) remoteSliderLabel.textContent = sliderCfg.label || 'Control interactivo';
           remoteCSlider.min = String(sliderCfg.min);
           remoteCSlider.max = String(sliderCfg.max);
@@ -682,6 +690,8 @@
           remoteCVal.textContent = sliderCfg.valueText || String(sliderCfg.value);
         } else if (typeof st.levelC === 'number') {
           activeSliderId = 'levelC';
+          activeSliderPrefix = 'c = ';
+          activeSliderDecimals = null;
           if (remoteSliderLabel) remoteSliderLabel.textContent = 'Plano de corte interactivo z = c';
           remoteCSlider.value = String(st.levelC);
           remoteCVal.textContent = `c = ${st.levelC}`;
@@ -776,14 +786,11 @@
       document.getElementById('btn-prev').addEventListener('click', () => { vibrate(10); sendCmd({ type: 'prev' }); });
       btnBlackout.addEventListener('click', () => { vibrate(18); sendCmd({ type: 'toggleBlackout' }); });
 
-      // Contextual Interactive Slider (z=c, radio delta, etc.)
+      // Contextual Interactive Slider (z=c, radio delta, f(0,0)=k, paso t, etc.)
       remoteCSlider.addEventListener('input', (e) => {
         const val = parseFloat(e.target.value);
-        if (activeSliderId === 'limitDelta') {
-          remoteCVal.textContent = `δ = ${val.toFixed(2)}`;
-        } else {
-          remoteCVal.textContent = `c = ${val}`;
-        }
+        const formatted = activeSliderDecimals !== null ? val.toFixed(activeSliderDecimals) : String(val);
+        remoteCVal.textContent = `${activeSliderPrefix}${formatted}`;
         sendCmd({ type: 'setSlider', id: activeSliderId, value: val });
       });
 
