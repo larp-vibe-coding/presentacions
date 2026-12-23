@@ -10,6 +10,7 @@ Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a pa
 * **#3 · MAT00225 — Clases 7, 8 y 9:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-7-8-9/
 * **#4 · MAT00225 — Clases 10 y 11:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-10-11/
 * **#5 · MAT00225 — Clases 13, 14 y 15:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-13-14-15/
+* **#6 · MAT00225 — Clases 17 y 18:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-17-18/
 
 ---
 
@@ -37,6 +38,9 @@ Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a pa
 ├── mat00225-clases-13-14-15/
 │   ├── index.html              # #5 — Resumen Clases 13, 14 y 15 (8 diapositivas)
 │   └── diagrams.js             # Planos tangentes, clasificador Hessiano 3D y Lagrange interactivo
+├── mat00225-clases-17-18/
+│   ├── index.html              # #6 — Resumen Clases 17 y 18 (6 diapositivas, omite Precertamen 16)
+│   └── diagrams.js             # Sumas de Riemann 3D y rebanadas de Fubini interactivas
 └── .nojekyll                   # Sirve archivos estáticos directos en GitHub Pages
 ```
 

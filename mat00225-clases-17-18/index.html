@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAT00225 — Resumen Clases 17 y 18 (Presentación Interactiva)</title>
+
+  <!-- Fonts: clean Beamer-like sans + STIX math fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for authentic LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- QR generator + PeerJS (WebRTC P2P for GitHub Pages static remote control) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+
+  <!-- Shared SVG symbols (arrowheads) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#181a24" />
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- Main Presentation Viewport -->
+  <main id="viewport" title="Haz clic para avanzar">
+    <div id="deck-stage">
+
+      <!-- Virtual Laser Pointer controlled from phone -->
+      <div id="laser-dot" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SLIDE 1: PORTADA (Formato Beamer MAT00225)
+           ================================================================= -->
+      <section class="slide slide-cover active"
+               data-title="Portada — MAT00225 (Clases 17 y 18)"
+               data-notes="Recordatorio ágil de ayudantía sobre Clases 17 y 18 (se omite Clase 16 Precertamen): construcción de la integral doble con sumas de Riemann 3D interactivas, criterio de integrabilidad de Riemann-Lebesgue, rebanadas 3D A(x) y A(y) en vivo y Teorema de Fubini.">
+        <div class="cover-banner">
+          <h1>Resumen Clases 17 y 18</h1>
+        </div>
+
+        <div class="cover-visual">
+          <canvas id="cover-paraboloid" aria-label="Gráfica 3D de paraboloide z = x² + y²"></canvas>
+        </div>
+
+        <div class="cover-meta">
+          <div class="cover-topics">
+            <span class="cover-chip">Sumas de Riemann en ℝ²</span>
+            <span class="cover-chip">Riemann–Lebesgue</span>
+            <span class="cover-chip">Rebanadas A(x) y A(y)</span>
+            <span class="cover-chip">Teorema de Fubini</span>
+          </div>
+          <div class="cover-course">Cálculo en Varias Variables · MAT00225</div>
+          <div class="cover-inst">
+            Departamento de Matemática<br />
+            Universidad Técnica Federico Santa María
+          </div>
+          <div class="cover-hint">Haz clic o usa → para revelar paso a paso · Tecla R para conectar tu teléfono</div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">1 / 6</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2: DE LA INTEGRAL 1D A LA INTEGRAL DOBLE (Clase 17 pp. 5–6, 11–12)
+           ================================================================= -->
+      <section class="slide"
+               data-title="De la integral 1D a la integral doble"
+               data-notes="Recordatorio rápido (Clase 17): en MAT071 particionábamos [a,b] en segmentos Δx_i para aproximar el área con rectángulos. En R² particionamos un rectángulo [a,b]×[c,d] en una grilla de subrectángulos R_ij de área ΔA_ij = Δx_i Δy_j para aproximar volumen con prismas.">
+        <header class="slide-header">
+          <h2>De la integral 1D a la integral doble</h2>
+          <span class="header-tag">Clase 17 · Particiones</span>
+        </header>
+
+        <div class="slide-body" style="padding: 15px 46px 52px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: 1D Recall (MAT071) -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; gap: 8px;">
+              <div class="step-label accent">En $\mathbb{R}$ (MAT071): área bajo $f$ en $[a, b]$</div>
+
+              <!-- 1D Riemann rectangles SVG matching Clase 17 p. 6 -->
+              <svg viewBox="0 0 340 170" width="330" height="164" aria-label="Suma de Riemann en 1D">
+                <line x1="20" y1="136" x2="318" y2="136" stroke="#181a24" stroke-width="1.7" marker-end="url(#arr-black)" />
+                <line x1="38" y1="154" x2="38" y2="14" stroke="#181a24" stroke-width="1.7" marker-end="url(#arr-black)" />
+                <text x="324" y="141" font-family="STIX Two Text, serif" font-style="italic" font-size="16">x</text>
+                <text x="38" y="10" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="16">y</text>
+
+                <!-- Rectangles -->
+                <rect x="64" y="78" width="52" height="58" fill="rgba(184, 29, 36, 0.12)" stroke="#b81d24" stroke-width="1.7" />
+                <rect x="116" y="60" width="56" height="76" fill="rgba(184, 29, 36, 0.12)" stroke="#b81d24" stroke-width="1.7" />
+                <rect x="232" y="66" width="52" height="70" fill="rgba(184, 29, 36, 0.12)" stroke="#b81d24" stroke-width="1.7" />
+                <!-- Dots ... -->
+                <text x="202" y="106" text-anchor="middle" font-size="22" font-weight="700" fill="#b81d24">…</text>
+                <!-- Smooth curve f -->
+                <path d="M 64 96 C 102 52, 162 56, 208 78 C 242 92, 266 74, 284 40" fill="none" stroke="#14161f" stroke-width="2.2" />
+                <!-- Sample points -->
+                <circle cx="90" cy="78" r="3.6" fill="#14161f" />
+                <circle cx="144" cy="60" r="3.6" fill="#14161f" />
+                <circle cx="258" cy="66" r="3.6" fill="#14161f" />
+                <text x="292" y="42" font-family="STIX Two Text, serif" font-style="italic" font-size="17">f</text>
+                <text x="64" y="155" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#b81d24">a = x₀</text>
+                <text x="116" y="155" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#b81d24">x₁</text>
+                <text x="172" y="155" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#b81d24">x₂</text>
+                <text x="284" y="155" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#b81d24">xₙ = b</text>
+              </svg>
+
+              <div style="background:#fff; border:1px solid #d5d7f2; border-radius:7px; padding: 8px 14px; font-size: 16.5px; text-align:center; width: 100%;">
+                $\displaystyle \int_a^b f(x)\,dx = \lim_{n\to\infty}\sum_{i=1}^n f(t_i)\,\Delta x_i$
+              </div>
+              <div style="font-size: 14.2px; color:#474d66; text-align:center;">
+                Partición de $[a,b]$ en subintervalos de largo $\Delta x_i = x_i - x_{i-1}$.
+              </div>
+            </div>
+
+            <!-- Right: 2D Grid on [a,b]x[c,d] (matching Clase 17 pp. 11–12) -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; gap: 8px;">
+              <div class="step-label teal">En $\mathbb{R}^2$: grilla sobre $R = [a,b]\times[c,d]$</div>
+
+              <!-- 2D Partition Grid SVG matching Clase 17 p. 12 -->
+              <svg viewBox="0 0 340 170" width="330" height="164" aria-label="Partición rectangular R_ij en R²">
+                <line x1="24" y1="142" x2="318" y2="142" stroke="#181a24" stroke-width="1.7" marker-end="url(#arr-black)" />
+                <line x1="56" y1="158" x2="56" y2="12" stroke="#181a24" stroke-width="1.7" marker-end="url(#arr-black)" />
+                <text x="324" y="147" font-family="STIX Two Text, serif" font-style="italic" font-size="16">x</text>
+                <text x="56" y="9" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="16">y</text>
+
+                <!-- Highlighted cell R_ij -->
+                <rect x="190" y="60" width="46" height="28" fill="rgba(51, 51, 179, 0.22)" />
+                <!-- Grid outer rectangle -->
+                <rect x="98" y="32" width="184" height="84" fill="rgba(114, 168, 232, 0.14)" stroke="#2b5ea8" stroke-width="1.8" />
+                <!-- Vertical grid lines -->
+                <line x1="144" y1="32" x2="144" y2="116" stroke="#2b5ea8" stroke-width="1.2" />
+                <line x1="190" y1="32" x2="190" y2="116" stroke="#2b5ea8" stroke-width="1.2" />
+                <line x1="236" y1="32" x2="236" y2="116" stroke="#2b5ea8" stroke-width="1.2" />
+                <!-- Horizontal grid lines -->
+                <line x1="98" y1="60" x2="282" y2="60" stroke="#2b5ea8" stroke-width="1.2" />
+                <line x1="98" y1="88" x2="282" y2="88" stroke="#2b5ea8" stroke-width="1.2" />
+
+                <!-- Cell labels -->
+                <text x="213" y="79" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="15" fill="#1d2266">Rᵢⱼ</text>
+                <text x="121" y="106" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="13" fill="#3a4566">R₁₁</text>
+                <text x="259" y="50" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="13" fill="#3a4566">Rₘₙ</text>
+
+                <!-- Delta x_i and Delta y_j dimension callouts -->
+                <text x="213" y="23" text-anchor="middle" font-family="STIX Two Text, serif" font-size="14" font-weight="700" fill="#006666">← Δxᵢ →</text>
+                <text x="290" y="78" font-family="STIX Two Text, serif" font-size="14" font-weight="700" fill="#006666">Δyⱼ</text>
+
+                <!-- Axis bounds a, b, c, d -->
+                <text x="98" y="158" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="14">a</text>
+                <text x="282" y="158" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="14">b</text>
+                <text x="48" y="119" text-anchor="end" font-family="STIX Two Text, serif" font-style="italic" font-size="14">c</text>
+                <text x="48" y="36" text-anchor="end" font-family="STIX Two Text, serif" font-style="italic" font-size="14">d</text>
+              </svg>
+
+              <div style="background:#fff; border:1px solid #cce3e3; border-radius:7px; padding: 8px 10px; font-size: 16px; text-align:center; width: 100%;">
+                $R_{ij} = [x_{i-1},x_i]\times[y_{j-1},y_j] \implies \Delta A_{ij} = \Delta x_i\,\Delta y_j$
+              </div>
+              <div style="font-size: 14.2px; color:#2b4a4a; text-align:center;">
+                Particionamos ambos ejes formando $m \cdot n$ subrectángulos.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Double Integral Box -->
+          <div class="beamer-block" data-step="3" style="margin: 0; padding: 10px 20px; text-align:center; font-size: 17.5px;">
+            $\displaystyle \iint_{[a,b]\times[c,d]} f(x,y)\,dA = \lim_{m,n\to\infty}\sum_{j=1}^n\sum_{i=1}^m f(x^*_{ij},\, y^*_{ij})\,\Delta x_i\Delta y_j$
+            <span style="font-size: 14.5px; color: #474d66; margin-left: 12px;">(mismo límite para toda partición con $\max \Delta A_{ij} \to 0$)</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">2 / 6</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3: SUMAS DE RIEMANN 3D (INTERACTIVO — Clase 17 pp. 10 & 13)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Sumas de Riemann 3D (Interactivo)"
+               data-notes="Interactivo (Clase 17): sube Subdivisiones N desde 2 hasta 10 en tu teléfono! Con N = 2 se ven 4 prismas gruesos; al aumentar N hasta 10 (100 prismas) se ajustan a la superficie roja y la suma S_N converge al volumen exacto.">
+        <header class="slide-header">
+          <h2>Volumen bajo la superficie: Sumas de Riemann 3D</h2>
+          <span class="header-tag">Clase 17 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); align-items: center; gap: 18px; flex: 1;">
+            <!-- Left: Interactive 3D Riemann Prisms Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <canvas id="riemann-3d" aria-label="Sumas de Riemann en 3D con prismas aproximando el volumen bajo z = f(x,y)"></canvas>
+            </div>
+
+            <!-- Right: 3 concise conceptual steps -->
+            <div style="display:flex; flex-direction:column; gap: 11px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 12px 16px;">
+                <div class="step-label accent">1. Un prisma sobre cada celda $R_{ij}$</div>
+                <div style="font-size: 15.5px; line-height: 1.5; margin-top: 3px;">
+                  Elegimos $(x^*_{ij}, y^*_{ij}) \in R_{ij}$ (punto rojo). El volumen del paralelepípedo es:
+                  <div style="text-align:center; font-size: 16.5px; color:#1b1e68; margin-top: 4px;">
+                    $\Delta V_{ij} = \underbrace{f(x^*_{ij},\, y^*_{ij})}_{\text{altura}}\cdot\underbrace{\Delta x_i \Delta y_j}_{\text{área base}}$
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 16px;">
+                <div class="step-label teal">2. Suma de Riemann en $\mathbb{R}^2$</div>
+                <div style="text-align:center; font-size: 17px; color:#005555; margin: 5px 0;">
+                  $\displaystyle S(f, \mathcal{P}_n, \mathcal{P}_m) = \sum_{j=1}^n \sum_{i=1}^m f(x^*_{ij},\, y^*_{ij})\,\Delta x_i\Delta y_j$
+                </div>
+              </div>
+
+              <div class="ok-banner" data-step="3" style="padding: 10px 15px;">
+                <div style="font-size: 14.8px; line-height: 1.48;">
+                  <strong>Interpretación:</strong> al refinar la malla ($N \to \infty$), $S_N$ converge al <strong>volumen con signo</strong> entre $z = f(x,y)$ y el plano $xy$ sobre $R$.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="riemann-n-slider">Subdivisiones $N$:</label>
+            <input id="riemann-n-slider" type="range" min="2" max="10" step="1" value="3" style="width: 190px;" />
+            <div id="riemann-n-status" class="c-status-badge" style="min-width: 410px; font-size: 15.5px; white-space: nowrap;">
+              $N = 3\;(9\text{ prismas}) \implies S_N \approx 0.8654 \;(\text{exacto: } 0.875)$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">3 / 6</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4: INTEGRABILIDAD — TEOREMA DE RIEMANN-LEBESGUE (Clase 17 p. 14 & Clase 18 pp. 2–3)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Integrabilidad: Riemann–Lebesgue"
+               data-notes="Recordatorio clave (Clases 17 y 18): para justificar que una integral doble existe y es finita no probamos todas las particiones; usamos Riemann-Lebesgue: f acotada es integrable si y solo si su conjunto de discontinuidades N_f tiene medida cero (ej. puntos, rectas o curvas).">
+        <header class="slide-header">
+          <h2>Integrabilidad: Teorema de Riemann–Lebesgue</h2>
+          <span class="header-tag">Clases 17 y 18 · Existencia</span>
+        </header>
+
+        <div class="slide-body" style="padding: 15px 46px 54px; gap: 12px;">
+          <!-- Step 1: Theorem -->
+          <div class="step-card step-result" data-step="1" style="margin: 0; padding: 13px 20px;">
+            <div class="theorem-title-green" style="font-size: 17px;">Teorema de Riemann–Lebesgue (en $\mathbb{R}^2$)</div>
+            <div style="font-size: 16.5px; line-height: 1.52;">
+              Sea $f : [a,b]\times[c,d] \to \mathbb{R}$ una función <strong class="accent">acotada</strong> y
+              $\;N_f = \{(x,y) \in [a,b]\times[c,d] : f\text{ no es continua en }(x,y)\}$. Entonces:
+              <div style="text-align:center; font-size: 17.5px; color:#161a42; font-weight:700; margin-top: 5px;">
+                $f$ es Riemann integrable en $[a,b]\times[c,d] \iff N_f$ tiene <span class="accent">medida cero</span>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Practical cases + Zero-measure facts -->
+          <div class="two-col" data-step="2" style="align-items: stretch; gap: 20px; flex: 1;">
+            <div class="step-card" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Reglas rápidas sobre $[a,b]\times[c,d]$ (Clase 18, p. 3)</div>
+              <ul class="beamer-list" style="gap: 10px; margin: 0;">
+                <li style="font-size: 15.8px;"><strong>1) $f$ continua $\implies$ integrable:</strong> sobre un compacto siempre es acotada y $N_f = \emptyset$.</li>
+                <li style="font-size: 15.8px;"><strong>2) $f$ discontinua $\implies$ puede ser integrable:</strong> basta que $f$ sea <strong>acotada</strong> y $N_f$ tenga medida cero (ej. salta solo sobre $x=y$ o $x^2+y^2=1$).</li>
+              </ul>
+            </div>
+
+            <div class="step-card step-teal" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label teal">¿Qué tiene medida cero? (Hechos clave)</div>
+              <ul class="beamer-list" style="gap: 9px; margin: 0;">
+                <li style="font-size: 15.8px;">En $\mathbb{R}$: puntos aislados (<em>singletons</em>) o conjuntos finitos de puntos.</li>
+                <li style="font-size: 15.8px;">En $\mathbb{R}^2$: puntos, rectas y gráficas $\operatorname{Gr}(g) = \{(x, g(x))\}$ (curvas con <strong>área nula</strong>).</li>
+                <li style="font-size: 15px; color:#2b4a4a;"><strong>Nota:</strong> ser integrable significa que la integral <em>existe y es finita</em>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Step 3: Crucial Boundedness Caution -->
+          <div class="warn-banner" data-step="3" style="padding: 9px 16px;">
+            <div style="font-size: 15px;">
+              <strong>¡No olvides verificar acotación!</strong> Si $f$ diverge a $\pm\infty$ en algún punto de $R$ (ej. $\frac{1}{x^2+y^2}$ en $[0,1]^2$), <strong>no es acotada</strong> y Riemann–Lebesgue NO aplica.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">4 / 6</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5: INTUICIÓN DE FUBINI — REBANADAS A(x) y A(y) (INTERACTIVO 3D — Clase 18 pp. 5–6)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Rebanadas A(x) y A(y) (Interactivo 3D)"
+               data-notes="Interactivo (Clase 18): desliza la palanca Corte en tu teléfono! De 0 a 5 recorres las rebanadas azules A(x) (orden dy dx), y al seguir de 6 a 11 cambias automáticamente a las rebanadas verdes A(y) (orden dx dy), mostrando visualmente que ambos órdenes suman el mismo volumen S.">
+        <header class="slide-header">
+          <h2>Intuición de Fubini: sumar rebanadas $A(x)$ y $A(y)$</h2>
+          <span class="header-tag">Clase 18 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); align-items: center; gap: 18px; flex: 1;">
+            <!-- Left: Interactive 3D Green Solid S with Sliding Blue A(x) / Teal A(y) Cross-Section -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <canvas id="fubini-3d" aria-label="Sólido 3D con rebanadas interactivas A(x) y A(y)"></canvas>
+            </div>
+
+            <!-- Right: Both iterated integration orders -->
+            <div style="display:flex; flex-direction:column; gap: 11px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 12px 16px;">
+                <div class="step-label accent">1. Fijar $x$ → orden $dy\,dx$ (rebanada azul)</div>
+                <div style="font-size: 16px; text-align:center; margin: 5px 0;">
+                  $\displaystyle {\color{#2249a8}A(x) = \int_c^d f(x,y)\,dy} \implies \int_a^b\!\left(\int_c^d f(x,y)\,dy\right)dx$
+                </div>
+                <div style="font-size: 14px; color:#474d66; text-align:center;">
+                  Integra primero respecto a $y$ (con $x$ constante), luego en $x$.
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 16px;">
+                <div class="step-label teal">2. Fijar $y$ → orden $dx\,dy$ (rebanada verde)</div>
+                <div style="font-size: 16px; text-align:center; margin: 5px 0;">
+                  $\displaystyle {\color{#006e68}A(y) = \int_a^b f(x,y)\,dx} \implies \int_c^d\!\left(\int_a^b f(x,y)\,dx\right)dy$
+                </div>
+                <div style="font-size: 14px; color:#2b4a4a; text-align:center;">
+                  Integra primero respecto a $x$ (con $y$ constante), luego en $y$.
+                </div>
+              </div>
+
+              <div class="ok-banner" data-step="3" style="padding: 9px 14px;">
+                <div style="font-size: 14.6px; line-height: 1.45;">
+                  <strong>Recuerdo rápido:</strong> al calcular la integral interna, trata la variable externa como <strong>constante</strong> (mismo principio que en derivadas parciales).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Slice Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 16px; gap: 14px;">
+            <label for="fubini-slice-slider" style="font-size: 15.5px;">Rebanada $A(x)\,|\,A(y)$:</label>
+            <input id="fubini-slice-slider" type="range" min="0" max="11" step="1" value="2" style="width: 175px;" />
+            <div id="fubini-slice-status" class="c-status-badge" style="min-width: 280px; font-size: 15px; white-space: nowrap;">
+              $\text{Fijar } x\;(40\%) \implies A(x) = \int_c^d f(x,y)\,dy$
+            </div>
+            <span id="fubini-slice-pill" class="status-pill-inline" style="background:#e8ecff; color:#203896; border:1px solid #b5c2f5;">Orden dy dx</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">5 / 6</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6: TEOREMA DE FUBINI Y ESTRATEGIA EN AYUDANTÍA (Clase 18 pp. 7–9 — FINAL)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Teorema de Fubini y orden de integración"
+               data-notes="Última lámina del recordatorio (Clase 18): el Teorema de Fubini garantiza que la integral doble coincide con ambas iteradas cuando f es acotada e integrable. Mostrar el contraejemplo donde las iteradas difieren si f no es acotada, y el truco de cambiar de orden para evitar integrales difíciles (como y·e^(xy)).">
+        <header class="slide-header">
+          <h2>Teorema de Fubini y orden de integración</h2>
+          <span class="header-tag">Clase 18 · Teorema clave</span>
+        </header>
+
+        <div class="slide-body" style="padding: 15px 46px 54px; gap: 13px;">
+          <!-- Step 1: Fubini's Theorem -->
+          <div class="step-card step-result" data-step="1" style="margin: 0; padding: 13px 20px;">
+            <div class="theorem-title-green" style="font-size: 17px;">Teorema de Fubini (1907)</div>
+            <div style="font-size: 16px; margin-bottom: 6px;">
+              Sea $R = [a,b]\times[c,d]$ y $f : R \to \mathbb{R}$ una función <strong class="accent">acotada e integrable</strong> sobre $R$. Entonces:
+            </div>
+            <div style="background:#fff; border: 2px solid #222; border-radius: 3px; padding: 9px 16px; text-align:center; font-size: 18px;">
+              $\displaystyle \iint_R f(x,y)\,dA = \int_a^b\!\left(\int_c^d f(x,y)\,dy\right)dx = \int_c^d\!\left(\int_a^b f(x,y)\,dx\right)dy$
+            </div>
+          </div>
+
+          <!-- Step 2: Counterexample vs Tactical Advantage -->
+          <div class="two-col" data-step="2" style="align-items: stretch; gap: 20px; flex: 1;">
+            <div class="danger-banner" style="display:flex; align-items:center; padding: 13px 16px;">
+              <div style="font-size: 15px; line-height: 1.54;">
+                <strong>¿Siempre coinciden las iteradas? — ¡NO! (p. 7)</strong><br />
+                Si $f$ <strong>no es acotada</strong> en $R$, Fubini no aplica y las iteradas pueden diferir:<br />
+                <span style="display:block; text-align:center; margin-top: 5px; font-size: 15.5px;">
+                  $f(x,y) = \dfrac{x^2-y^2}{(x^2+y^2)^2}$ en $[0,1]^2 \implies \dfrac{\pi}{4} \neq -\dfrac{\pi}{4}$
+                </span>
+              </div>
+            </div>
+
+            <div class="step-card step-teal" style="margin: 0; padding: 13px 16px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 6px;">
+              <div class="step-label teal">Ventaja táctica: elegir el orden más fácil (p. 9)</div>
+              <div style="font-size: 15px; line-height: 1.52;">
+                Si una iterada es complicada, Fubini permite <strong>intercambiar $dy\,dx \leftrightarrow dx\,dy$</strong>:
+              </div>
+              <div style="background:#fff; border:1px solid #cce3e3; border-radius:6px; padding: 7px 10px; text-align:center; font-size: 15.5px;">
+                $\displaystyle \int_0^2\!\int_0^1 y e^{xy}\,dy\,dx \;=\; \int_0^1\!\int_0^2 y e^{xy}\,dx\,dy$
+              </div>
+              <div style="font-size: 14.2px; color:#2b4a4a;">
+                Integrar primero en $x$ es inmediato ($\int y e^{xy}\,dx = e^{xy}$) y evita partes.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: 2-line Ayudantía Checklist -->
+          <div class="beamer-block" data-step="3" style="margin: 0; padding: 10px 18px; text-align:center;">
+            <div style="font-size: 15.5px;">
+              <strong>Checklist antes de integrar en $R$:</strong>
+              &nbsp;<strong>1)</strong> Justificar integrabilidad (ej. continua en rectángulo compacto $\Rightarrow$ acotada e integrable)
+              &nbsp;→&nbsp; <strong>2)</strong> Aplicar Fubini en el orden más simple.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">6 / 6</span>
+        </div>
+      </section>
+
+      <!-- Bottom progress bar -->
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+  </main>
+
+  <!-- Floating Presenter Toolbar -->
+  <nav id="hud" data-no-advance="true" aria-label="Controles de presentación">
+    <button class="hud-btn" id="btn-prev" title="Anterior (←)">‹</button>
+    <span class="hud-step-info" id="hud-counter">1 / 6</span>
+    <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">›</button>
+    <div class="hud-divider"></div>
+    <button class="hud-btn primary" id="btn-remote" title="Conectar teléfono (Tecla R)">
+      <span class="status-dot offline" id="hud-remote-dot"></span>
+      <span>Teléfono (QR)</span>
+    </button>
+    <button class="hud-btn" id="btn-overview" title="Vista general (O)">Vista</button>
+    <button class="hud-btn" id="btn-blackout" title="Pantalla negra (B)">Pausa</button>
+    <button class="hud-btn" id="btn-fullscreen" title="Pantalla completa (F)">⛶</button>
+  </nav>
+
+  <!-- Blackout Screen -->
+  <div id="blackout-overlay" title="Haz clic o presiona B para volver">
+    Pantalla en pausa — presiona B o toca tu teléfono para volver
+  </div>
+
+  <!-- QR Remote Modal -->
+  <div class="modal-backdrop" id="remote-modal" data-no-advance="true" role="dialog" aria-modal="true" aria-labelledby="remote-modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="remote-modal-title">Conectar control remoto en tu teléfono</h3>
+        <button class="modal-close" id="btn-close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size: 15px; color: #44485c; line-height: 1.45;">
+          Escanea este <strong>código QR</strong> con la cámara de tu teléfono para pasar diapositivas, activar animaciones por clic, ver notas y usar el puntero láser.
+        </p>
+
+        <div id="qr-box">Generando QR…</div>
+
+        <div>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6c7085; margin-bottom: 4px;">
+            Código de sala
+          </div>
+          <div class="room-code-pill" id="room-code-display">----</div>
+        </div>
+
+        <div class="remote-url-row">
+          <input type="text" id="remote-url-input" readonly />
+          <button id="btn-copy-url">Copiar</button>
+        </div>
+
+        <div class="remote-status-box" id="remote-status-box">
+          Inicializando conexión WebRTC (PeerJS)…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide Overview Grid -->
+  <div id="overview-modal" data-no-advance="true">
+    <div class="overview-header">
+      <h3 style="font-size: 22px;">Vista general de diapositivas</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="hud-btn" href="../" style="text-decoration:none;">← Menú</a>
+        <button class="hud-btn" id="btn-close-overview">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script defer src="diagrams.js"></script>
+  <script defer src="../shared/app.js"></script>
+</body>
+</html>
