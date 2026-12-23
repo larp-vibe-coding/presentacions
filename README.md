@@ -7,6 +7,7 @@ Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a pa
 * **Control remoto directo (código manual):** https://larp-vibe-coding.github.io/presentacions/shared/remote.html
 * **#1 · MAT00225 — Clases 1, 2 y 3:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-1-2/
 * **#2 · MAT00225 — Clases 4, 5 y 6:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-4-5-6/
+* **#3 · MAT00225 — Clases 7, 8 y 9:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-7-8-9/
 
 ---
 
@@ -25,6 +26,9 @@ Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a pa
 ├── mat00225-clases-4-5-6/
 │   ├── index.html              # #2 — Resumen Clases 4, 5 y 6 (12 diapositivas)
 │   └── diagrams.js             # Superficies 3D interactivas (continuidad y derivada direccional)
+├── mat00225-clases-7-8-9/
+│   ├── index.html              # #3 — Resumen Clases 7, 8 y 9 (8 diapositivas)
+│   └── diagrams.js             # Plano tangente, error de aproximación 3D y círculo unitario interactivo
 └── .nojekyll                   # Sirve archivos estáticos directos en GitHub Pages
 ```
 

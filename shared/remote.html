@@ -589,6 +589,7 @@
       const remoteCVal = document.getElementById('remote-c-val');
       let activeSliderId = 'levelC';
       let activeSliderPrefix = 'c = ';
+      let activeSliderSuffix = '';
       let activeSliderDecimals = null;
 
       const btnBlackout = document.getElementById('btn-blackout');
@@ -679,6 +680,7 @@
           activeSliderPrefix = typeof sliderCfg.prefix === 'string' && sliderCfg.prefix
             ? sliderCfg.prefix
             : (activeSliderId === 'limitDelta' ? 'δ = ' : 'c = ');
+          activeSliderSuffix = typeof sliderCfg.suffix === 'string' ? sliderCfg.suffix : '';
           activeSliderDecimals = typeof sliderCfg.decimals === 'number'
             ? sliderCfg.decimals
             : (activeSliderId === 'limitDelta' ? 2 : null);
@@ -691,6 +693,7 @@
         } else if (typeof st.levelC === 'number') {
           activeSliderId = 'levelC';
           activeSliderPrefix = 'c = ';
+          activeSliderSuffix = '';
           activeSliderDecimals = null;
           if (remoteSliderLabel) remoteSliderLabel.textContent = 'Plano de corte interactivo z = c';
           remoteCSlider.value = String(st.levelC);
@@ -790,7 +793,7 @@
       remoteCSlider.addEventListener('input', (e) => {
         const val = parseFloat(e.target.value);
         const formatted = activeSliderDecimals !== null ? val.toFixed(activeSliderDecimals) : String(val);
-        remoteCVal.textContent = `${activeSliderPrefix}${formatted}`;
+        remoteCVal.textContent = `${activeSliderPrefix}${formatted}${activeSliderSuffix}`;
         sendCmd({ type: 'setSlider', id: activeSliderId, value: val });
       });
 

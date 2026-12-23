@@ -517,6 +517,7 @@
             value: val,
             valueText: typeof cfg.formatValue === 'function' ? cfg.formatValue(val) : String(val),
             prefix: cfg.prefix || '',
+            suffix: cfg.suffix || '',
             decimals: typeof cfg.decimals === 'number' ? cfg.decimals : null
           };
         }
