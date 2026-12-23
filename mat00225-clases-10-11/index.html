@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAT00225 — Resumen Clases 10 y 11 (Presentación Interactiva)</title>
+
+  <!-- Fonts: clean Beamer-like sans + STIX math fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for authentic LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- QR generator + PeerJS (WebRTC P2P for GitHub Pages static remote control) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+
+  <!-- Shared SVG symbols (arrowheads) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#181a24" />
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b81d24" />
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- Main Presentation Viewport -->
+  <main id="viewport" title="Haz clic para avanzar">
+    <div id="deck-stage">
+
+      <!-- Virtual Laser Pointer controlled from phone -->
+      <div id="laser-dot" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SLIDE 1: PORTADA (Formato Beamer MAT00225)
+           ================================================================= -->
+      <section class="slide slide-cover active"
+               data-title="Portada — MAT00225 (Clases 10 y 11)"
+               data-notes="Recordatorio rápido de ayudantía sobre Clases 10 y 11 (la Clase 12 es solo ejercicios avanzados): vector gradiente, dirección de máximo crecimiento/decrecimiento (interactivo), reglas de cálculo, superficies implícitas, matriz jacobiana, regla de la cadena y diagramas de árbol interactivos.">
+        <div class="cover-banner">
+          <h1>Resumen Clases 10 y 11</h1>
+        </div>
+
+        <div class="cover-visual">
+          <canvas id="cover-paraboloid" aria-label="Gráfica 3D de paraboloide z = x² + y²"></canvas>
+        </div>
+
+        <div class="cover-meta">
+          <div class="cover-topics">
+            <span class="cover-chip">Vector Gradiente</span>
+            <span class="cover-chip">Superficies Implícitas</span>
+            <span class="cover-chip">Matriz Jacobiana</span>
+            <span class="cover-chip">Regla de la Cadena y Árbol</span>
+          </div>
+          <div class="cover-course">Cálculo en Varias Variables · MAT00225</div>
+          <div class="cover-inst">
+            Departamento de Matemática<br />
+            Universidad Técnica Federico Santa María
+          </div>
+          <div class="cover-hint">Haz clic o usa → para revelar paso a paso · Tecla R para conectar tu teléfono</div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">1 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2: EL VECTOR GRADIENTE Y NOTACIÓN COMPACTA (Clase 10 pp. 3–4, 10)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Vector gradiente y producto punto"
+               data-notes="Recordatorio rápido (Clase 10): el gradiente agrupa las derivadas parciales en un vector. Permite escribir la derivada direccional como producto punto ∇f · v = ||∇f|| cos θ, y simplifica la notación de diferenciabilidad y plano tangente.">
+        <header class="slide-header">
+          <h2>Vector gradiente y notación compacta</h2>
+          <span class="header-tag">Clase 10 · Gradiente</span>
+        </header>
+
+        <div class="slide-body" style="padding: 15px 46px 52px; gap: 13px;">
+          <!-- Step 1: Gradient Definition & Dot Product -->
+          <div class="beamer-block" data-step="1" style="margin: 0; padding: 12px 20px;">
+            <div class="beamer-block-title">Encapsulando las derivadas parciales en un vector</div>
+            <div style="display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap: 14px; margin-top: 6px; font-size: 18.5px;">
+              <div>$\displaystyle \nabla f(a,b) = \left({\color{#b81d24}\frac{\partial f}{\partial x}(a,b)},\; {\color{#b81d24}\frac{\partial f}{\partial y}(a,b)}\right)$</div>
+              <div style="border: 2px solid var(--beamer-structure); background:#fff; padding: 6px 16px; border-radius: 3px;">
+                $\displaystyle \frac{\partial f}{\partial \vec{v}}(a,b) = \nabla f(a,b) \cdot \vec{v}$
+              </div>
+            </div>
+          </div>
+
+          <!-- Steps 2 & 3: Geometric dot product + Compact formulas -->
+          <div class="two-col" style="grid-template-columns: minmax(0, 0.90fr) minmax(0, 1.10fr); align-items: stretch; gap: 20px; flex: 1;">
+            <!-- Left: Geometric interpretation (Clase 10 p. 4) -->
+            <div class="step-card" data-step="2" style="margin: 0; padding: 13px 18px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 6px;">
+              <div class="step-label accent">Interpretación geométrica (MAT061)</div>
+              <svg viewBox="0 0 280 120" width="265" height="114" aria-label="Ángulo theta entre el gradiente y el vector unitario v">
+                <!-- Gradient arrow -->
+                <line x1="36" y1="84" x2="188" y2="24" stroke="#1d2466" stroke-width="2.6" marker-end="url(#arr-black)" />
+                <!-- Unit vector v arrow -->
+                <line x1="36" y1="84" x2="168" y2="96" stroke="#b81d24" stroke-width="2.6" marker-end="url(#arr-red)" />
+                <!-- Angle arc theta -->
+                <path d="M 88 64 A 56 56 0 0 1 92 89" fill="none" stroke="#3333b3" stroke-width="2" />
+                <circle cx="36" cy="84" r="4.2" fill="#14161f" />
+                <text x="196" y="28" font-family="STIX Two Text, serif" font-weight="700" font-size="18" fill="#1d2466">∇f(a, b)</text>
+                <text x="176" y="102" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="18" fill="#b81d24">v</text>
+                <line x1="175" y1="86" x2="186" y2="86" stroke="#b81d24" stroke-width="1.4" />
+                <text x="103" y="79" font-family="STIX Two Text, serif" font-style="italic" font-size="18" fill="#3333b3">θ</text>
+              </svg>
+              <div style="font-size: 16px; text-align:center;">
+                Como $\|\vec{v}\| = 1$ y $\theta \in [0,\pi]$:
+              </div>
+              <div style="background:#fff; border: 2px solid var(--beamer-structure); border-radius: 3px; padding: 6px 14px; font-size: 17px; color:#1b1e68;">
+                $\displaystyle \frac{\partial f}{\partial \vec{v}}(a,b) = \|\nabla f(a,b)\|\cos\theta$
+              </div>
+            </div>
+
+            <!-- Right: Compact notation (Clase 10 p. 10) -->
+            <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label teal">Notación reducida con $\nabla f(a,b)$ (p. 10)</div>
+              <div style="font-size: 15.2px;">
+                <strong>1) Diferenciabilidad:</strong>
+                <div style="background:#fff; border:1px solid #cce3e3; border-radius:6px; padding: 8px 6px; text-align:center; font-size: 13.4px; margin-top: 5px; white-space: nowrap;">
+                  $\displaystyle \lim_{(h,k)\to(0,0)} \frac{f(a+h,b+k) - f(a,b) - {\color{#b81d24}\nabla f(a,b)}\cdot(h,k)}{\sqrt{h^2+k^2}} = 0$
+                </div>
+              </div>
+              <div style="font-size: 15.2px;">
+                <strong>2) Plano tangente de $z = f(x,y)$:</strong>
+                <div style="background:#fff; border:1px solid #cce3e3; border-radius:6px; padding: 8px 10px; text-align:center; font-size: 15.8px; margin-top: 5px;">
+                  $z = f(a,b) + {\color{#b81d24}\nabla f(a,b)}\cdot(x-a,\; y-b)$
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">2 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3: DIRECCIÓN DE MÁXIMO CRECIMIENTO/DECRECIMIENTO (INTERACTIVO — Clase 10 pp. 5–7)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Máximo crecimiento y decrecimiento (Interactivo)"
+               data-notes="Interactivo (Clase 10): gira el ángulo θ en tu teléfono! En θ = 0° (v paralelo a ∇f) el crecimiento es máximo (+||∇f||); en θ = 90° no hay cambio (curva de nivel); en θ = 180° (-∇f/||∇f||) es el máximo decrecimiento (-||∇f||).">
+        <header class="slide-header">
+          <h2>Dirección de máximo crecimiento y decrecimiento</h2>
+          <span class="header-tag">Clase 10 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 13px 44px 44px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); align-items: center; gap: 18px; flex: 1;">
+            <!-- Left: Interactive Gradient vs. Direction Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <canvas id="grad-dir-2d" aria-label="Diagrama interactivo del ángulo entre gradiente y dirección unitaria"></canvas>
+            </div>
+
+            <!-- Right: 3 key directions -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 11px 16px; border-left-color: #167a44; background: #f2fbf6; border-color: #bce3cc;">
+                <div class="step-label" style="color: #167a44;">1. Máximo crecimiento ($\theta = 0^\circ \Rightarrow \cos\theta = 1$)</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap: 10px; margin-top: 4px; font-size: 16px;">
+                  <span>$\displaystyle \vec{v} = \frac{\nabla f(a,b)}{\|\nabla f(a,b)\|}$</span>
+                  <span style="color:#126b3b; font-weight:700;">Tasa máx: $+\|\nabla f(a,b)\|$</span>
+                </div>
+              </div>
+
+              <div class="step-card step-red" data-step="2" style="margin: 0; padding: 11px 16px;">
+                <div class="step-label crimson">2. Máximo decrecimiento ($\theta = 180^\circ \Rightarrow \cos\theta = -1$)</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap: 10px; margin-top: 4px; font-size: 16px;">
+                  <span>$\displaystyle \vec{v} = -\frac{\nabla f(a,b)}{\|\nabla f(a,b)\|}$</span>
+                  <span style="color:#a3181e; font-weight:700;">Tasa mín: $-\|\nabla f(a,b)\|$</span>
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 11px 16px;">
+                <div class="step-label teal">3. Cambio nulo ($\theta = 90^\circ \Rightarrow \cos\theta = 0$)</div>
+                <div style="font-size: 15.2px; line-height: 1.48; margin-top: 3px;">
+                  Si $\vec{v} \perp \nabla f(a,b) \implies \dfrac{\partial f}{\partial \vec{v}}(a,b) = 0$: te mueves <strong>tangente a la curva de nivel</strong> (altura constante).
+                </div>
+              </div>
+
+              <div class="warn-banner" data-step="3" style="padding: 8px 14px; font-size: 14.5px;">
+                <div><strong>¡Recuerda normalizar!</strong> Si piden la <em>dirección</em> (vector unitario), divide $\nabla f$ por $\|\nabla f\|$.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 16px; gap: 14px;">
+            <label for="grad-theta-slider" style="font-size: 16.5px;">Ángulo $\theta$:</label>
+            <input id="grad-theta-slider" type="range" min="0" max="180" step="15" value="45" style="width: 195px;" />
+            <div id="grad-theta-status" class="c-status-badge" style="min-width: 240px; font-size: 16px; white-space: nowrap;">
+              $\theta = 45^\circ \implies \cos\theta = 0.71$
+            </div>
+            <span id="grad-theta-pill" class="status-pill-inline is-ok">↗ Sube (crecimiento parcial)</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">3 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4: REGLAS DE CÁLCULO DEL GRADIENTE (Clase 10 p. 9 / Clase 12 p. 4)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Reglas de cálculo del gradiente"
+               data-notes="Recordatorio rápido (Clase 10 p. 9 y Clase 12 p. 4): el gradiente hereda la linealidad, regla del producto y regla del cociente de MAT070. Muy útil en ejercicios con funciones abstractas sin fórmula explícita.">
+        <header class="slide-header">
+          <h2>Reglas de cálculo del gradiente</h2>
+          <span class="header-tag">Clase 10 · Álgebra del gradiente</span>
+        </header>
+
+        <div class="slide-body" style="padding: 18px 48px 54px; gap: 16px;">
+          <p class="small-text" style="margin-bottom: 0;">
+            Como $\nabla f$ agrupa las derivadas parciales en forma vectorial, hereda las reglas usuales de <span class="muted-code">MAT070</span> para $f, g : \mathbb{R}^2 \to \mathbb{R}$ diferenciables en $(a,b)$:
+          </p>
+
+          <!-- 3 clean rule cards -->
+          <div class="three-col" style="flex: 1; align-items: stretch; gap: 18px;">
+            <div class="step-card" data-step="1" style="margin: 0; padding: 18px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label accent">1. Linealidad</div>
+              <div style="font-size: 18px; text-align:center; background:#fff; border:1px solid #dfe1f4; border-radius:8px; padding: 14px 10px;">
+                $\nabla(\alpha f \pm g) = \alpha\nabla f \pm \nabla g$
+              </div>
+              <div style="font-size: 14.8px; color: #474d66; text-align:center;">
+                Válida para cualquier escalar $\alpha \in \mathbb{R}$ (evaluado en $(a,b)$).
+              </div>
+            </div>
+
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 18px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label teal">2. Regla del producto</div>
+              <div style="font-size: 18px; text-align:center; background:#fff; border:1px solid #cce3e3; border-radius:8px; padding: 14px 10px;">
+                $\nabla(fg) = g\,\nabla f + f\,\nabla g$
+              </div>
+              <div style="font-size: 14.8px; color: #2b4a4a; text-align:center;">
+                Aquí $f(a,b), g(a,b) \in \mathbb{R}$ multiplican a los vectores $\nabla g, \nabla f$.
+              </div>
+            </div>
+
+            <div class="step-card step-red" data-step="3" style="margin: 0; padding: 18px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label crimson">3. Regla del cociente</div>
+              <div style="font-size: 18px; text-align:center; background:#fff; border:1px solid #efd2d4; border-radius:8px; padding: 12px 10px;">
+                $\displaystyle \nabla\!\left(\frac{f}{g}\right) = \frac{g\,\nabla f - f\,\nabla g}{g^2}$
+              </div>
+              <div style="font-size: 14.8px; color: #6e3538; text-align:center;">
+                Requiere $g(a,b) \neq 0$.
+              </div>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="4" style="padding: 11px 18px;">
+            <div style="font-size: 15.5px;">
+              <strong>¿Cuándo salvan en ayudantía?</strong> Cuando el enunciado NO da la fórmula de $f$ ni $g$, sino solo sus valores $f(a,b), g(a,b)$ y gradientes $\nabla f(a,b), \nabla g(a,b)$ en un punto.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">4 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5: SUPERFICIES IMPLÍCITAS Y PLANO TANGENTE (Clase 10 pp. 11–13)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Superficies implícitas y plano tangente"
+               data-notes="Recordatorio clave (Clase 10): si una superficie no se puede despejar como z = f(x,y) (como la esfera), se escribe como conjunto de nivel cero F(x,y,z) = 0. Como F no cambia sobre la superficie, ∇F es ortogonal a ella y sirve directo como vector normal del plano tangente.">
+        <header class="slide-header">
+          <h2>Superficies implícitas y plano tangente</h2>
+          <span class="header-tag">Clase 10 · Nivel $F(x,y,z) = 0$</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: center; gap: 22px; flex: 1;">
+            <!-- Left: Shaded 3D Implicit Sphere + Rose Tangent Plane + Crimson ∇F -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <canvas id="implicit-sphere-3d" aria-label="Superficie implícita F(x,y,z)=0 con plano tangente y vector gradiente ortogonal"></canvas>
+            </div>
+
+            <!-- Right: 3 clean conceptual steps -->
+            <div style="display:flex; flex-direction:column; gap: 11px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 12px 16px;">
+                <div class="step-label accent">1. Reescribir como conjunto de nivel $0$</div>
+                <div style="font-size: 15.8px; line-height: 1.5; margin-top: 3px;">
+                  Si $S$ no se despeja como $z = f(x,y)$ (ej. $x^2+y^2+z^2=1$), la escribimos como $S : \underbrace{F(x,y,z)}_{x^2+y^2+z^2-1} = 0$, es decir $S = L_0(F)$.
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 16px;">
+                <div class="step-label teal">2. Propiedad fundamental: $\nabla F$ es normal a $S$</div>
+                <div style="font-size: 14.4px; text-align:center; margin: 5px 0; white-space: nowrap;">
+                  Sobre $S$: $\;F \equiv 0 \implies \dfrac{\partial F}{\partial\vec{v}} = 0 \iff \nabla F \cdot \vec{v} = 0 \iff {\color{#b81d24}\nabla F \perp \vec{v}}$
+                </div>
+                <div style="font-size: 14.5px; color: #2b4a4a; text-align:center;">
+                  El gradiente de $F$ es <strong>ortogonal</strong> a toda dirección sobre la superficie.
+                </div>
+              </div>
+
+              <div class="step-card step-result" data-step="3" style="margin: 0; padding: 12px 16px;">
+                <div class="step-label accent">3. Plano tangente y recta normal en $(a,b,c)$</div>
+                <div style="background:#fff; border: 2px solid #222; border-radius: 3px; padding: 8px 10px; text-align:center; font-size: 16.5px; margin: 5px 0;">
+                  $\Pi : \nabla F(a,b,c) \cdot (x-a,\; y-b,\; z-c) = 0$
+                </div>
+                <div style="font-size: 13.8px; color: #363c54; text-align:center; white-space: nowrap;">
+                  <strong>Recta normal:</strong> $\;\mathcal{L}_N : (a,b,c) + t\,\nabla F(a,b,c)$
+                  &nbsp;|&nbsp; <em>Si $z=f(x,y)$, usa $F=z-f(x,y)$</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">5 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6: DEL GRADIENTE A LA MATRIZ JACOBIANA (Clase 11 pp. 2–8)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Matriz jacobiana (diferencial general)"
+               data-notes="Recordatorio rápido (Clase 11): si una función llega a R^m (varias componentes), su diferencial es la matriz jacobiana Df, formada apilando el gradiente de cada componente como fila. Recordar la regla de dimensiones: f: R^n → R^m da una matriz m × n (llegada × partida).">
+        <header class="slide-header">
+          <h2>Del gradiente a la Matriz Jacobiana</h2>
+          <span class="header-tag">Clase 11 · Diferencial general</span>
+        </header>
+
+        <div class="slide-body" style="padding: 15px 46px 54px; gap: 12px;">
+          <!-- Step 1: General concept -->
+          <div class="beamer-block" data-step="1" style="margin: 0; padding: 11px 20px;">
+            <div style="font-size: 17px; line-height: 1.48;">
+              Para una función vectorial $f : \mathbb{R}^{\color{#007777}n} \to \mathbb{R}^{\color{#b81d24}m}$, $f = (f_1, \dots, f_m)$, cada componente es un campo escalar con su gradiente $\nabla f_i$.
+              La <strong>matriz jacobiana</strong> $Df$ los apila <strong>por filas</strong>:
+            </div>
+          </div>
+
+          <!-- Step 2: 3 Dimension Examples (2x2, 3x3, 3x2 — matching Clase 11 pp. 4, 6, 8) -->
+          <div class="three-col" data-step="2" style="flex: 1; align-items: stretch; gap: 16px;">
+            <div class="step-card" style="margin: 0; padding: 12px 12px; display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; gap: 6px;">
+              <div class="step-label accent">$f : \mathbb{R}^2 \to \mathbb{R}^2$ ($2\times 2$)</div>
+              <div style="font-size: 14.8px;">
+                $Df = \begin{pmatrix} \nabla f_1 \\ \nabla f_2 \end{pmatrix} = \begin{pmatrix} \dfrac{\partial f_1}{\partial x} & \dfrac{\partial f_1}{\partial y} \\[10pt] \dfrac{\partial f_2}{\partial x} & \dfrac{\partial f_2}{\partial y} \end{pmatrix}_{2\times 2}$
+              </div>
+            </div>
+
+            <div class="step-card step-teal" style="margin: 0; padding: 12px 10px; display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; gap: 6px;">
+              <div class="step-label teal">$f : \mathbb{R}^3 \to \mathbb{R}^3$ ($3\times 3$)</div>
+              <div style="font-size: 13.8px;">
+                $Df = \begin{pmatrix} \dfrac{\partial f_1}{\partial x} & \dfrac{\partial f_1}{\partial y} & \dfrac{\partial f_1}{\partial z} \\[8pt] \dfrac{\partial f_2}{\partial x} & \dfrac{\partial f_2}{\partial y} & \dfrac{\partial f_2}{\partial z} \\[8pt] \dfrac{\partial f_3}{\partial x} & \dfrac{\partial f_3}{\partial y} & \dfrac{\partial f_3}{\partial z} \end{pmatrix}_{3\times 3}$
+              </div>
+            </div>
+
+            <div class="step-card step-red" style="margin: 0; padding: 12px 12px; display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; gap: 6px;">
+              <div class="step-label crimson">$f : \mathbb{R}^2 \to \mathbb{R}^3$ ($3\times 2$)</div>
+              <div style="font-size: 14.5px;">
+                $Df = \begin{pmatrix} \nabla f_1 \\ \nabla f_2 \\ \nabla f_3 \end{pmatrix} = \begin{pmatrix} \dfrac{\partial f_1}{\partial x} & \dfrac{\partial f_1}{\partial y} \\[8pt] \dfrac{\partial f_2}{\partial x} & \dfrac{\partial f_2}{\partial y} \\[8pt] \dfrac{\partial f_3}{\partial x} & \dfrac{\partial f_3}{\partial y} \end{pmatrix}_{3\times 2}$
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Dimension Rule Banner -->
+          <div class="ok-banner" data-step="3" style="padding: 10px 18px; text-align:center;">
+            <div style="font-size: 16px;">
+              <strong>Regla de dimensiones (para nunca confundirse):</strong>
+              $f : \mathbb{R}^{\color{#007777}n} \to \mathbb{R}^{\color{#b81d24}m} \;\implies\; Df$ tiene tamaño ${\color{#b81d24}m} \times {\color{#007777}n}$
+              &nbsp;(<strong class="crimson">filas = llegada</strong>, <strong class="teal">columnas = partida</strong>).
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">6 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7: REGLA DE LA CADENA (FORMA MATRICIAL — Clase 11 pp. 10–14)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Regla de la cadena (forma matricial)"
+               data-notes="Recordatorio clave (Clase 11): para derivar la composición g∘f se multiplican los diferenciales: gradiente de g (como fila 1×m evaluado EN f(x)) multiplicado por la matriz jacobiana Df(x) (m×n). Remarcar el error típico de olvidar evaluar ∇g en f(x).">
+        <header class="slide-header">
+          <h2>Regla de la cadena (forma matricial)</h2>
+          <span class="header-tag">Clase 11 · Composición</span>
+        </header>
+
+        <div class="slide-body" style="padding: 16px 48px 54px; gap: 14px;">
+          <!-- Step 1: Composition setup -->
+          <div class="beamer-block" data-step="1" style="margin: 0; padding: 12px 20px;">
+            <div style="font-size: 17.5px; line-height: 1.5; text-align:center;">
+              Si componemos $\;\mathbb{R}^n \xrightarrow{\;f\;} \mathbb{R}^m \xrightarrow{\;g\;} \mathbb{R}\;$, es decir $\;(g\circ f)(\vec{x}) = g\big(f_1(\vec{x}), \dots, f_m(\vec{x})\big)$,
+              multiplicamos los <strong>diferenciales</strong>:
+            </div>
+          </div>
+
+          <!-- Step 2: General Matrix Chain Rule Box -->
+          <div class="step-card step-result" data-step="2" style="margin: 0; padding: 14px 22px; display:flex; flex-direction:column; align-items:center; gap: 10px;">
+            <div style="background:#fff; border: 2px solid var(--beamer-structure); border-radius: 3px; padding: 10px 24px; font-size: 19px; text-align:center;">
+              $\displaystyle D(g \circ f)(\vec{x}) = \underbrace{\nabla g\big({\color{#3333b3}f(\vec{x})}\big)}_{\text{Gradiente fila }(1\times m)} \;\cdot\; \underbrace{Df(\vec{x})}_{\text{Jacobiana }(m\times n)}$
+            </div>
+            <div style="display:flex; gap: 18px; flex-wrap:wrap; justify-content:center; font-size: 15px; color: #2b2f4a;">
+              <span>• <strong>Caso $\mathbb{R}^2\!\to\!\mathbb{R}^2\!\to\!\mathbb{R}$:</strong> $(1\times 2)(2\times 2) = (1\times 2)$</span>
+              <span>• <strong>Caso $\mathbb{R}^3\!\to\!\mathbb{R}^3\!\to\!\mathbb{R}$:</strong> $(1\times 3)(3\times 3) = (1\times 3)$</span>
+              <span>• <strong>Caso $\mathbb{R}^2\!\to\!\mathbb{R}^3\!\to\!\mathbb{R}$:</strong> $(1\times 3)(3\times 2) = (1\times 2)$</span>
+            </div>
+          </div>
+
+          <!-- Step 3: Two key warnings for ayudantía -->
+          <div class="two-col" data-step="3" style="align-items: stretch; gap: 20px; flex: 1;">
+            <div class="danger-banner" style="display:flex; align-items:center; padding: 13px 16px;">
+              <div style="font-size: 15.2px; line-height: 1.52;">
+                <strong>¡Error #1 de ayudantía!</strong><br />
+                El gradiente $\nabla g$ SIEMPRE se evalúa en <strong>$f(\vec{x})$</strong> (el punto imagen), <strong>NO</strong> en $\vec{x}$.<br />
+                <em>Ej.: si piden $D(g\circ f)(1,2)$, primero calcula $(u_0, v_0) = f(1,2)$ y evalúa $\nabla g(u_0, v_0)$.</em>
+              </div>
+            </div>
+
+            <div class="warn-banner" style="display:flex; align-items:center; padding: 13px 16px;">
+              <div style="font-size: 15.2px; line-height: 1.52;">
+                <strong>¡Error #2 (orden del producto)!</strong><br />
+                El producto de matrices <strong>no conmuta</strong>: primero va el <strong>vector fila</strong> $\nabla g(f(\vec{x}))$ ($1\times m$) a la izquierda, y luego la <strong>jacobiana</strong> $Df(\vec{x})$ ($m\times n$) a la derecha.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">7 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 8: MNEMOTECNIA VISUAL — DIAGRAMAS DE ÁRBOL (INTERACTIVO — Clase 11 pp. 16–19, FINAL)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Diagramas de árbol (Interactivo)"
+               data-notes="Última lámina del recordatorio (Clase 11): usa la palanca Caso 1 / 2 / 3 en tu teléfono para mostrar los 3 diagramas de árbol de clase. Enfatizar la receta: multiplicar a lo largo de cada camino y sumar todos los caminos que llegan a la misma variable.">
+        <header class="slide-header">
+          <h2>Mnemotecnia visual: Diagramas de árbol</h2>
+          <span class="header-tag">Clase 11 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 11px 44px 50px; gap: 8px;">
+          <!-- Step 1: 3-Rule Method -->
+          <div class="beamer-block" data-step="1" style="margin: 0; padding: 9px 18px;">
+            <div style="font-size: 15.8px; line-height: 1.45;">
+              <strong>Método rápido:</strong>
+              &nbsp;<strong>1)</strong> Renombra $F = g\circ f$ en la raíz. &nbsp;
+              <strong>2)</strong> Por cada camino del árbol, <strong>multiplica</strong> las parciales. &nbsp;
+              <strong>3)</strong> <strong>Suma</strong> todos los caminos que llegan a la misma variable independiente.
+            </div>
+          </div>
+
+          <!-- Step 2: Interactive Tree Canvas + Live Formulas -->
+          <div class="two-col" data-step="2" style="grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); align-items: center; gap: 20px; flex: 1;">
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 8px;">
+              <canvas id="chain-tree-2d" aria-label="Diagrama de árbol interactivo para la regla de la cadena"></canvas>
+            </div>
+
+            <div class="step-card step-result" style="margin: 0; padding: 14px 18px; height: 100%; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+              <div id="tree-case-badge" class="step-label accent" style="font-size: 14px;">
+                Caso 1: f : ℝ² → ℝ²  y  g : ℝ² → ℝ
+              </div>
+              <div id="tree-case-formulas" style="background:#fff; border:1px solid #d0d3f0; border-radius:8px; padding: 14px 12px; display:flex; flex-direction:column; gap: 14px; justify-content:center;">
+                <div>$\displaystyle \frac{\partial F}{\partial x} = \frac{\partial g}{\partial f_1}\frac{\partial f_1}{\partial x} + \frac{\partial g}{\partial f_2}\frac{\partial f_2}{\partial x}$</div>
+                <div>$\displaystyle \frac{\partial F}{\partial y} = \frac{\partial g}{\partial f_1}\frac{\partial f_1}{\partial y} + \frac{\partial g}{\partial f_2}\frac{\partial f_2}{\partial y}$</div>
+              </div>
+              <div id="tree-case-note" style="font-size: 14.5px; color: #3d4260; text-align:center;">
+                2 variables intermedias × 2 independientes → 2 caminos por cada parcial.
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Case Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="tree-case-slider">Caso del árbol:</label>
+            <input id="tree-case-slider" type="range" min="1" max="3" step="1" value="1" style="width: 190px;" />
+            <div id="tree-case-status" class="c-status-badge" style="min-width: 310px; font-size: 15.8px; font-weight: 700; color: var(--beamer-structure);">
+              Caso 1: f : ℝ² → ℝ²  y  g : ℝ² → ℝ
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">8 / 8</span>
+        </div>
+      </section>
+
+      <!-- Bottom progress bar -->
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+  </main>
+
+  <!-- Floating Presenter Toolbar -->
+  <nav id="hud" data-no-advance="true" aria-label="Controles de presentación">
+    <button class="hud-btn" id="btn-prev" title="Anterior (←)">‹</button>
+    <span class="hud-step-info" id="hud-counter">1 / 8</span>
+    <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">›</button>
+    <div class="hud-divider"></div>
+    <button class="hud-btn primary" id="btn-remote" title="Conectar teléfono (Tecla R)">
+      <span class="status-dot offline" id="hud-remote-dot"></span>
+      <span>Teléfono (QR)</span>
+    </button>
+    <button class="hud-btn" id="btn-overview" title="Vista general (O)">Vista</button>
+    <button class="hud-btn" id="btn-blackout" title="Pantalla negra (B)">Pausa</button>
+    <button class="hud-btn" id="btn-fullscreen" title="Pantalla completa (F)">⛶</button>
+  </nav>
+
+  <!-- Blackout Screen -->
+  <div id="blackout-overlay" title="Haz clic o presiona B para volver">
+    Pantalla en pausa — presiona B o toca tu teléfono para volver
+  </div>
+
+  <!-- QR Remote Modal -->
+  <div class="modal-backdrop" id="remote-modal" data-no-advance="true" role="dialog" aria-modal="true" aria-labelledby="remote-modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="remote-modal-title">Conectar control remoto en tu teléfono</h3>
+        <button class="modal-close" id="btn-close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size: 15px; color: #44485c; line-height: 1.45;">
+          Escanea este <strong>código QR</strong> con la cámara de tu teléfono para pasar diapositivas, activar animaciones por clic, ver notas y usar el puntero láser.
+        </p>
+
+        <div id="qr-box">Generando QR…</div>
+
+        <div>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6c7085; margin-bottom: 4px;">
+            Código de sala
+          </div>
+          <div class="room-code-pill" id="room-code-display">----</div>
+        </div>
+
+        <div class="remote-url-row">
+          <input type="text" id="remote-url-input" readonly />
+          <button id="btn-copy-url">Copiar</button>
+        </div>
+
+        <div class="remote-status-box" id="remote-status-box">
+          Inicializando conexión WebRTC (PeerJS)…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide Overview Grid -->
+  <div id="overview-modal" data-no-advance="true">
+    <div class="overview-header">
+      <h3 style="font-size: 22px;">Vista general de diapositivas</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="hud-btn" href="../" style="text-decoration:none;">← Menú</a>
+        <button class="hud-btn" id="btn-close-overview">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script defer src="diagrams.js"></script>
+  <script defer src="../shared/app.js"></script>
+</body>
+</html>

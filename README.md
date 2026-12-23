@@ -8,6 +8,7 @@ Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a pa
 * **#1 · MAT00225 — Clases 1, 2 y 3:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-1-2/
 * **#2 · MAT00225 — Clases 4, 5 y 6:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-4-5-6/
 * **#3 · MAT00225 — Clases 7, 8 y 9:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-7-8-9/
+* **#4 · MAT00225 — Clases 10 y 11:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-10-11/
 
 ---
 
@@ -29,6 +30,9 @@ Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a pa
 ├── mat00225-clases-7-8-9/
 │   ├── index.html              # #3 — Resumen Clases 7, 8 y 9 (8 diapositivas)
 │   └── diagrams.js             # Plano tangente, error de aproximación 3D y círculo unitario interactivo
+├── mat00225-clases-10-11/
+│   ├── index.html              # #4 — Resumen Clases 10 y 11 (8 diapositivas)
+│   └── diagrams.js             # Gradiente interactivo, esfera implícita 3D y diagramas de árbol en vivo
 └── .nojekyll                   # Sirve archivos estáticos directos en GitHub Pages
 ```
 
