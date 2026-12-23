@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAT00225 — Resumen Clases 13, 14 y 15 (Presentación Interactiva)</title>
+
+  <!-- Fonts: clean Beamer-like sans + STIX math fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for authentic LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- QR generator + PeerJS (WebRTC P2P for GitHub Pages static remote control) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+
+  <!-- Shared SVG symbols (arrowheads) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#181a24" />
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- Main Presentation Viewport -->
+  <main id="viewport" title="Haz clic para avanzar">
+    <div id="deck-stage">
+
+      <!-- Virtual Laser Pointer controlled from phone -->
+      <div id="laser-dot" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SLIDE 1: PORTADA (Formato Beamer MAT00225)
+           ================================================================= -->
+      <section class="slide slide-cover active"
+               data-title="Portada — MAT00225 (Clases 13, 14 y 15)"
+               data-notes="Recordatorio ágil de ayudantía sobre Optimización (Clases 13, 14 y 15): puntos críticos y Matriz Hessiana (con selector 3D Mínimo/Máximo/Silla), Teorema de Weierstrass, Multiplicadores de Lagrange (con animador interactivo en la frontera) y el algoritmo completo sobre conjuntos compactos.">
+        <div class="cover-banner">
+          <h1>Resumen Clases 13, 14 y 15</h1>
+        </div>
+
+        <div class="cover-visual">
+          <canvas id="cover-paraboloid" aria-label="Gráfica 3D de paraboloide z = x² + y²"></canvas>
+        </div>
+
+        <div class="cover-meta">
+          <div class="cover-topics">
+            <span class="cover-chip">Puntos Críticos y Hessiano</span>
+            <span class="cover-chip">Teorema de Weierstrass</span>
+            <span class="cover-chip">Multiplicadores de Lagrange</span>
+            <span class="cover-chip">Compactos Generales</span>
+          </div>
+          <div class="cover-course">Cálculo en Varias Variables · MAT00225</div>
+          <div class="cover-inst">
+            Departamento de Matemática<br />
+            Universidad Técnica Federico Santa María
+          </div>
+          <div class="cover-hint">Haz clic o usa → para revelar paso a paso · Tecla R para conectar tu teléfono</div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">1 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2: OPTIMIZACIÓN SIN RESTRICCIONES — PUNTOS CRÍTICOS (Clase 13 pp. 4–7)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Puntos críticos (plano tangente horizontal)"
+               data-notes="Recordatorio rápido (Clase 13): en 1D los extremos locales tienen recta tangente horizontal (f'(x) = 0). En R² el plano tangente es horizontal cuando ∇f(x,y) = (0,0). Son candidatos que luego se clasifican con el Hessiano.">
+        <header class="slide-header">
+          <h2>Optimización sin restricciones: Puntos críticos</h2>
+          <span class="header-tag">Clase 13 · Primer orden</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 44px 52px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); align-items: center; gap: 22px; flex: 1;">
+            <!-- Left: Multi-peak/valley 3D Canvas with horizontal cyan tangent planes (Clase 13 p. 7) -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <canvas id="opt-peaks-3d" aria-label="Superficie 3D con planos tangentes horizontales en máximos y mínimos locales"></canvas>
+            </div>
+
+            <!-- Right: 1D -> 2D critical point condition -->
+            <div style="display:flex; flex-direction:column; gap: 12px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 13px 18px;">
+                <div class="step-label accent">Recuerdo de MAT070 vs. $\mathbb{R}^2$</div>
+                <div style="font-size: 16px; line-height: 1.55; margin-top: 4px;">
+                  • En $\mathbb{R}$: en un extremo local la <strong>recta tangente es horizontal</strong> $\implies f'(x) = 0$.<br />
+                  • En $\mathbb{R}^2$: el <strong>plano tangente es horizontal</strong> cuando ambas derivadas parciales se anulan.
+                </div>
+              </div>
+
+              <div class="step-card step-result" data-step="2" style="margin: 0; padding: 13px 18px;">
+                <div class="step-label accent">Condición necesaria (Puntos críticos)</div>
+                <div style="background:#fff; border: 2px solid #222; border-radius: 3px; padding: 9px 14px; text-align:center; font-size: 19px; margin: 6px 0;">
+                  $\displaystyle \nabla f(x,y) = (0, 0) \iff \begin{cases} f_x(x,y) = 0 \\ f_y(x,y) = 0 \end{cases}$
+                </div>
+                <div style="font-size: 14.8px; color: #363c54; text-align:center;">
+                  En $\mathbb{R}^3$ es análogo: $\nabla f(x,y,z) = (0,0,0)$.
+                </div>
+              </div>
+
+              <div class="warn-banner" data-step="3" style="padding: 10px 16px;">
+                <div style="font-size: 15px; line-height: 1.48;">
+                  <strong>¡Ojo!</strong> Resolver $\nabla f = \vec{0}$ solo entrega <strong>candidatos</strong> (puede ser mínimo, máximo o <em>punto silla</em>). Hay que clasificarlos con segundas derivadas.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">2 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3: MATRIZ HESSIANA Y CRITERIO DE CLASIFICACIÓN (Clase 13 pp. 9–13, 16)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Matriz Hessiana y clasificación"
+               data-notes="Recordatorio clave (Clase 13): la Matriz Hessiana agrupa todas las segundas derivadas parciales. Se clasifica mirando el signo de sus valores propios (MAT061) o, en 2D, el atajo rápido con det(H_f) y f_xx. Si algún valor propio es 0, el criterio no concluye.">
+        <header class="slide-header">
+          <h2>Matriz Hessiana y criterio de clasificación</h2>
+          <span class="header-tag">Clase 13 · Segundo orden</span>
+        </header>
+
+        <div class="slide-body" style="padding: 15px 46px 52px; gap: 12px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: Hessian 2x2 & 3x3 definition -->
+            <div style="display:flex; flex-direction:column; gap: 11px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 12px 16px; display:flex; flex-direction:column; align-items:center; gap: 8px;">
+                <div class="step-label accent">Matriz Hessiana en $\mathbb{R}^2$ (p. 10)</div>
+                <div style="background:#fff; border: 2px solid var(--beamer-structure); border-radius: 3px; padding: 8px 14px; font-size: 16.5px;">
+                  $H_f(x,y) = \begin{pmatrix} \dfrac{\partial^2 f}{\partial x^2} & \dfrac{\partial^2 f}{\partial y\partial x} \\[10pt] \dfrac{\partial^2 f}{\partial x\partial y} & \dfrac{\partial^2 f}{\partial y^2} \end{pmatrix}$
+                </div>
+                <div style="font-size: 14.2px; color: #474d66; text-align:center;">
+                  En $\mathbb{R}^3$ es análoga ($3\times 3$) y es <strong>simétrica</strong> si las derivadas son continuas ($f_{xy} = f_{yx}$).
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 16px; flex: 1; display:flex; flex-direction:column; justify-content:space-evenly; gap: 6px;">
+                <div class="step-label teal">Matrices definidas (MAT061)</div>
+                <div style="font-size: 15.2px; line-height: 1.55;">
+                  • <strong>Definida positiva</strong> ($x^\top A x > 0$): todos los <strong>valores propios $\lambda_i > 0$</strong>.<br />
+                  • <strong>Definida negativa</strong> ($x^\top A x < 0$): todos los <strong>valores propios $\lambda_i < 0$</strong>.<br />
+                  • <strong>Indefinida</strong>: hay valores propios <strong>positivos y negativos</strong> (ninguno $0$).
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Practical Classification Table (Eigenvalues + 2D Determinant Shortcut) -->
+            <div style="display:flex; flex-direction:column; gap: 11px;">
+              <div class="step-card step-result" data-step="3" style="margin: 0; padding: 13px 16px; flex: 1; display:flex; flex-direction:column; justify-content:space-evenly; gap: 9px;">
+                <div class="step-label accent">Clasificación de un punto crítico $(x_0, y_0)$</div>
+
+                <div style="background:#eef9f3; border-left: 4px solid #167a44; border-radius: 6px; padding: 8px 12px; font-size: 15px;">
+                  <strong style="color:#126b3b;">Mínimo local:</strong> $H_f$ definida positiva ($\lambda_i > 0$).<br />
+                  <span style="font-size: 13.8px; color:#2b543d;"><em>Atajo 2D:</em> $\det(H_f) > 0$ y $f_{xx}(x_0,y_0) > 0$.</span>
+                </div>
+
+                <div style="background:#fef2f2; border-left: 4px solid #b81d24; border-radius: 6px; padding: 8px 12px; font-size: 15px;">
+                  <strong style="color:#a3181e;">Máximo local:</strong> $H_f$ definida negativa ($\lambda_i < 0$).<br />
+                  <span style="font-size: 13.8px; color:#6b262a;"><em>Atajo 2D:</em> $\det(H_f) > 0$ y $f_{xx}(x_0,y_0) < 0$.</span>
+                </div>
+
+                <div style="background:#fff6ed; border-left: 4px solid #c96010; border-radius: 6px; padding: 8px 12px; font-size: 15px;">
+                  <strong style="color:#9a4d06;">Punto silla:</strong> valores propios positivos y negativos.<br />
+                  <span style="font-size: 13.8px; color:#6b3e12;"><em>Atajo 2D:</em> $\det(H_f) < 0$.</span>
+                </div>
+              </div>
+
+              <div class="danger-banner" data-step="4" style="padding: 9px 14px;">
+                <div style="font-size: 14.6px;">
+                  <strong>¡Alerta!</strong> Si algún $\lambda_i = 0$ (en 2D, $\det(H_f) = 0$), el criterio <strong>NO concluye</strong>: hay que estudiar el signo de $f(x,y) - f(x_0,y_0)$ cerca del punto.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">3 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4: MÍNIMO, MÁXIMO Y PUNTO SILLA (INTERACTIVO 3D — Clase 13 pp. 13–16)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Mínimo, máximo y punto silla (Interactivo 3D)"
+               data-notes="Interactivo (Clase 13): usa el selector Caso 1 / 2 / 3 en tu teléfono para mostrar en vivo el mínimo local (x²+y²), el máximo local (-x²-y²) y el punto silla (x²-y²), comparando el signo de los valores propios y det(H_f).">
+        <header class="slide-header">
+          <h2>Mínimo local, máximo local y punto silla</h2>
+          <span class="header-tag">Clase 13 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 44px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive 3D Surface (Bowl / Dome / Saddle) -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <canvas id="hessian-surface-3d" aria-label="Superficie 3D interactiva mostrando mínimo, máximo y punto silla"></canvas>
+            </div>
+
+            <!-- Right: Dynamic Hessian & Eigenvalues Card + Saddle Definition -->
+            <div style="display:flex; flex-direction:column; gap: 11px;">
+              <div class="step-card step-result" data-step="1" style="margin: 0; padding: 13px 16px; display:flex; flex-direction:column; align-items:center; gap: 8px;">
+                <div id="hess-formula-tex" style="font-size: 19px; font-weight: 700; color: #161a42;">
+                  $f(x,y) = x^2 + y^2$
+                </div>
+                <div id="hess-matrix-tex" style="font-size: 16.5px;">
+                  $H_f(0,0) = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$
+                </div>
+                <div id="hess-eig-tex" style="font-size: 15.5px; color: #3333b3;">
+                  $\lambda_1 = 2 > 0,\; \lambda_2 = 2 > 0 \;(\det H_f = 4 > 0)$
+                </div>
+                <span id="hess-pill" class="status-pill-inline is-ok">Definida positiva → Mínimo local</span>
+                <div id="hess-desc" style="font-size: 14.5px; color: #363c54; text-align:center;">
+                  En todo entorno de (0,0), la superficie sube en todas las direcciones.
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 16px;">
+                <div class="step-label teal">Definición de punto silla (Clase 13, p. 15)</div>
+                <div style="font-size: 15px; line-height: 1.5; margin-top: 3px;">
+                  $(x_0, y_0)$ es <strong>punto silla</strong> si $\nabla f(x_0,y_0) = (0,0)$ y en todo entorno existen puntos con valores <strong>mayores y menores</strong> que $f(x_0, y_0)$ (análogo al punto de inflexión horizontal en 1D).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3-Mode Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="hess-case-slider">Tipo de punto crítico:</label>
+            <input id="hess-case-slider" type="range" min="1" max="3" step="1" value="1" style="width: 185px;" />
+            <div id="hess-status" class="c-status-badge" style="min-width: 240px; font-size: 16px; font-weight: 700; color: var(--beamer-structure);">
+              1. Mínimo local
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">4 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5: TEOREMA DE WEIERSTRASS (Clase 14 pp. 2–3)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Teorema de Weierstrass (extremos globales)"
+               data-notes="Recordatorio rápido (Clase 14): el Hessiano solo detecta extremos locales y no garantiza que existan extremos globales. El Teorema de Weierstrass asegura la existencia de máximo y mínimo global siempre que f sea continua y el dominio K sea compacto (cerrado y acotado).">
+        <header class="slide-header">
+          <h2>Extremos globales: Teorema de Weierstrass</h2>
+          <span class="header-tag">Clase 14 · Existencia global</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 11px;">
+          <!-- Step 1: Motivation + Weierstrass Theorem -->
+          <div class="step-card step-result" data-step="1" style="margin: 0; padding: 12px 20px;">
+            <div class="theorem-title-green" style="font-size: 17px;">Teorema de Weierstrass (Clase 14, p. 3)</div>
+            <div style="font-size: 16.5px; line-height: 1.5;">
+              Sea $K \subseteq \mathbb{R}^2$ un conjunto <strong class="accent">compacto</strong> (cerrado y acotado) y $f : K \to \mathbb{R}$ una función <strong class="teal">continua</strong>. Entonces existen $(x_1,y_1), (x_2,y_2) \in K$ tales que:
+              <span style="display:inline-block; background:#fff; border: 1.8px solid #222; padding: 3px 14px; margin-left: 8px; border-radius: 2px; font-size: 17px;">
+                $f(x_1, y_1) \le f(x, y) \le f(x_2, y_2),\;\; \forall(x,y)\in K$
+              </span>
+            </div>
+          </div>
+
+          <!-- Step 2: Two Classic Compact Examples SVG (matching Clase 14 p. 3) -->
+          <div class="two-col" data-step="2" style="align-items: center; gap: 22px; flex: 1;">
+            <div style="background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 10px 14px; display:flex; align-items:center; justify-content:space-around;">
+              <!-- Filled compact region K -->
+              <div style="text-align:center;">
+                <svg viewBox="0 0 210 175" width="198" height="165" aria-label="Región compacta rellena K">
+                  <path d="M 64 40 C 86 64, 126 42, 152 68 C 176 92, 174 112, 140 132 C 110 152, 92 152, 74 128 C 52 96, 40 52, 50 38 C 55 32, 60 35, 64 40 Z"
+                        fill="rgba(114, 168, 232, 0.42)" stroke="#3e78c8" stroke-width="2.6" />
+                  <line x1="16" y1="100" x2="196" y2="100" stroke="#181a24" stroke-width="1.6" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                  <line x1="94" y1="165" x2="94" y2="14" stroke="#181a24" stroke-width="1.6" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                  <text x="201" y="105" font-family="STIX Two Text, serif" font-style="italic" font-size="16">x</text>
+                  <text x="94" y="10" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="16">y</text>
+                  <text x="34" y="29" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="19" fill="#3e78c8">K</text>
+                </svg>
+                <div style="font-size: 13.8px; color:#363c54; font-weight:600;">Región compacta ($g \le c$)</div>
+              </div>
+
+              <!-- Compact boundary curve K -->
+              <div style="text-align:center;">
+                <svg viewBox="0 0 210 175" width="198" height="165" aria-label="Frontera compacta K">
+                  <path d="M 64 40 C 86 64, 126 42, 152 68 C 176 92, 174 112, 140 132 C 110 152, 92 152, 74 128 C 52 96, 40 52, 50 38 C 55 32, 60 35, 64 40 Z"
+                        fill="none" stroke="#3e78c8" stroke-width="2.8" />
+                  <line x1="16" y1="100" x2="196" y2="100" stroke="#181a24" stroke-width="1.6" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                  <line x1="94" y1="165" x2="94" y2="14" stroke="#181a24" stroke-width="1.6" marker-start="url(#arr-black)" marker-end="url(#arr-black)" />
+                  <text x="201" y="105" font-family="STIX Two Text, serif" font-style="italic" font-size="16">x</text>
+                  <text x="94" y="10" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="16">y</text>
+                  <text x="34" y="29" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="19" fill="#3e78c8">K</text>
+                </svg>
+                <div style="font-size: 13.8px; color:#363c54; font-weight:600;">Solo frontera ($g = c$)</div>
+              </div>
+            </div>
+
+            <!-- Right: Quick Checklist to justify Weierstrass -->
+            <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 14px 18px; height: 100%; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label teal">Cómo justificar Weierstrass en 3 líneas</div>
+              <ul class="beamer-list" style="gap: 8px; margin: 0;">
+                <li style="font-size: 15.8px;"><strong>1) $f$ es continua</strong> en $K$ (polinomio / álgebra de continuas).</li>
+                <li style="font-size: 15.8px;"><strong>2) $K$ es cerrado:</strong> contiene su borde (usa $\le$, $\ge$ o $=$).</li>
+                <li style="font-size: 15.8px;"><strong>3) $K$ es acotado:</strong> cabe dentro de una bola abierta $B(0, R)$.</li>
+              </ul>
+              <div style="font-size: 14.6px; color: #126b3b; font-weight: 700; border-top: 1px solid #cce3e3; padding-top: 6px;">
+                $\implies f$ alcanza máximo y mínimo global en $K$.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">5 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6: MULTIPLICADORES DE LAGRANGE — INTUICIÓN (INTERACTIVO — Clase 14 pp. 5–11)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Lagrange: intuición geométrica (Interactivo)"
+               data-notes="Interactivo (Clase 14): mueve el ángulo θ en tu teléfono para recorrer la frontera g(x,y) = c! Mientras θ ≠ 45° y θ ≠ 225°, ∇f y ∇g NO son paralelos. Justo en 45° (máximo) y 225° (mínimo), ambos gradientes quedan paralelos (∇f = λ∇g) y la curva de nivel toca tangencialmente al borde.">
+        <header class="slide-header">
+          <h2>Multiplicadores de Lagrange: intuición geométrica</h2>
+          <span class="header-tag">Clase 14 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 44px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive 2D Lagrange Multipliers Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <canvas id="lagrange-2d" aria-label="Visualización interactiva de Multiplicadores de Lagrange sobre el círculo unitario"></canvas>
+            </div>
+
+            <!-- Right: Concise 3-step derivation (matching Clase 14 pp. 8–11) -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 11px 15px;">
+                <div class="step-label accent">1. Sobre la frontera $D: g(\varphi(t)) = c$</div>
+                <div style="font-size: 15.2px; line-height: 1.5; margin-top: 3px;">
+                  Derivando $g(\varphi(t)) = c$ por regla de la cadena en $t = 0$:
+                  <div style="text-align:center; margin-top: 3px; color:#b81d24; font-weight:600;">
+                    $\nabla g(x_0, y_0) \cdot \varphi'(0) = 0 \implies \nabla g \perp D$
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 11px 15px;">
+                <div class="step-label teal">2. En un extremo $(x_0, y_0)$ sobre $D$</div>
+                <div style="font-size: 15.2px; line-height: 1.5; margin-top: 3px;">
+                  La derivada de $f(\varphi(t))$ en $t = 0$ también debe anularse:
+                  <div style="text-align:center; margin-top: 3px; color:#1d3f9c; font-weight:600;">
+                    $\nabla f(x_0, y_0) \cdot \varphi'(0) = 0 \implies \nabla f \perp D$
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-card step-result" data-step="3" style="margin: 0; padding: 11px 15px;">
+                <div class="step-label accent">3. Conclusión: ¡ambos gradientes son paralelos!</div>
+                <div style="background:#fff; border: 2px solid #222; border-radius: 3px; padding: 7px 12px; text-align:center; font-size: 18px; margin-top: 5px;">
+                  $\displaystyle \exists\,\lambda \in \mathbb{R} : \;\nabla f(x_0, y_0) = \lambda\,\nabla g(x_0, y_0)$
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 16px; gap: 14px;">
+            <label for="lagrange-t-slider" style="font-size: 16px;">Ángulo $\theta$ en $D$:</label>
+            <input id="lagrange-t-slider" type="range" min="0" max="360" step="15" value="0" style="width: 185px;" />
+            <div id="lagrange-t-status" class="c-status-badge" style="min-width: 215px; font-size: 15.8px; white-space: nowrap;">
+              $\theta = 0^\circ,\; f(x,y) = 1.00$
+            </div>
+            <span id="lagrange-t-pill" class="status-pill-inline" style="background:#f0f2fa; color:#474d66; border:1px solid #d4d8ec;">∇f y ∇g no son paralelos (no extremo)</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">6 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7: SISTEMA DE LAGRANGE Y MÚLTIPLES RESTRICCIONES (Clase 14 pp. 12 & 15)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Sistema de Lagrange y dos restricciones"
+               data-notes="Recordatorio práctico (Clase 14): plantear el sistema con 1 restricción (λ) o con 2 restricciones (λ y μ). Recordar los 2 errores más frecuentes en ayudantía: nunca dividir por variables sin analizar el caso igual a cero, y evaluar todos los candidatos en f al final.">
+        <header class="slide-header">
+          <h2>Sistema de Lagrange y múltiples restricciones</h2>
+          <span class="header-tag">Clase 14 · Método práctico</span>
+        </header>
+
+        <div class="slide-body" style="padding: 16px 48px 54px; gap: 14px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: 1 Constraint System (p. 12) -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 16px 20px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label accent">1. Con una restricción ($g(x,y) = c$)</div>
+              <div style="background:#fff; border: 2px solid var(--beamer-structure); border-radius: 4px; padding: 12px 16px; text-align:center; font-size: 19px;">
+                $\displaystyle \begin{cases} \nabla f(x,y) = \lambda\,\nabla g(x,y) \\[4pt] g(x,y) = c \end{cases}$
+              </div>
+              <div style="font-size: 15.2px; color: #3d4260; line-height: 1.55;">
+                • En $\mathbb{R}^2$: sistema de <strong>3 ecuaciones</strong> ($f_x=\lambda g_x$, $f_y=\lambda g_y$, $g=c$) con 3 incógnitas $(x,y,\lambda)$.<br />
+                • En $\mathbb{R}^3$: <strong>4 ecuaciones</strong> con incógnitas $(x,y,z,\lambda)$.
+              </div>
+            </div>
+
+            <!-- Right: 2 Constraints Extension (p. 15) -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 16px 20px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label teal">2. Con dos restricciones ($g_1 = c_1,\; g_2 = c_2$)</div>
+              <div style="background:#fff; border: 2px solid var(--beamer-teal); border-radius: 4px; padding: 12px 14px; text-align:center; font-size: 17.5px;">
+                $\displaystyle \begin{cases} \nabla f = \lambda\,\nabla g_1 + \mu\,\nabla g_2 \\[4pt] g_1 = c_1,\;\; g_2 = c_2 \end{cases}$
+              </div>
+              <div style="font-size: 15.2px; color: #2b4a4a; line-height: 1.55;">
+                Basta agregar un <strong>multiplicador extra $\mu \in \mathbb{R}$</strong> por cada nueva restricción de igualdad (ej. intersección de cilindro $x^2+y^2=1$ y plano $y+z=1$).
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: 2 Classic Ayudantía Traps -->
+          <div class="danger-banner" data-step="3" style="padding: 12px 18px;">
+            <div style="font-size: 15.5px; line-height: 1.55;">
+              <strong>¡2 errores clásicos al resolver Lagrange!</strong><br />
+              <strong>1)</strong> <strong>Nunca dividas por $x$, $y$ o $\lambda$</strong> sin analizar primero el caso $= 0$ (si factorizas $x(2 - 2\lambda) = 0$, obtienes <em>dos ramas</em>: $x=0$ o $\lambda=1$).<br />
+              <strong>2)</strong> El sistema solo da candidatos: al final <strong>evalúa cada punto en $f$</strong> para decidir cuál es el máximo y cuál es el mínimo global.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">7 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 8: OPTIMIZACIÓN SOBRE COMPACTOS GENERALES (Clase 15 pp. 4–6 — FINAL)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Algoritmo sobre compactos generales"
+               data-notes="Última lámina del recordatorio (Clase 15): para optimizar sobre un compacto con interior g(x,y) ≤ c, lo descomponemos en interior abierto (g < c, primer orden) unido con el borde (g = c, Lagrange), y al final evaluamos TODOS los candidatos en f gracias a Weierstrass (sin necesidad de Hessiano).">
+        <header class="slide-header">
+          <h2>Compactos generales: $g(x,y) \le c$</h2>
+          <span class="header-tag">Clase 15 · Algoritmo completo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 13px 46px 52px; gap: 11px;">
+          <!-- Step 1: Iconic Set Decomposition SVG (matching Clase 15 p. 5) -->
+          <div data-step="1" style="background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 8px 18px; display:flex; flex-direction:column; align-items:center; gap: 4px;">
+            <svg viewBox="0 0 740 154" width="690" height="142" aria-label="Descomposición de compacto g(x,y) <= c en interior g < c unión frontera g = c">
+              <!-- Compact K: g <= c -->
+              <text x="115" y="20" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="18" fill="#3366cc">g(x, y) ≤ c</text>
+              <path d="M 64 42 C 94 70, 140 44, 172 72 C 202 98, 198 118, 158 134 C 122 150, 102 150, 80 128 C 52 96, 36 54, 48 40 C 54 33, 60 36, 64 42 Z"
+                    fill="rgba(114, 168, 232, 0.45)" stroke="#3e78c8" stroke-width="2.8" />
+
+              <text x="242" y="98" text-anchor="middle" font-family="STIX Two Text, serif" font-size="30" fill="#14161f">=</text>
+
+              <!-- Open interior: g < c (dashed boundary) -->
+              <text x="366" y="20" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="18" fill="#3366cc">g(x, y) &lt; c</text>
+              <path d="M 315 42 C 345 70, 391 44, 423 72 C 453 98, 449 118, 409 134 C 373 150, 353 150, 331 128 C 303 96, 287 54, 299 40 C 305 33, 311 36, 315 42 Z"
+                    fill="rgba(114, 168, 232, 0.42)" stroke="#3e78c8" stroke-width="2.6" stroke-dasharray="7 5" />
+
+              <text x="494" y="102" text-anchor="middle" font-family="STIX Two Text, serif" font-size="36" fill="#14161f">∪</text>
+
+              <!-- Boundary: g = c (hollow solid loop) -->
+              <text x="618" y="20" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="18" fill="#3366cc">g(x, y) = c</text>
+              <path d="M 567 42 C 597 70, 643 44, 675 72 C 705 98, 701 118, 661 134 C 625 150, 605 150, 583 128 C 555 96, 539 54, 551 40 C 557 33, 563 36, 567 42 Z"
+                    fill="none" stroke="#3e78c8" stroke-width="2.8" />
+            </svg>
+          </div>
+
+          <!-- Step 2: 2-Step Candidate Search Side-by-Side -->
+          <div class="two-col" data-step="2" style="align-items: stretch; gap: 20px; flex: 1;">
+            <div class="step-card" style="margin: 0; padding: 13px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 6px;">
+              <div class="step-label accent">Paso 1 — Interior abierto: $g(x,y) < c$</div>
+              <div style="text-align:center; font-size: 18px; color:#1b1e68; font-weight: 700;">
+                $\nabla f(x,y) = (0, 0)$
+              </div>
+              <div style="font-size: 14.8px; color: #474d66; line-height: 1.48;">
+                Halla puntos críticos de primer orden y <strong>conserva solo los que cumplan $g(x,y) < c$</strong> (descarta los que caigan fuera de $K$).
+              </div>
+            </div>
+
+            <div class="step-card step-teal" style="margin: 0; padding: 13px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 6px;">
+              <div class="step-label teal">Paso 2 — Frontera (borde): $g(x,y) = c$</div>
+              <div style="text-align:center; font-size: 17.5px; color:#005555; font-weight: 700;">
+                $\nabla f(x,y) = \lambda\,\nabla g(x,y) \;\;\text{ y }\;\; g(x,y) = c$
+              </div>
+              <div style="font-size: 14.8px; color: #2b4a4a; line-height: 1.48;">
+                Halla los puntos críticos sobre el borde con <strong>Lagrange</strong> <em>(si el borde tiene esquinas o tramos, incluye también los vértices)</em>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Final Decision via Weierstrass -->
+          <div class="ok-banner" data-step="3" style="padding: 11px 18px; text-align:center;">
+            <div style="font-size: 15.8px; line-height: 1.48;">
+              <strong>Paso 3 — Decisión (Weierstrass):</strong> reúne <strong>todos</strong> los candidatos (Paso 1 + Paso 2) y <strong>evalúalos en $f$</strong>.
+              El mayor valor es el <strong>máximo global</strong> y el menor es el <strong>mínimo global</strong> <em>(¡no necesitas calcular el Hessiano!)</em>.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">8 / 8</span>
+        </div>
+      </section>
+
+      <!-- Bottom progress bar -->
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+  </main>
+
+  <!-- Floating Presenter Toolbar -->
+  <nav id="hud" data-no-advance="true" aria-label="Controles de presentación">
+    <button class="hud-btn" id="btn-prev" title="Anterior (←)">‹</button>
+    <span class="hud-step-info" id="hud-counter">1 / 8</span>
+    <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">›</button>
+    <div class="hud-divider"></div>
+    <button class="hud-btn primary" id="btn-remote" title="Conectar teléfono (Tecla R)">
+      <span class="status-dot offline" id="hud-remote-dot"></span>
+      <span>Teléfono (QR)</span>
+    </button>
+    <button class="hud-btn" id="btn-overview" title="Vista general (O)">Vista</button>
+    <button class="hud-btn" id="btn-blackout" title="Pantalla negra (B)">Pausa</button>
+    <button class="hud-btn" id="btn-fullscreen" title="Pantalla completa (F)">⛶</button>
+  </nav>
+
+  <!-- Blackout Screen -->
+  <div id="blackout-overlay" title="Haz clic o presiona B para volver">
+    Pantalla en pausa — presiona B o toca tu teléfono para volver
+  </div>
+
+  <!-- QR Remote Modal -->
+  <div class="modal-backdrop" id="remote-modal" data-no-advance="true" role="dialog" aria-modal="true" aria-labelledby="remote-modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="remote-modal-title">Conectar control remoto en tu teléfono</h3>
+        <button class="modal-close" id="btn-close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size: 15px; color: #44485c; line-height: 1.45;">
+          Escanea este <strong>código QR</strong> con la cámara de tu teléfono para pasar diapositivas, activar animaciones por clic, ver notas y usar el puntero láser.
+        </p>
+
+        <div id="qr-box">Generando QR…</div>
+
+        <div>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6c7085; margin-bottom: 4px;">
+            Código de sala
+          </div>
+          <div class="room-code-pill" id="room-code-display">----</div>
+        </div>
+
+        <div class="remote-url-row">
+          <input type="text" id="remote-url-input" readonly />
+          <button id="btn-copy-url">Copiar</button>
+        </div>
+
+        <div class="remote-status-box" id="remote-status-box">
+          Inicializando conexión WebRTC (PeerJS)…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide Overview Grid -->
+  <div id="overview-modal" data-no-advance="true">
+    <div class="overview-header">
+      <h3 style="font-size: 22px;">Vista general de diapositivas</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="hud-btn" href="../" style="text-decoration:none;">← Menú</a>
+        <button class="hud-btn" id="btn-close-overview">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script defer src="diagrams.js"></script>
+  <script defer src="../shared/app.js"></script>
+</body>
+</html>

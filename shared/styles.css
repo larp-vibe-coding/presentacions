@@ -108,6 +108,8 @@ html, body {
   padding: 4px 12px;
   border-radius: 999px;
   letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Main Slide Body */
