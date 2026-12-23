@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAT00225 — Resumen Clases 28, 29 y 30 (Presentación Interactiva)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#181a24" />
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b81d24" />
+      </marker>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3333b3" />
+      </marker>
+    </defs>
+  </svg>
+
+  <main id="viewport" title="Haz clic para avanzar">
+    <div id="deck-stage">
+      <div id="laser-dot" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SLIDE 1: PORTADA
+           ================================================================= -->
+      <section class="slide slide-cover active"
+               data-title="Portada — MAT00225 (Clases 28, 29 y 30)"
+               data-notes="Recordatorio ágil de ayudantía sobre Clases 28, 29 y 30: longitud de arco e integral de línea de 1er tipo, campos vectoriales con galería interactiva de rotacional y divergencia, integral de línea de 2do tipo (trabajo interactivo) y comparación directa entre ambos tipos.">
+        <div class="cover-banner">
+          <h1>Resumen Clases 28, 29 y 30</h1>
+        </div>
+
+        <div class="cover-visual">
+          <canvas id="cover-paraboloid" aria-label="Gráfica 3D de paraboloide z = x² + y²"></canvas>
+        </div>
+
+        <div class="cover-meta">
+          <div class="cover-topics">
+            <span class="cover-chip">Integral de Línea 1er Tipo</span>
+            <span class="cover-chip">Campos Vectoriales</span>
+            <span class="cover-chip">Rotacional y Divergencia</span>
+            <span class="cover-chip">Integral de Línea 2do Tipo</span>
+          </div>
+          <div class="cover-course">Cálculo en Varias Variables · MAT00225</div>
+          <div class="cover-inst">
+            Departamento de Matemática<br />
+            Universidad Técnica Federico Santa María
+          </div>
+          <div class="cover-hint">Haz clic o usa → para revelar paso a paso · Tecla R para conectar tu teléfono</div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">1 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2: INTEGRAL DE LÍNEA DE 1ER TIPO (Clase 28 pp. 4–13)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Longitud de arco e integral de línea de 1er tipo"
+               data-notes="Recordatorio (Clase 28): aproximando γ con poligonales llegamos a ds = ||r'(t)|| dt (distancia = rapidez × tiempo). Integrando f = 1 obtenemos longitud; integrando densidad lineal ρ obtenemos masa y centro de masa. No depende de la orientación.">
+        <header class="slide-header">
+          <h2>Longitud de arco e integral de línea de 1er tipo</h2>
+          <span class="header-tag">Clase 28 · Campo escalar</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: Arc length & 1st kind definition -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 13px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Elemento de arco y definición ($f: \mathbb{R}^3 \to \mathbb{R}$)</div>
+              <div style="font-size: 15px; line-height: 1.5;">
+                Con una parametrización regular $\vec{r}: [a,b] \to \mathbb{R}^3$ de $\gamma$, el elemento infinitesimal de distancia es $ds = \left\|\vec{r}^{\,\prime}(t)\right\|dt$ (<em>rapidez $\times$ tiempo</em>):
+              </div>
+              <div style="text-align:center; font-size: 15.8px; color:#1b1e68;">
+                $\displaystyle \ell(\gamma) = \int_\gamma ds = \int_a^b \left\|\frac{d\vec{r}}{dt}(t)\right\|dt$
+              </div>
+              <div style="background:#fff; border:2px solid var(--beamer-structure); border-radius:4px; padding: 9px 10px; text-align:center; font-size: 16px;">
+                $\displaystyle \int_\gamma f(x,y,z)\,ds = \int_a^b f\big(\vec{r}(t)\big)\left\|\frac{d\vec{r}}{dt}(t)\right\|dt$
+              </div>
+            </div>
+
+            <!-- Right: Polygonal SVG + Mass & Center of Mass -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 13px 18px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 7px;">
+              <div class="step-label teal">Interpretación física: masa y centro de masa</div>
+              <svg viewBox="0 0 265 112" width="256" height="106" aria-label="Aproximación poligonal de curva γ con segmentos Δs_i">
+                <path d="M 24 88 C 72 20, 148 18, 240 62" fill="none" stroke="rgba(24,26,36,0.28)" stroke-width="2.2" />
+                <polyline points="24,88 70,46 132,33 190,42 240,62" fill="none" stroke="#b81d24" stroke-width="2.4" />
+                <circle cx="24" cy="88" r="4" fill="#3333b3" />
+                <circle cx="70" cy="46" r="4" fill="#3333b3" />
+                <circle cx="132" cy="33" r="4" fill="#3333b3" />
+                <circle cx="190" cy="42" r="4" fill="#3333b3" />
+                <circle cx="240" cy="62" r="4" fill="#3333b3" />
+                <text x="155" y="25" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="14.5" fill="#b81d24">Δsᵢ ≈ ‖v(tᵢ)‖ Δtᵢ</text>
+                <text x="20" y="106" font-family="STIX Two Text, serif" font-style="italic" font-size="13.5" fill="#1b1e68">r(a)</text>
+                <text x="224" y="84" font-family="STIX Two Text, serif" font-style="italic" font-size="13.5" fill="#1b1e68">r(b)</text>
+              </svg>
+              <div style="font-size: 14.8px; line-height: 1.55; text-align:center;">
+                Si $\rho(x,y,z)$ es la <strong>densidad lineal</strong> de un alambre $\gamma$:<br />
+                $\displaystyle m = \int_\gamma \rho\,ds \qquad\text{y}\qquad \bar{x}=\frac{1}{m}\int_\gamma x\rho\,ds,\;\; \bar{y}=\frac{1}{m}\int_\gamma y\rho\,ds,\;\; \bar{z}=\frac{1}{m}\int_\gamma z\rho\,ds$
+              </div>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>Propiedad clave:</strong> la integral de 1er tipo es <strong>independiente de la orientación</strong> de $\gamma$ (recorrer el alambre al revés no cambia su longitud ni su masa porque $ds = \|\vec{r}^{\,\prime}(t)\|\,dt \ge 0$).
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">2 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3: CAMPOS VECTORIALES EN VIVO (INTERACTIVO — Clase 29)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Campos vectoriales: giro y expansión (Interactivo)"
+               data-notes="Interactivo (Clase 29): cambia el tipo de campo en tu teléfono (1: Rotacional, 2: Expansión, 3: Compresión)! Permite ver visualmente qué miden el rotacional (giro local) y la divergencia (expansión o compresión local) antes de revisar sus fórmulas.">
+        <header class="slide-header">
+          <h2>Campos vectoriales: intuición de giro y expansión</h2>
+          <span class="header-tag">Clase 29 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive 2D Vector Field Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 5px;">
+              <canvas id="vector-field-2d" aria-label="Galería interactiva de campos vectoriales 2D: rotacional, expansivo y compresivo"></canvas>
+            </div>
+
+            <!-- Right: Dynamic Field Readout -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 11px 15px;">
+                <div class="step-label accent">¿Qué es un campo vectorial?</div>
+                <div style="font-size: 14.8px; line-height: 1.5; margin-top: 3px;">
+                  Asigna a cada punto $(x,y,z)$ un vector $\vec{F}(x,y,z) = (F_1, F_2, F_3)$ (fuerza, viento, campo eléctrico): modela cómo el <strong>medio</strong> interactúa con una curva.
+                </div>
+              </div>
+
+              <div class="step-card step-result" data-step="2" style="margin: 0; padding: 12px 15px; display:flex; flex-direction:column; align-items:center; gap: 7px;">
+                <div id="vf-title" class="step-label accent" style="font-size: 13.5px;">Campo rotacional (giro antihorario)</div>
+                <div id="vf-formula-tex" style="background:#fff; border:1px solid #cfd2f0; border-radius:6px; padding: 8px 10px; width:100%; text-align:center; font-size: 15px;">
+                  $\vec{F}(x,y) = (-y,\, x)$
+                </div>
+                <div style="display:flex; gap: 8px; flex-wrap:wrap; justify-content:center;">
+                  <span id="vf-curl-pill" class="status-pill-inline is-bad">rot ≠ 0 (gira)</span>
+                  <span id="vf-div-pill" class="status-pill-inline is-ok">div = 0 (incompresible)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Field Mode Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="field-mode-slider">Campo $\vec{F}$:</label>
+            <input id="field-mode-slider" type="range" min="1" max="3" step="1" value="1" style="width: 170px;" />
+            <div id="field-mode-status" class="c-status-badge" style="min-width: 310px; font-size: 15.5px; font-weight:700; color: var(--beamer-structure);">
+              1 · Rotacional: F = (−y, x)
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">3 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4: ROTACIONAL Y DIVERGENCIA (Clase 29 pp. 12, 18, 21, 23)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Rotacional, divergencia e identidades de Schwarz"
+               data-notes="Recordatorio clave (Clase 29): el rotacional entrega un CAMPO VECTORIAL (eje e intensidad de giro local) y la divergencia entrega un CAMPO ESCALAR (expansión o compresión local). Destacar las dos identidades por Schwarz: rot(∇f) = 0 y div(rot F) = 0.">
+        <header class="slide-header">
+          <h2>Rotacional ($\nabla\times\vec{F}$) y Divergencia ($\nabla\cdot\vec{F}$)</h2>
+          <span class="header-tag">Clase 29 · Operadores</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 44px 52px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 20px; flex: 1;">
+            <!-- Left: Curl -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 13px 16px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 7px;">
+              <div class="step-label accent">Rotacional — entrega un <strong>vector</strong> (giro local)</div>
+              <div style="text-align:center; font-size: 15.2px;">
+                $\displaystyle \operatorname{rot}(\vec{F}) = \nabla\times\vec{F} = \begin{vmatrix} \vec{\imath} & \vec{\jmath} & \vec{k} \\[2pt] \partial_x & \partial_y & \partial_z \\[2pt] F_1 & F_2 & F_3 \end{vmatrix}$
+              </div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-structure); border-radius:4px; padding: 7px 6px; text-align:center; font-size: 13.8px;">
+                $\displaystyle \left(\frac{\partial F_3}{\partial y}-\frac{\partial F_2}{\partial z},\;\; \frac{\partial F_1}{\partial z}-\frac{\partial F_3}{\partial x},\;\; \frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\right)$
+              </div>
+              <div style="font-size: 14.4px; color:#3c425a;">
+                Si $\nabla\times\vec{F} = \vec{0}$, el campo es <strong>irrotacional</strong>. Dirección: eje de giro (regla mano derecha).
+              </div>
+            </div>
+
+            <!-- Right: Divergence -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 13px 16px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 7px;">
+              <div class="step-label teal">Divergencia — entrega un <strong>escalar</strong> (expansión)</div>
+              <div style="background:#fff; border:1.8px solid var(--beamer-teal); border-radius:4px; padding: 11px 10px; text-align:center; font-size: 17px;">
+                $\displaystyle \operatorname{div}(\vec{F}) = \nabla\cdot\vec{F} = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}$
+              </div>
+              <ul class="beamer-list" style="gap: 5px; margin: 0;">
+                <li style="font-size: 14.5px;">$\operatorname{div}(\vec{F}) > 0$: expansión local (fuente).</li>
+                <li style="font-size: 14.5px;">$\operatorname{div}(\vec{F}) < 0$: compresión local (sumidero).</li>
+                <li style="font-size: 14.5px;">$\operatorname{div}(\vec{F}) = 0$: campo <strong>incompresible</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15.2px;">
+              <strong>Dos identidades gratis (clase $\mathcal{C}^2$, por Teorema de Schwarz):</strong> $\;\operatorname{rot}(\nabla f) = \vec{0}\;$ (todo gradiente es irrotacional) $\quad\text{y}\quad$ $\operatorname{div}(\operatorname{rot}\vec{F}) = 0\;$ (todo rotacional es incompresible).
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">4 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5: INTEGRAL DE LÍNEA DE 2DO TIPO (Clase 30 pp. 4–9, 12)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Integral de línea de 2do tipo (trabajo)"
+               data-notes="Recordatorio (Clase 30): la integral de línea de 2do tipo modela el trabajo W = ∫ F·dr de un campo vectorial a lo largo de una curva dirigida γ. A diferencia del 1er tipo, aquí invertir la orientación de γ invierte el signo del resultado.">
+        <header class="slide-header">
+          <h2>Integral de línea de 2do tipo: trabajo de un campo</h2>
+          <span class="header-tag">Clase 30 · Campo vectorial</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: Definition & Notations -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 13px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Trabajo $W$ de $\vec{F}$ al recorrer $\gamma$</div>
+              <div style="font-size: 14.8px; line-height: 1.5;">
+                Sumando trabajos elementales $dW = \vec{F}\cdot d\vec{r} = \vec{F}(\vec{r}(t))\cdot\vec{r}^{\,\prime}(t)\,dt$ ($\vec{F}$ continua, $\vec{r}$ diferenciable):
+              </div>
+              <div style="background:#fff; border:2px solid var(--beamer-structure); border-radius:4px; padding: 9px 10px; text-align:center; font-size: 16px;">
+                $\displaystyle W = \int_\gamma \vec{F}\cdot d\vec{r} = \int_a^b \vec{F}\big(\vec{r}(t)\big)\cdot \frac{d\vec{r}(t)}{dt}\,dt$
+              </div>
+              <div style="font-size: 14.6px; line-height: 1.55; color:#2f344d;">
+                • <strong>Forma diferencial:</strong> $\int_\gamma F_1\,dx + F_2\,dy + F_3\,dz$.<br />
+                • <strong>Curva cerrada:</strong> escribimos $\displaystyle \oint_\gamma \vec{F}\cdot d\vec{r}$ (circulación).
+              </div>
+            </div>
+
+            <!-- Right: Clean Work SVG -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 13px 18px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 7px;">
+              <div class="step-label teal">Proyección de $\vec{F}$ sobre el desplazamiento $d\vec{r}$</div>
+              <svg viewBox="0 0 268 134" width="260" height="130" aria-label="Campo vectorial F actuando sobre un desplazamiento tangente dr en γ">
+                <!-- Background faint field arrows -->
+                <line x1="20" y1="30" x2="64" y2="22" stroke="rgba(100,145,220,0.45)" stroke-width="1.6" marker-end="url(#arr-blue)" />
+                <line x1="95" y1="26" x2="145" y2="18" stroke="rgba(100,145,220,0.45)" stroke-width="1.6" marker-end="url(#arr-blue)" />
+                <line x1="172" y1="30" x2="222" y2="24" stroke="rgba(100,145,220,0.45)" stroke-width="1.6" marker-end="url(#arr-blue)" />
+                <line x1="28" y1="106" x2="78" y2="100" stroke="rgba(100,145,220,0.45)" stroke-width="1.6" marker-end="url(#arr-blue)" />
+                <line x1="176" y1="104" x2="228" y2="96" stroke="rgba(100,145,220,0.45)" stroke-width="1.6" marker-end="url(#arr-blue)" />
+
+                <!-- Curve gamma -->
+                <path d="M 24 92 C 62 42, 114 90, 152 62 C 184 38, 212 72, 246 48" fill="none" stroke="#181a24" stroke-width="2.6" />
+                <text x="248" y="46" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="17">γ</text>
+
+                <!-- Sample point + dr tangent + F vector -->
+                <circle cx="136" cy="70" r="5" fill="#007777" stroke="#fff" stroke-width="1.4" />
+                <line x1="136" y1="70" x2="184" y2="46" stroke="#b81d24" stroke-width="2.6" marker-end="url(#arr-red)" />
+                <line x1="136" y1="70" x2="194" y2="62" stroke="#3333b3" stroke-width="2.6" marker-end="url(#arr-blue)" />
+                <text x="166" y="42" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="14.5" fill="#b81d24">dr = r'(t)dt</text>
+                <text x="200" y="70" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="15.5" fill="#3333b3">F</text>
+              </svg>
+              <div style="font-size: 14.6px; text-align:center; line-height:1.48; color:#2f344d;">
+                También aparece en FIS121 con el campo eléctrico $\vec{E}$:<br />
+                $\displaystyle \int_\gamma \vec{E}\cdot d\vec{\ell} = \int_a^b \vec{E}(\vec{\ell}(t))\cdot \vec{\ell}^{\,\prime}(t)\,dt$.
+              </div>
+            </div>
+          </div>
+
+          <div class="danger-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>¡Ojo con la orientación!</strong> En 2do tipo el sentido <strong>sí importa</strong>: recorrer la curva al revés ($-\gamma$) cambia el signo: $\displaystyle \int_{-\gamma} \vec{F}\cdot d\vec{r} = -\int_\gamma \vec{F}\cdot d\vec{r}$.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">5 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6: TRABAJO EN VIVO F · r'(t) (INTERACTIVO — Clase 30)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Signo del trabajo F · r'(t) en vivo (Interactivo)"
+               data-notes="Interactivo (Clase 30): mueve la partícula alrededor del círculo unitario con tu teléfono! En el arco superior va contra el campo F = (1,0) (trabajo negativo en rojo); en el arco inferior va a favor (trabajo positivo en verde). Al completar la vuelta el trabajo neto vuelve a 0 (anticipo de campos conservativos!).">
+        <header class="slide-header">
+          <h2>Trabajo en vivo: signo de $\vec{F}\cdot\vec{r}^{\,\prime}(t)$ al recorrer $\gamma$</h2>
+          <span class="header-tag">Clase 30 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive Work along Unit Circle Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 5px;">
+              <canvas id="work-line-2d" aria-label="Partícula moviéndose en círculo unitario dentro de campo uniforme F=(1,0)"></canvas>
+            </div>
+
+            <!-- Right: Live dot product & accumulated work -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 11px 15px;">
+                <div class="step-label accent">Campo $\vec{F}=(1,0)$ sobre $\vec{r}(t)=(\cos t,\sin t)$</div>
+                <div style="font-size: 15px; line-height: 1.55; margin-top: 3px; text-align:center;">
+                  $\vec{r}^{\,\prime}(t) = (-\sin t,\, \cos t) \implies \vec{F}\cdot\vec{r}^{\,\prime}(t) = -\sin t$
+                </div>
+              </div>
+
+              <div class="step-card step-result" data-step="2" style="margin: 0; padding: 11px 15px; display:flex; flex-direction:column; align-items:center; gap: 7px;">
+                <div class="step-label accent">Aporte instantáneo y trabajo acumulado</div>
+                <div id="work-calc-tex" style="background:#fff; border:1px solid #cfd2f0; border-radius:6px; padding: 8px 8px; width:100%; text-align:center; font-size: 14.8px;">
+                  $\vec{F}\cdot\vec{r}^{\,\prime}(t),\; W(t)$
+                </div>
+                <span id="work-sign-pill" class="status-pill-inline is-bad">En contra del campo (dW &lt; 0)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Angle t Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="work-t-slider">Recorrido $t$:</label>
+            <input id="work-t-slider" type="range" min="0" max="360" step="30" value="120" style="width: 195px;" />
+            <div id="work-t-status" class="c-status-badge" style="min-width: 340px; font-size: 15.5px; white-space: nowrap;">
+              $t = 2\pi/3 \implies W(t) = -1.50$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">6 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7: 1ER TIPO VS 2DO TIPO (Clase 30 p. 10 — FINAL)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Mano a mano: 1er tipo vs. 2do tipo"
+               data-notes="Última lámina del recordatorio (Clase 30 p. 10): comparación definitiva para no confundir nunca la integral de línea de 1er tipo (escalar, norma ||r'(t)||, independiente de orientación) con la de 2do tipo (vectorial, producto punto F·r'(t), cambia signo al invertir sentido).">
+        <header class="slide-header">
+          <h2>Mano a mano: Integral de línea 1er tipo vs. 2do tipo</h2>
+          <span class="header-tag">Clase 30 · Comparativa clave</span>
+        </header>
+
+        <div class="slide-body" style="padding: 15px 46px 54px; gap: 13px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: 1st kind -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 15px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Integral de línea de 1er tipo (campo escalar $f$)</div>
+              <div style="background:#fff; border:2px solid var(--beamer-structure); border-radius:4px; padding: 9px 8px; text-align:center; font-size: 15.6px;">
+                $\displaystyle \int_\gamma f\,ds = \int_a^b f\big(\vec{r}(t)\big)\left\|\vec{r}^{\,\prime}(t)\right\|dt$
+              </div>
+              <div style="text-align:center; font-style:italic; font-weight:700; color:#3333b3; font-size: 15px;">
+                “distancia = rapidez $\times$ tiempo”
+              </div>
+              <ul class="beamer-list" style="gap: 6px; margin: 0;">
+                <li style="font-size: 14.8px;"><strong>Factor:</strong> norma escalar $\|\vec{r}^{\,\prime}(t)\|$ (siempre $\ge 0$).</li>
+                <li style="font-size: 14.8px;"><strong>Orientación:</strong> <strong>NO importa</strong> ($\int_{-\gamma} f\,ds = \int_\gamma f\,ds$).</li>
+                <li style="font-size: 14.8px;"><strong>Usos:</strong> longitud de arco, masa y centro de masa.</li>
+              </ul>
+            </div>
+
+            <!-- Right: 2nd kind -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 15px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label teal">Integral de línea de 2do tipo (campo vectorial $\vec{F}$)</div>
+              <div style="background:#fff; border:2px solid var(--beamer-teal); border-radius:4px; padding: 9px 8px; text-align:center; font-size: 15.6px;">
+                $\displaystyle \int_\gamma \vec{F}\cdot d\vec{r} = \int_a^b \vec{F}\big(\vec{r}(t)\big)\cdot\vec{r}^{\,\prime}(t)\,dt$
+              </div>
+              <div style="text-align:center; font-style:italic; font-weight:700; color:#007777; font-size: 15px;">
+                “desplazamiento = velocidad $\times$ tiempo”
+              </div>
+              <ul class="beamer-list" style="gap: 6px; margin: 0;">
+                <li style="font-size: 14.8px;"><strong>Factor:</strong> producto punto $\vec{F}(\vec{r}(t))\cdot\vec{r}^{\,\prime}(t)$.</li>
+                <li style="font-size: 14.8px;"><strong>Orientación:</strong> <strong>SÍ importa</strong> ($\int_{-\gamma}\vec{F}\cdot d\vec{r} = -\int_\gamma\vec{F}\cdot d\vec{r}$).</li>
+                <li style="font-size: 14.8px;"><strong>Usos:</strong> trabajo mecánico, circulación y flujo eléctrico.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="3" style="padding: 10px 18px; text-align:center;">
+            <div style="font-size: 15.2px;">
+              <strong>Regla instantánea para ayudantía:</strong> si la integral trae $ds$ (escalar) $\implies$ multiplica por $\|\vec{r}^{\,\prime}(t)\|$; si trae $d\vec{r}$ o $F_1\,dx + F_2\,dy + F_3\,dz$ $\implies$ haz producto punto con $\vec{r}^{\,\prime}(t)$.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">7 / 7</span>
+        </div>
+      </section>
+
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+  </main>
+
+  <nav id="hud" data-no-advance="true" aria-label="Controles de presentación">
+    <button class="hud-btn" id="btn-prev" title="Anterior (←)">‹</button>
+    <span class="hud-step-info" id="hud-counter">1 / 7</span>
+    <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">›</button>
+    <div class="hud-divider"></div>
+    <button class="hud-btn primary" id="btn-remote" title="Conectar teléfono (Tecla R)">
+      <span class="status-dot offline" id="hud-remote-dot"></span>
+      <span>Teléfono (QR)</span>
+    </button>
+    <button class="hud-btn" id="btn-overview" title="Vista general (O)">Vista</button>
+    <button class="hud-btn" id="btn-blackout" title="Pantalla negra (B)">Pausa</button>
+    <button class="hud-btn" id="btn-fullscreen" title="Pantalla completa (F)">⛶</button>
+  </nav>
+
+  <div id="blackout-overlay" title="Haz clic o presiona B para volver">
+    Pantalla en pausa — presiona B o toca tu teléfono para volver
+  </div>
+
+  <div class="modal-backdrop" id="remote-modal" data-no-advance="true" role="dialog" aria-modal="true" aria-labelledby="remote-modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="remote-modal-title">Conectar control remoto en tu teléfono</h3>
+        <button class="modal-close" id="btn-close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size: 15px; color: #44485c; line-height: 1.45;">
+          Escanea este <strong>código QR</strong> con la cámara de tu teléfono para pasar diapositivas, activar animaciones por clic, ver notas y usar el puntero láser.
+        </p>
+        <div id="qr-box">Generando QR…</div>
+        <div>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6c7085; margin-bottom: 4px;">
+            Código de sala
+          </div>
+          <div class="room-code-pill" id="room-code-display">----</div>
+        </div>
+        <div class="remote-url-row">
+          <input type="text" id="remote-url-input" readonly />
+          <button id="btn-copy-url">Copiar</button>
+        </div>
+        <div class="remote-status-box" id="remote-status-box">
+          Inicializando conexión WebRTC (PeerJS)…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overview-modal" data-no-advance="true">
+    <div class="overview-header">
+      <h3 style="font-size: 22px;">Vista general de diapositivas</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="hud-btn" href="../" style="text-decoration:none;">← Menú</a>
+        <button class="hud-btn" id="btn-close-overview">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script defer src="diagrams.js"></script>
+  <script defer src="../shared/app.js"></script>
+</body>
+</html>

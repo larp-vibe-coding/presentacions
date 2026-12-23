@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAT00225 — Resumen Clases 34, 35 y 36 (Presentación Interactiva)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#181a24" />
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b81d24" />
+      </marker>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3333b3" />
+      </marker>
+      <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#007777" />
+      </marker>
+    </defs>
+  </svg>
+
+  <main id="viewport" title="Haz clic para avanzar">
+    <div id="deck-stage">
+      <div id="laser-dot" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SLIDE 1: PORTADA
+           ================================================================= -->
+      <section class="slide slide-cover active"
+               data-title="Portada — MAT00225 (Clases 34, 35 y 36)"
+               data-notes="Recordatorio ágil de ayudantía sobre Clases 34, 35 y 36 (se omite Clase 37 de Precertamen): parametrización de superficies, integral de superficie de 1er y 2do tipo con orientación normal 3D interactiva, Teorema de Stokes, Teorema de la Divergencia con comparador 3D interactivo y mapa unificado de los 4 teoremas.">
+        <div class="cover-banner">
+          <h1>Resumen Clases 34, 35 y 36</h1>
+        </div>
+
+        <div class="cover-visual">
+          <canvas id="cover-paraboloid" aria-label="Gráfica 3D de paraboloide z = x² + y²"></canvas>
+        </div>
+
+        <div class="cover-meta">
+          <div class="cover-topics">
+            <span class="cover-chip">Superficies Parametrizadas</span>
+            <span class="cover-chip">Integral de Superficie (1er y 2do Tipo)</span>
+            <span class="cover-chip">Teorema de Stokes</span>
+            <span class="cover-chip">Teorema de la Divergencia</span>
+          </div>
+          <div class="cover-course">Cálculo en Varias Variables · MAT00225</div>
+          <div class="cover-inst">
+            Departamento de Matemática<br />
+            Universidad Técnica Federico Santa María
+          </div>
+          <div class="cover-hint">Haz clic o usa → para revelar paso a paso · Tecla R para conectar tu teléfono</div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">1 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2: PARAMETRIZACIÓN DE SUPERFICIES (Clase 34 pp. 3–8)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Parametrización de superficies Φ(u, v)"
+               data-notes="Recordatorio (Clase 34): al pasar de curvas a superficies cambiamos 1 parámetro t por 2 parámetros (u,v) ∈ D ⊆ ℝ². Revisar las 3 parametrizaciones clásicas: natural (grafo z=f(x,y)), polar/cilíndrica y esférica.">
+        <header class="slide-header">
+          <h2>Parametrización de superficies: $\Phi: D \subseteq \mathbb{R}^2 \to \mathbb{R}^3$</h2>
+          <span class="header-tag">Clase 34 · 2 parámetros</span>
+        </header>
+
+        <div class="slide-body" style="padding: 13px 42px 52px; gap: 11px;">
+          <div class="step-card" data-step="1" style="margin: 0; padding: 9px 18px; text-align:center;">
+            <div style="font-size: 15.2px;">
+              Una <strong>superficie parametrizada</strong> $S = \Phi(D)$ traduce coordenadas planas $(u,v) \in D$ en puntos $\Phi(u,v) = \big(x(u,v),\, y(u,v),\, z(u,v)\big) \in \mathbb{R}^3$ (<em>copy-paste</em> del esquema de curvas, ahora en 2D).
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; flex: 1; align-items: stretch;">
+            <!-- Natural / Graph -->
+            <div class="step-card" data-step="2" style="margin: 0; padding: 12px 14px; display:flex; flex-direction:column; justify-content:space-between; gap: 6px;">
+              <div class="step-label accent">1. Natural (grafo $z = f(x,y)$)</div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-structure); border-radius:4px; padding: 8px 6px; text-align:center; font-size: 14.5px;">
+                $\Phi(x,y) = \big(x,\; y,\; f(x,y)\big)$
+              </div>
+              <div style="font-size: 13.8px; line-height: 1.48; color:#363c59;">
+                • Ideal para planos, paraboloides y techos $z=f(x,y)$.<br />
+                • Normal directa:<br />
+                $\Phi_x \times \Phi_y = (-f_x,\, -f_y,\, {\color{#b81d24}+1})$<br />
+                • Norma: $\sqrt{1 + f_x^2 + f_y^2}$.
+              </div>
+            </div>
+
+            <!-- Polar / Cylindrical -->
+            <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 12px 14px; display:flex; flex-direction:column; justify-content:space-between; gap: 6px;">
+              <div class="step-label teal">2. Polares / cilíndricas</div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-teal); border-radius:4px; padding: 8px 6px; text-align:center; font-size: 14px;">
+                Disco/tapa: $(r\cos\theta,\, r\sin\theta,\, z(r,\theta))$<br />
+                Cilindro $a$: $(a\cos\theta,\, a\sin\theta,\, z)$
+              </div>
+              <div style="font-size: 13.8px; line-height: 1.48; color:#363c59;">
+                • Ideal si proyecta en disco $x^2+y^2 \le a^2$ o es manto cilíndrico/cono.<br />
+                • En manto de cilindro radio $a$: $\|\Phi_\theta \times \Phi_z\| = a$.
+              </div>
+            </div>
+
+            <!-- Spherical -->
+            <div class="step-card" data-step="4" style="margin: 0; padding: 12px 14px; display:flex; flex-direction:column; justify-content:space-between; gap: 6px;">
+              <div class="step-label accent">3. Esféricas (esfera radio $R$)</div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-structure); border-radius:4px; padding: 8px 6px; text-align:center; font-size: 13.8px;">
+                $\Phi(\theta,\varphi) = (R\sin\varphi\cos\theta,\; R\sin\varphi\sin\theta,\; R\cos\varphi)$
+              </div>
+              <div style="font-size: 13.8px; line-height: 1.48; color:#363c59;">
+                • Radio $R$ fijo; solo varían $\theta\in[0,2\pi]$ y $\varphi\in[0,\pi]$.<br />
+                • Elemento de área directo:<br />
+                $\|\Phi_\varphi \times \Phi_\theta\| = {\color{#b81d24}R^2\sin\varphi}$.
+              </div>
+            </div>
+          </div>
+
+          <div class="warn-banner" data-step="5" style="padding: 8px 16px; text-align:center;">
+            <div style="font-size: 14.8px;">
+              <strong>Recuerda:</strong> en una superficie siempre hay <strong>exactamente 2 parámetros</strong> libres (por ejemplo en la esfera $x^2+y^2+z^2=9$, el radio $\rho=3$ está fijo y solo varían $\theta, \varphi$).
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">2 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3: INTEGRAL DE SUPERFICIE DE 1ER TIPO (Clase 34 pp. 9–14)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Integral de superficie de 1er tipo (escalar)"
+               data-notes="Recordatorio (Clase 34): el diferencial de área superficial es dS = ||Φ_u × Φ_v|| dA (área del paralelogramo tangente). Con f=1 obtenemos área A(S); con densidad ρ obtenemos masa y centro de masa. No depende de la orientación.">
+        <header class="slide-header">
+          <h2>Integral de superficie de 1er tipo (campo escalar)</h2>
+          <span class="header-tag">Clase 34 · Área y masa</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: dS and General 1st-kind Formula -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 13px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Elemento de superficie $dS$ y definición</div>
+              <div style="font-size: 15px; line-height: 1.5;">
+                Los vectores tangentes $\Phi_u$ y $\Phi_v$ generan un paralelogramo infinitesimal de área $dS = \|\Phi_u \times \Phi_v\|\,dA$:
+              </div>
+              <div style="background:#fff; border:2px solid var(--beamer-structure); border-radius:4px; padding: 9px 10px; text-align:center; font-size: 15.8px;">
+                $\displaystyle \iint_S f(x,y,z)\,dS = \iint_D f\big(\Phi(u,v)\big)\left\|\frac{\partial\Phi}{\partial u}\times\frac{\partial\Phi}{\partial v}\right\| dA$
+              </div>
+              <div style="font-size: 14.5px; color:#363c59; text-align:center;">
+                Atajo para grafos $z = g(x,y)$: $\;dS = \sqrt{1 + g_x^2 + g_y^2}\,dx\,dy$.
+              </div>
+            </div>
+
+            <!-- Right: Applications (Area, Mass, Center of Mass) -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 13px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label teal">Aplicaciones directas sobre una lámina $S$</div>
+              <ul class="beamer-list" style="gap: 9px; margin: 0;">
+                <li style="font-size: 15px;"><strong>Área superficial ($f \equiv 1$):</strong> $\displaystyle A(S) = \iint_S dS = \iint_D \|\Phi_u \times \Phi_v\|\,dA$.</li>
+                <li style="font-size: 15px;"><strong>Masa con densidad $\rho(x,y,z)$:</strong> $\displaystyle m = \iint_S \rho(x,y,z)\,dS$.</li>
+                <li style="font-size: 15px;"><strong>Centro de masa:</strong><br />
+                  $\displaystyle \bar{x} = \frac{1}{m}\iint_S x\rho\,dS,\;\; \bar{y} = \frac{1}{m}\iint_S y\rho\,dS,\;\; \bar{z} = \frac{1}{m}\iint_S z\rho\,dS$.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>Igual que en curvas de 1er tipo:</strong> al usar la <strong>norma</strong> $\|\Phi_u \times \Phi_v\| \ge 0$, el resultado <strong>no depende de la orientación</strong> (da lo mismo $\Phi_u\times\Phi_v$ que $\Phi_v\times\Phi_u$).
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">3 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4: INTEGRAL DE SUPERFICIE DE 2DO TIPO — FLUJO Y NORMAL (INTERACTIVO)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Flujo y orientación normal Φ_u × Φ_v (Interactivo)"
+               data-notes="Interactivo (Clase 35): cambia la orientación normal en tu teléfono (1: hacia arriba/afuera, 2: hacia abajo/adentro)! En la integral de superficie de 2do tipo (flujo), la norma ||Φ_u × Φ_v|| se cancela y queda F(Φ)·(Φ_u × Φ_v), pero el SIGNO depende crucialmente de la orientación de la normal.">
+        <header class="slide-header">
+          <h2>Integral de superficie de 2do tipo: flujo y orientación</h2>
+          <span class="header-tag">Clase 35 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive 3D Surface Patch & Normal Vector -->
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 5px;">
+              <canvas id="surface-normal-3d" aria-label="Superficie 3D interactiva mostrando vectores tangentes Φ_u, Φ_v y vector normal orientado"></canvas>
+            </div>
+
+            <!-- Right: Flux formula & live orientation readout -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card step-result" data-step="1" style="margin: 0; padding: 11px 15px;">
+                <div class="step-label accent">Flujo: la norma $\|\Phi_u\times\Phi_v\|$ se cancela!</div>
+                <div style="font-size: 14.2px; text-align:center; margin-top: 3px; color:#474d66;">
+                  $d\vec{S} = \hat{n}\,dS = \dfrac{\Phi_u\times\Phi_v}{\cancel{\|\Phi_u\times\Phi_v\|}}\,\cancel{\|\Phi_u\times\Phi_v\|}\,dA = (\Phi_u\times\Phi_v)\,dA$
+                </div>
+                <div style="background:#fff; border:2px solid var(--beamer-structure); border-radius:4px; padding: 8px 6px; text-align:center; font-size: 15.2px; margin-top: 6px;">
+                  $\displaystyle \iint_S \vec{F}\cdot d\vec{S} = \iint_S \vec{F}\cdot\hat{n}\,dS = \iint_D \vec{F}\big(\Phi(u,v)\big)\cdot(\Phi_u\times\Phi_v)\,dA$
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 11px 15px; display:flex; flex-direction:column; align-items:center; gap: 6px;">
+                <div id="norm-title" class="step-label teal">Normal hacia arriba / exterior (+k)</div>
+                <div id="norm-formula-tex" style="font-size: 14.8px; text-align:center;">
+                  $\vec{n} = \Phi_x \times \Phi_y = (-f_x,\, -f_y,\, +1)$
+                </div>
+                <span id="norm-pill" class="status-pill-inline is-ok">Signo + (apunta hacia arriba)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Orientation Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="normal-orient-slider">Orientación $\hat{n}$:</label>
+            <input id="normal-orient-slider" type="range" min="1" max="2" step="1" value="1" style="width: 155px;" />
+            <div id="normal-orient-status" class="c-status-badge" style="min-width: 315px; font-size: 15.5px; font-weight:700; color: var(--beamer-structure);">
+              1 · Normal hacia arriba (+Φ_x × Φ_y)
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">4 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5: TEOREMA DE STOKES (Clase 36 pp. 2–10)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Teorema de Stokes (Green en 3D)"
+               data-notes="Recordatorio (Clase 36): el Teorema de Stokes generaliza Green a curvas cerradas C en ℝ³ que son borde de una superficie orientada S. Destacar la regla de la mano derecha y el truco de cambiar una superficie curva difícil por otra más plana con el mismo borde C.">
+        <header class="slide-header">
+          <h2>Teorema de Stokes: extensión de Green a $\mathbb{R}^3$</h2>
+          <span class="header-tag">Clase 36 · Rotacional y borde</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: Statement & Right-Hand Rule -->
+            <div class="step-card step-result" data-step="1" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="theorem-title-green" style="font-size: 17px;">Teorema de Stokes</div>
+              <div style="font-size: 15px; line-height: 1.5;">
+                Para una superficie orientada $S \subseteq \mathbb{R}^3$ con borde cerrado $C = \partial S$ y $\vec{F}\in\mathcal{C}^1$:
+              </div>
+              <div style="background:#fff; border:2px solid #222; border-radius:3px; padding: 10px 8px; text-align:center; font-size: 17.5px;">
+                $\displaystyle \oint_{\color{#b81d24}C} \vec{F}\cdot d\vec{r} = \iint_{\color{#3333b3}S} (\nabla\times\vec{F})\cdot\hat{n}\,dS$
+              </div>
+              <div style="font-size: 14.5px; color:#363c59; line-height:1.48;">
+                <strong>Orientación compatible (regla de la mano derecha):</strong> si tus dedos siguen el recorrido de $C$, tu pulgar apunta en la dirección de $\hat{n}$.
+              </div>
+            </div>
+
+            <!-- Right: Clean 3D Dome + Boundary SVG -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 6px;">
+              <div class="step-label teal">Cancelación de bordes internos en una superficie $S$</div>
+              <svg viewBox="0 0 264 148" width="256" height="142" aria-label="Superficie abierta S con borde C orientado según la regla de la mano derecha para Stokes">
+                <!-- Curved dome S -->
+                <path d="M 42 104 C 46 22, 218 22, 222 104" fill="rgba(72, 108, 224, 0.22)" stroke="#3333b3" stroke-width="2" />
+                <!-- Mesh lines on dome -->
+                <path d="M 88 115 C 94 42, 132 34, 132 34" fill="none" stroke="rgba(51,51,179,0.28)" stroke-width="1.2" />
+                <path d="M 176 115 C 170 42, 132 34, 132 34" fill="none" stroke="rgba(51,51,179,0.28)" stroke-width="1.2" />
+                <path d="M 62 72 Q 132 90 202 72" fill="none" stroke="rgba(51,51,179,0.28)" stroke-width="1.2" />
+                <!-- Boundary C (ellipse at base) -->
+                <ellipse cx="132" cy="104" rx="90" ry="24" fill="rgba(184, 29, 36, 0.08)" stroke="#b81d24" stroke-width="2.6" />
+                <!-- CCW arrow on front of C (left -> right) -->
+                <line x1="112" y1="127" x2="150" y2="127" stroke="#b81d24" stroke-width="2.6" marker-end="url(#arr-red)" />
+                <!-- Normal n at apex pointing UP -->
+                <line x1="132" y1="42" x2="132" y2="10" stroke="#007777" stroke-width="2.8" marker-end="url(#arr-teal)" />
+                <circle cx="132" cy="42" r="4" fill="#007777" />
+
+                <text x="142" y="22" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="16" fill="#006666">n</text>
+                <path d="M 142 10 L 146.5 6 L 151 10" fill="none" stroke="#006666" stroke-width="1.5" />
+                <text x="155" y="22" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="13.5" fill="#006666">(mano derecha)</text>
+                <text x="172" y="64" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="18" fill="#3333b3">S</text>
+                <text x="228" y="110" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="18" fill="#b81d24">C</text>
+              </svg>
+              <div style="font-size: 14.3px; text-align:center; color:#2f344d; line-height:1.45;">
+                Al subdividir $S$ en parches $S_i$, los bordes interiores se anulan y sobrevive solo el borde exterior $C$.
+              </div>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>Truco clave de ayudantía:</strong> si piden $\iint_S (\nabla\times\vec{F})\cdot\hat{n}\,dS$ sobre una cúpula o elipsoide feo $S$, puedes <strong>reemplazar $S$ por una tapa plana</strong> con el mismo borde $C$, o calcular directo $\oint_C \vec{F}\cdot d\vec{r}$!
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">5 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6: TEOREMA DE LA DIVERGENCIA (GAUSS) (Clase 36 pp. 14–21)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Teorema de la Divergencia (Gauss)"
+               data-notes="Recordatorio (Clase 36 pp. 14-21): el Teorema de la Divergencia iguala el flujo neto saliente a través de una superficie CERRADA S con la integral triple de div(F) sobre el volumen V encerrado. Destacar el truco de agregar y restar una tapa plana cuando la superficie dada es abierta.">
+        <header class="slide-header">
+          <h2>Teorema de la Divergencia (Gauss): volumen y flujo</h2>
+          <span class="header-tag">Clase 36 · Superficie cerrada</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: Statement & Intuition -->
+            <div class="step-card step-result" data-step="1" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="theorem-title-green" style="font-size: 17px;">Teorema de la Divergencia</div>
+              <div style="font-size: 15px; line-height: 1.5;">
+                Si $S = \partial V$ es una <strong>superficie cerrada</strong> que encierra un volumen $V \subseteq \mathbb{R}^3$ y $\hat{n}$ es la normal unitaria <strong>exterior</strong>:
+              </div>
+              <div style="background:#fff; border:2px solid #222; border-radius:3px; padding: 10px 8px; text-align:center; font-size: 17.5px;">
+                $\displaystyle \iint_{\color{#3333b3}S} \vec{F}\cdot\hat{n}\,dS = \iiint_{\color{#007777}V} (\nabla\cdot\vec{F})\,dV$
+              </div>
+              <div style="font-size: 14.5px; color:#363c59; text-align:center; font-style:italic; font-weight:600;">
+                “Lo que se expande o comprime dentro del volumen = lo que cruza su frontera.”
+              </div>
+            </div>
+
+            <!-- Right: Closed Surface SVG + Open Lid Trick -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 6px;">
+              <div class="step-label teal">Flujo saliente por $S = \partial V$ y truco de la tapa</div>
+              <svg viewBox="0 0 264 134" width="256" height="128" aria-label="Superficie cerrada S que encierra volumen V con vectores normales exteriores n̂">
+                <!-- Closed blob S enclosing V -->
+                <path d="M 64 72 C 58 26, 134 18, 180 34 C 216 46, 214 96, 174 108 C 128 122, 68 106, 64 72 Z"
+                      fill="rgba(0, 119, 119, 0.20)" stroke="#007777" stroke-width="2.4" />
+                <!-- Outward normals -->
+                <line x1="132" y1="25" x2="132" y2="5" stroke="#b81d24" stroke-width="2.2" marker-end="url(#arr-red)" />
+                <line x1="205" y1="68" x2="232" y2="68" stroke="#b81d24" stroke-width="2.2" marker-end="url(#arr-red)" />
+                <line x1="134" y1="112" x2="134" y2="131" stroke="#b81d24" stroke-width="2.2" marker-end="url(#arr-red)" />
+                <line x1="64" y1="68" x2="36" y2="68" stroke="#b81d24" stroke-width="2.2" marker-end="url(#arr-red)" />
+
+                <text x="124" y="74" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="22" fill="#005555">V</text>
+                <text x="176" y="49" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="17" fill="#006666">S</text>
+                <text x="236" y="72" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="15.5" fill="#b81d24">n</text>
+                <path d="M 236 60 L 240.5 56 L 245 60" fill="none" stroke="#b81d24" stroke-width="1.5" />
+              </svg>
+              <div style="font-size: 14.2px; text-align:center; line-height:1.48; color:#2f344d;">
+                <strong>¿Y si $S$ está abierta (ej. semiesfera $z\ge 0$)?</strong><br />
+                Ciérrala con una tapa plana $S_{\text{tapa}}$: $\;\iint_S = \iiint_V \operatorname{div}\vec{F}\,dV - \iint_{S_{\text{tapa}}}\vec{F}\cdot\hat{n}_{\text{ext}}\,dS$.
+              </div>
+            </div>
+          </div>
+
+          <div class="danger-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>2 chequeos obligatorios:</strong> <strong>1)</strong> $S$ debe estar completamente <strong>cerrada</strong> (si falta una cara, tápala y réstala) y <strong>2)</strong> $\hat{n}$ debe apuntar <strong>hacia afuera</strong> (si apunta adentro, cambia el signo).
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">6 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7: STOKES VS. DIVERGENCIA EN 3D (INTERACTIVO — Clase 36)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Stokes vs. Divergencia en 3D (Interactivo)"
+               data-notes="Interactivo (Clase 36): alterna entre Modo 1 (Stokes: cúpula abierta S + borde C) y Modo 2 (Divergencia: cúpula + tapa inferior cerrando el volumen V con normales exteriores)! Esta distinción geométrica (superficie abierta con borde vs. superficie cerrada con volumen) decide de inmediato qué teorema usar.">
+        <header class="slide-header">
+          <h2>¿Stokes o Divergencia? Comparación 3D en vivo</h2>
+          <span class="header-tag">Clase 36 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive 3D Hemisphere Switcher -->
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 5px;">
+              <canvas id="stokes-div-3d" aria-label="Comparador 3D interactivo entre Teorema de Stokes (superficie abierta con borde C) y Divergencia (superficie cerrada con volumen V)"></canvas>
+            </div>
+
+            <!-- Right: Dynamic Theorem Selector Readout -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card step-result" data-step="1" style="margin: 0; padding: 12px 15px; display:flex; flex-direction:column; align-items:center; gap: 7px;">
+                <div id="thm-title" class="step-label accent" style="font-size: 13.8px;">Teorema de Stokes — superficie abierta S + borde C</div>
+                <div id="thm-formula-tex" style="background:#fff; border:1px solid #cfd2f0; border-radius:6px; padding: 9px 8px; width:100%; text-align:center; font-size: 15.8px;">
+                  $\displaystyle \oint_C \vec{F}\cdot d\vec{r} = \iint_S (\nabla\times\vec{F})\cdot\hat{n}\,dS$
+                </div>
+                <span id="thm-pill" class="status-pill-inline is-ok">Geometría: borde 1D (C) ↔ superficie abierta (S)</span>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 11px 15px;">
+                <div class="step-label teal">Cuándo disparar este teorema en ayudantía</div>
+                <div id="thm-cue" style="font-size: 14.6px; line-height: 1.5; margin-top: 3px;">
+                  Úsalo cuando aparece el <strong>rotacional $\nabla\times\vec{F}$</strong> sobre una superficie abierta $S$, o una <strong>circulación 3D</strong> $\oint_C \vec{F}\cdot d\vec{r}$ sobre una curva cerrada en el espacio.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Theorem Mode Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="thm-mode-slider">Teorema:</label>
+            <input id="thm-mode-slider" type="range" min="1" max="2" step="1" value="1" style="width: 155px;" />
+            <div id="thm-mode-status" class="c-status-badge" style="min-width: 315px; font-size: 15.5px; font-weight:700; color: var(--beamer-structure);">
+              1 · Stokes (cúpula abierta S + borde C)
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">7 / 8</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 8: MAPA MAESTRO DE LOS 4 TEOREMAS DEL CÁLCULO VECTORIAL (FINAL)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Mapa maestro: los 4 teoremas del cálculo vectorial"
+               data-notes="Última lámina del curso (Clases 31–36): mapa unificado de los 4 grandes teoremas del cálculo vectorial. Todos obedecen el mismo principio: integrar una derivada en el interior equivale a evaluar el campo en la frontera.">
+        <header class="slide-header">
+          <h2>Mapa maestro: los 4 teoremas del cálculo vectorial</h2>
+          <span class="header-tag">Clases 31–36 · Vista unificada</span>
+        </header>
+
+        <div class="slide-body" style="padding: 13px 44px 52px; gap: 11px;">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1;">
+            <!-- 1. TFL -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 11px 15px; display:flex; flex-direction:column; justify-content:space-between; gap: 5px;">
+              <div class="step-label accent">1. Teorema Fundamental de Línea (1D)</div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-structure); border-radius:4px; padding: 7px 8px; text-align:center; font-size: 16px;">
+                $\displaystyle \int_\gamma \nabla f \cdot d\vec{r} = f(B) - f(A)$
+              </div>
+              <div style="font-size: 13.8px; color:#474d66;">
+                <strong>Interior:</strong> curva $\gamma$ · <strong>Frontera:</strong> extremos $A, B$ · Requiere $\vec{F}=\nabla f$.
+              </div>
+            </div>
+
+            <!-- 2. Green -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 11px 15px; display:flex; flex-direction:column; justify-content:space-between; gap: 5px;">
+              <div class="step-label teal">2. Teorema de Green (2D en el plano)</div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-teal); border-radius:4px; padding: 7px 8px; text-align:center; font-size: 15.5px;">
+                $\displaystyle \iint_R \left(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\right) dA = \oint_C \vec{F}\cdot d\vec{r}$
+              </div>
+              <div style="font-size: 13.8px; color:#474d66;">
+                <strong>Interior:</strong> región plana $R$ · <strong>Frontera:</strong> curva $C$ antihoraria (restar agujeros).
+              </div>
+            </div>
+
+            <!-- 3. Stokes -->
+            <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 11px 15px; display:flex; flex-direction:column; justify-content:space-between; gap: 5px;">
+              <div class="step-label teal">3. Teorema de Stokes (2D en $\mathbb{R}^3$)</div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-teal); border-radius:4px; padding: 7px 8px; text-align:center; font-size: 16px;">
+                $\displaystyle \iint_S (\nabla\times\vec{F})\cdot\hat{n}\,dS = \oint_C \vec{F}\cdot d\vec{r}$
+              </div>
+              <div style="font-size: 13.8px; color:#474d66;">
+                <strong>Interior:</strong> superficie abierta $S$ · <strong>Frontera:</strong> borde $C$ (regla mano derecha).
+              </div>
+            </div>
+
+            <!-- 4. Divergence -->
+            <div class="step-card" data-step="4" style="margin: 0; padding: 11px 15px; display:flex; flex-direction:column; justify-content:space-between; gap: 5px;">
+              <div class="step-label accent">4. Teorema de la Divergencia / Gauss (3D)</div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-structure); border-radius:4px; padding: 7px 8px; text-align:center; font-size: 16px;">
+                $\displaystyle \iiint_V (\nabla\cdot\vec{F})\,dV = \iint_S \vec{F}\cdot\hat{n}\,dS$
+              </div>
+              <div style="font-size: 13.8px; color:#474d66;">
+                <strong>Interior:</strong> sólido $V$ · <strong>Frontera:</strong> superficie cerrada $S$ ($\hat{n}$ exterior).
+              </div>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="5" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15.2px;">
+              <strong>Una sola idea detrás de todo MAT00225:</strong> $\;\displaystyle \int_{\text{interior}} (\text{derivada del campo}) \;=\; \int_{\text{frontera}} (\text{campo})$.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">8 / 8</span>
+        </div>
+      </section>
+
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+  </main>
+
+  <nav id="hud" data-no-advance="true" aria-label="Controles de presentación">
+    <button class="hud-btn" id="btn-prev" title="Anterior (←)">‹</button>
+    <span class="hud-step-info" id="hud-counter">1 / 8</span>
+    <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">›</button>
+    <div class="hud-divider"></div>
+    <button class="hud-btn primary" id="btn-remote" title="Conectar teléfono (Tecla R)">
+      <span class="status-dot offline" id="hud-remote-dot"></span>
+      <span>Teléfono (QR)</span>
+    </button>
+    <button class="hud-btn" id="btn-overview" title="Vista general (O)">Vista</button>
+    <button class="hud-btn" id="btn-blackout" title="Pantalla negra (B)">Pausa</button>
+    <button class="hud-btn" id="btn-fullscreen" title="Pantalla completa (F)">⛶</button>
+  </nav>
+
+  <div id="blackout-overlay" title="Haz clic o presiona B para volver">
+    Pantalla en pausa — presiona B o toca tu teléfono para volver
+  </div>
+
+  <div class="modal-backdrop" id="remote-modal" data-no-advance="true" role="dialog" aria-modal="true" aria-labelledby="remote-modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="remote-modal-title">Conectar control remoto en tu teléfono</h3>
+        <button class="modal-close" id="btn-close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size: 15px; color: #44485c; line-height: 1.45;">
+          Escanea este <strong>código QR</strong> con la cámara de tu teléfono para pasar diapositivas, activar animaciones por clic, ver notas y usar el puntero láser.
+        </p>
+        <div id="qr-box">Generando QR…</div>
+        <div>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6c7085; margin-bottom: 4px;">
+            Código de sala
+          </div>
+          <div class="room-code-pill" id="room-code-display">----</div>
+        </div>
+        <div class="remote-url-row">
+          <input type="text" id="remote-url-input" readonly />
+          <button id="btn-copy-url">Copiar</button>
+        </div>
+        <div class="remote-status-box" id="remote-status-box">
+          Inicializando conexión WebRTC (PeerJS)…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overview-modal" data-no-advance="true">
+    <div class="overview-header">
+      <h3 style="font-size: 22px;">Vista general de diapositivas</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="hud-btn" href="../" style="text-decoration:none;">← Menú</a>
+        <button class="hud-btn" id="btn-close-overview">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script defer src="diagrams.js"></script>
+  <script defer src="../shared/app.js"></script>
+</body>
+</html>

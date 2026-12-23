@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAT00225 — Resumen Clases 19, 20 y 21 (Presentación Interactiva)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#181a24" />
+      </marker>
+    </defs>
+  </svg>
+
+  <main id="viewport" title="Haz clic para avanzar">
+    <div id="deck-stage">
+      <div id="laser-dot" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SLIDE 1: PORTADA
+           ================================================================= -->
+      <section class="slide slide-cover active"
+               data-title="Portada — MAT00225 (Clases 19, 20 y 21)"
+               data-notes="Recordatorio ágil de ayudantía sobre Clases 19, 20 y 21: regiones Tipo I y II, cambio de orden interactivo, aplicaciones (área y volumen), deformación de área interactiva por el Jacobiano, difeomorfismos, Teorema de Cambio de Variable y el truco del Jacobiano inverso.">
+        <div class="cover-banner">
+          <h1>Resumen Clases 19, 20 y 21</h1>
+        </div>
+
+        <div class="cover-visual">
+          <canvas id="cover-paraboloid" aria-label="Gráfica 3D de paraboloide z = x² + y²"></canvas>
+        </div>
+
+        <div class="cover-meta">
+          <div class="cover-topics">
+            <span class="cover-chip">Regiones Tipo I y II</span>
+            <span class="cover-chip">Cambio de Orden</span>
+            <span class="cover-chip">Área y Volumen</span>
+            <span class="cover-chip">Cambio de Variable y Jacobiano</span>
+          </div>
+          <div class="cover-course">Cálculo en Varias Variables · MAT00225</div>
+          <div class="cover-inst">
+            Departamento de Matemática<br />
+            Universidad Técnica Federico Santa María
+          </div>
+          <div class="cover-hint">Haz clic o usa → para revelar paso a paso · Tecla R para conectar tu teléfono</div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">1 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2: REGIONES TIPO I Y TIPO II (Clase 19 pp. 4–8)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Regiones Tipo I y Tipo II"
+               data-notes="Recordatorio clave (Clase 19): para integrar sobre dominios no rectangulares describimos la región como Tipo I (x fijo entre constantes, y entre curvas) o Tipo II (y fijo entre constantes, x entre curvas). La integral externa siempre tiene límites constantes.">
+        <header class="slide-header">
+          <h2>Integración en dominios generales: Tipo I y Tipo II</h2>
+          <span class="header-tag">Clase 19 · Regiones elementales</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 11px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: Type I -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 13px 16px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap: 6px;">
+              <div class="step-label accent">Región Tipo I (orden $dy\,dx$)</div>
+              <div style="font-size: 15.2px;">
+                $a \le x \le b \;\land\; {\color{#b81d24}\Psi_1(x)} \le y \le {\color{#2b6cb0}\Psi_2(x)}$
+              </div>
+              <svg viewBox="0 0 300 155" width="286" height="146" aria-label="Región elemental Tipo I">
+                <line x1="20" y1="132" x2="282" y2="132" stroke="#181a24" stroke-width="1.6" marker-end="url(#arr-black)" />
+                <line x1="42" y1="148" x2="42" y2="14" stroke="#181a24" stroke-width="1.6" marker-end="url(#arr-black)" />
+                <text x="288" y="137" font-family="STIX Two Text, serif" font-style="italic" font-size="15">x</text>
+                <text x="42" y="10" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="15">y</text>
+
+                <!-- Shaded region D -->
+                <path d="M 88 98 Q 160 80 232 104 L 232 42 Q 160 56 88 38 Z" fill="rgba(114, 168, 232, 0.25)" />
+                <!-- Dashed x=a, x=b -->
+                <line x1="88" y1="132" x2="88" y2="98" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3" />
+                <line x1="232" y1="132" x2="232" y2="104" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3" />
+                <!-- Vertical boundaries -->
+                <line x1="88" y1="38" x2="88" y2="98" stroke="#181a24" stroke-width="1.5" />
+                <line x1="232" y1="42" x2="232" y2="104" stroke="#181a24" stroke-width="1.5" />
+                <!-- Bottom curve red, Top curve blue -->
+                <path d="M 88 98 Q 160 80 232 104" fill="none" stroke="#b81d24" stroke-width="2.6" />
+                <path d="M 88 38 Q 160 56 232 42" fill="none" stroke="#2b6cb0" stroke-width="2.6" />
+
+                <text x="160" y="76" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="19">D</text>
+                <text x="160" y="34" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="15" fill="#2b6cb0">Ψ₂(x)</text>
+                <text x="160" y="116" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="15" fill="#b81d24">Ψ₁(x)</text>
+                <text x="88" y="148" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="15">a</text>
+                <text x="232" y="148" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="15">b</text>
+              </svg>
+              <div style="background:#fff; border: 1.8px solid var(--beamer-structure); border-radius: 4px; padding: 6px 12px; font-size: 16.5px; text-align:center; width: 100%;">
+                $\displaystyle \iint_D f\,dA = \int_a^b\!\int_{{\color{#b81d24}\Psi_1(x)}}^{{\color{#2b6cb0}\Psi_2(x)}} f(x,y)\,dy\,dx$
+              </div>
+            </div>
+
+            <!-- Right: Type II -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 13px 16px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap: 6px;">
+              <div class="step-label teal">Región Tipo II (orden $dx\,dy$)</div>
+              <div style="font-size: 15.2px;">
+                $c \le y \le d \;\land\; {\color{#b81d24}\Psi_1(y)} \le x \le {\color{#2b6cb0}\Psi_2(y)}$
+              </div>
+              <svg viewBox="0 0 300 155" width="286" height="146" aria-label="Región elemental Tipo II">
+                <line x1="20" y1="132" x2="282" y2="132" stroke="#181a24" stroke-width="1.6" marker-end="url(#arr-black)" />
+                <line x1="42" y1="148" x2="42" y2="14" stroke="#181a24" stroke-width="1.6" marker-end="url(#arr-black)" />
+                <text x="288" y="137" font-family="STIX Two Text, serif" font-style="italic" font-size="15">x</text>
+                <text x="42" y="10" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="15">y</text>
+
+                <!-- Shaded region D -->
+                <path d="M 102 106 Q 82 68 104 32 L 222 32 Q 204 70 226 106 Z" fill="rgba(0, 150, 140, 0.18)" />
+                <!-- Dashed y=c, y=d -->
+                <line x1="42" y1="106" x2="102" y2="106" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3" />
+                <line x1="42" y1="32" x2="104" y2="32" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3" />
+                <!-- Horizontal boundaries -->
+                <line x1="102" y1="106" x2="226" y2="106" stroke="#181a24" stroke-width="1.5" />
+                <line x1="104" y1="32" x2="222" y2="32" stroke="#181a24" stroke-width="1.5" />
+                <!-- Left curve red, Right curve blue -->
+                <path d="M 102 106 Q 82 68 104 32" fill="none" stroke="#b81d24" stroke-width="2.6" />
+                <path d="M 226 106 Q 204 70 222 32" fill="none" stroke="#2b6cb0" stroke-width="2.6" />
+
+                <text x="158" y="75" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="19">D</text>
+                <text x="68" y="74" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="15" fill="#b81d24">Ψ₁(y)</text>
+                <text x="252" y="74" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="15" fill="#2b6cb0">Ψ₂(y)</text>
+                <text x="34" y="110" text-anchor="end" font-family="STIX Two Text, serif" font-style="italic" font-size="15">c</text>
+                <text x="34" y="37" text-anchor="end" font-family="STIX Two Text, serif" font-style="italic" font-size="15">d</text>
+              </svg>
+              <div style="background:#fff; border: 1.8px solid var(--beamer-teal); border-radius: 4px; padding: 6px 12px; font-size: 16.5px; text-align:center; width: 100%;">
+                $\displaystyle \iint_D f\,dA = \int_c^d\!\int_{{\color{#b81d24}\Psi_1(y)}}^{{\color{#2b6cb0}\Psi_2(y)}} f(x,y)\,dx\,dy$
+              </div>
+            </div>
+          </div>
+
+          <div class="warn-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15.2px;">
+              <strong>Regla de oro:</strong> los límites de la integral <strong>externa</strong> son siempre <strong>números constantes</strong>; la integral <strong>interna</strong> barre de curva a curva (piso→techo o izquierda→derecha).
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">2 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3: ¡EL ORDEN DE INTEGRACIÓN IMPORTA! (INTERACTIVO — Clase 19 pp. 9–11)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Cambio de orden de integración (Interactivo)"
+               data-notes="Interactivo (Clase 19): cambia el selector de Tipo I (dy dx) a Tipo II (dx dy) en tu teléfono! En el triángulo de clase, Tipo I obliga a partir en 2 integrales, mientras que Tipo II resuelve todo con 1 sola integral. Además, cambiar el orden salva cuando una primitiva no es elemental (ej. e^(x²)).">
+        <header class="slide-header">
+          <h2>¡El orden de integración importa!</h2>
+          <span class="header-tag">Clase 19 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive Triangle Region Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 6px;">
+              <canvas id="order-region-2d" aria-label="Comparación visual de orden dy dx vs dx dy en triángulo"></canvas>
+            </div>
+
+            <!-- Right: Dynamic formula + Tactical tips -->
+            <div style="display:flex; flex-direction:column; gap: 11px;">
+              <div class="step-card step-result" data-step="1" style="margin: 0; padding: 13px 16px; display:flex; flex-direction:column; align-items:center; gap: 9px;">
+                <div id="order-mode-title" class="step-label accent" style="font-size: 13.8px;">
+                  Orden dy dx (Tipo I) — obliga a partir D = D₁ ∪ D₂
+                </div>
+                <div id="order-formula-tex" style="background:#fff; border:1px solid #cfd2f0; border-radius:7px; padding: 10px 8px; width: 100%; text-align:center; font-size: 15.2px;">
+                  $\displaystyle \iint_D f\,dA = \int_{-1}^0\!\int_{-x}^{1} f\,dy\,dx + \int_0^1\!\int_{x}^{1} f\,dy\,dx$
+                </div>
+                <span id="order-mode-pill" class="status-pill-inline is-bad">2 integrales (más largo)</span>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 16px;">
+                <div class="step-label teal">2 motivos para invertir el orden en ayudantía</div>
+                <ul class="beamer-list" style="gap: 6px; margin: 4px 0 0;">
+                  <li style="font-size: 15px;"><strong>Geometría más simple:</strong> pasar de 2 regiones partidas a <strong>1 sola integral</strong>.</li>
+                  <li style="font-size: 15px;"><strong>Integrando sin primitiva elemental:</strong> ej. $\int e^{x^2}\,dx$ o $\int \frac{\sin x}{x}\,dx$ se destraban al integrar primero en $y$ (dibuja siempre $D$ antes de invertir!).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Mode Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="order-mode-slider">Orden en $D$:</label>
+            <input id="order-mode-slider" type="range" min="1" max="2" step="1" value="1" style="width: 155px;" />
+            <div id="order-mode-status" class="c-status-badge" style="min-width: 280px; font-size: 16px; font-weight: 700; color: var(--beamer-structure);">
+              Tipo I (dy dx) → 2 integrales
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">3 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4: APLICACIONES — ÁREA Y VOLUMEN (Clase 20 pp. 3 & 5)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Aplicaciones: área y volumen"
+               data-notes="Recordatorio rápido (Clase 20): las dos aplicaciones directas de integrales dobles: área de una región plana integrando f = 1, y volumen de un sólido integrando |f(x,y)| (con valor absoluto para no restar cuando la superficie queda bajo z = 0).">
+        <header class="slide-header">
+          <h2>Aplicaciones directas: Área y Volumen</h2>
+          <span class="header-tag">Clase 20 · Aplicaciones</span>
+        </header>
+
+        <div class="slide-body" style="padding: 16px 48px 54px; gap: 14px;">
+          <div class="two-col" style="align-items: stretch; gap: 24px; flex: 1;">
+            <!-- Left: Area -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 16px 20px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label accent">Aplicación 1: Área de una región compacta $D$</div>
+              <svg viewBox="0 0 260 135" width="248" height="128" aria-label="Área de una región plana D en el plano xy">
+                <!-- Tilted plane -->
+                <polygon points="48,46 218,32 232,102 36,118" fill="#f3f5fc" stroke="#c8cde2" stroke-width="1.2" />
+                <ellipse cx="132" cy="76" rx="64" ry="26" fill="rgba(68, 102, 224, 0.34)" stroke="#3333b3" stroke-width="2.2" />
+                <line x1="22" y1="86" x2="238" y2="64" stroke="#181a24" stroke-width="1.5" marker-end="url(#arr-black)" />
+                <line x1="132" y1="126" x2="132" y2="14" stroke="#181a24" stroke-width="1.5" marker-end="url(#arr-black)" />
+                <text x="148" y="83" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="22" fill="#1d2266">D</text>
+                <text x="140" y="22" font-family="STIX Two Text, serif" font-style="italic" font-size="15">z</text>
+              </svg>
+              <div style="font-size: 15.5px; text-align:center;">Tomando $f(x,y) = 1$ sobre $(x,y) \in D$:</div>
+              <div style="background:#fff; border: 2px solid var(--beamer-structure); border-radius: 4px; padding: 9px 18px; font-size: 19px; text-align:center;">
+                $\displaystyle A(D) = \iint_D 1\,dA = \iint_D dA$
+              </div>
+            </div>
+
+            <!-- Right: Volume -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 16px 20px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label teal">Aplicación 2: Volumen de un sólido $S$</div>
+              <svg viewBox="0 0 260 135" width="248" height="128" aria-label="Volumen bajo la superficie z = f(x,y) sobre D">
+                <!-- Base D -->
+                <ellipse cx="132" cy="96" rx="62" ry="22" fill="rgba(114, 168, 232, 0.34)" stroke="#3333b3" stroke-width="1.8" stroke-dasharray="5 3" />
+                <!-- Dome S above D -->
+                <path d="M 70 96 C 74 28, 190 28, 194 96" fill="rgba(226, 134, 98, 0.36)" stroke="#b84a24" stroke-width="2" />
+                <line x1="132" y1="126" x2="132" y2="12" stroke="#181a24" stroke-width="1.5" marker-end="url(#arr-black)" />
+                <text x="148" y="102" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="18" fill="#1d2266">D</text>
+                <text x="146" y="62" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="19" fill="#8f3212">S</text>
+                <text x="184" y="34" font-family="STIX Two Text, serif" font-style="italic" font-size="14.5" fill="#14161f">z = f(x,y)</text>
+              </svg>
+              <div style="font-size: 15.5px; text-align:center;">Limitado por $z = f(x,y)$ y el plano $xy$ ($z = 0$):</div>
+              <div style="background:#fff; border: 2px solid var(--beamer-teal); border-radius: 4px; padding: 9px 18px; font-size: 19px; text-align:center;">
+                $\displaystyle V(S) = \iint_D |f(x,y)|\,dA$
+              </div>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="3" style="padding: 10px 18px; text-align:center;">
+            <div style="font-size: 15.2px;">
+              <strong>Recuerda:</strong> el valor absoluto evita restar volumen cuando $f(x,y) < 0$. Entre dos superficies $g(x,y) \le f(x,y)$ sobre $D$, el volumen es $V = \iint_D \big(f(x,y) - g(x,y)\big)\,dA$.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">4 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5: MOTIVACIÓN CAMBIO DE VARIABLE — JACOBIANO (INTERACTIVO — Clase 20 pp. 7–11)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Por qué aparece el Jacobiano (Interactivo)"
+               data-notes="Interactivo (Clases 20 y 21): desliza t desde 0.0 hasta 1.0 en tu teléfono! Al transformar el cuadrado unitario D̂ ([0,1]², área 1) en el romboide D (área 2) mediante T(u,v) = (2u, u+v), el área se duplica exactamente por |det J_T| = 2. Por eso el Jacobiano corrige la integral.">
+        <header class="slide-header">
+          <h2>Motivación: ¿por qué aparece el Jacobiano?</h2>
+          <span class="header-tag">Clases 20 y 21 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive Morph Canvas D_hat -> D -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <canvas id="jacobian-morph-2d" aria-label="Deformación interactiva del cuadrado unitario al romboide escalando el área por 2"></canvas>
+            </div>
+
+            <!-- Right: Class parallelogram example (pp. 7-11) -->
+            <div style="display:flex; flex-direction:column; gap: 11px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 11px 16px;">
+                <div class="step-label accent">Transformar el romboide $D$ en un cuadrado $\widehat{D}$</div>
+                <div style="font-size: 15.2px; line-height: 1.55; margin-top: 3px;">
+                  $u = \dfrac{x}{2},\; v = y - \dfrac{x}{2} \iff (x,y) = (2u,\; u+v) = T(u,v)$<br />
+                  El romboide $D$ pasa al cuadrado $\widehat{D} = [0,1]\times[0,1]$, pero <strong>¡tienen distinta área!</strong>
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 11px 16px;">
+                <div class="step-label teal">Factor de escala local: el Jacobiano</div>
+                <div style="text-align:center; font-size: 16px; margin: 5px 0;">
+                  $\displaystyle \det J_T(u,v) = \begin{vmatrix} \frac{\partial x}{\partial u} & \frac{\partial x}{\partial v} \\[4pt] \frac{\partial y}{\partial u} & \frac{\partial y}{\partial v} \end{vmatrix} = \begin{vmatrix} 2 & 0 \\ 1 & 1 \end{vmatrix} = {\color{#b81d24}2}$
+                </div>
+              </div>
+
+              <div class="step-card step-result" data-step="3" style="margin: 0; padding: 10px 16px; text-align:center;">
+                <div style="font-size: 16.5px; font-weight: 700; color: #1b1e68;">
+                  $A(D) = {\color{#b81d24}|\det J_T|}\cdot A(\widehat{D}) = 2 \cdot 1 = 2$
+                </div>
+                <div style="font-size: 14px; color: #474d66; margin-top: 2px;">
+                  $|\det J_T(u,v)|$ mide cuánto estira o encoge $T$ el área de cada celda.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Morph Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="jacobian-t-slider">Deformación $T$:</label>
+            <input id="jacobian-t-slider" type="range" min="0.0" max="1.0" step="0.1" value="0.0" style="width: 185px;" />
+            <div id="jacobian-t-status" class="c-status-badge" style="min-width: 390px; font-size: 15.5px; white-space: nowrap;">
+              $t = 0.00 \implies \text{factor de área} = 1.00$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">5 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6: DIFEOMORFISMOS Y TEOREMA DE CAMBIO DE VARIABLE (Clase 20 pp. 12–13 & Clase 21 p. 7)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Difeomorfismo y Teorema de Cambio de Variable"
+               data-notes="Recordatorio central (Clases 20 y 21): para aplicar el Teorema de Cambio de Variable, T debe ser un difeomorfismo C¹ (en la práctica basta revisar inyectividad y J_T ≠ 0). Enfatizar el valor absoluto |det J_T(u,v)| en la fórmula.">
+        <header class="slide-header">
+          <h2>Difeomorfismos y Teorema de Cambio de Variable</h2>
+          <span class="header-tag">Clases 20 y 21 · Teorema</span>
+        </header>
+
+        <div class="slide-body" style="padding: 15px 46px 54px; gap: 13px;">
+          <!-- Step 1: Diffeomorphism & Easy Check -->
+          <div class="two-col" data-step="1" style="align-items: stretch; gap: 20px;">
+            <div class="step-card" style="margin: 0; padding: 12px 16px;">
+              <div class="step-label accent">Difeomorfismo de clase $\mathcal{C}^1$</div>
+              <div style="font-size: 15.5px; line-height: 1.52; margin-top: 3px;">
+                $T : U \to V$ es <strong>difeomorfismo $\mathcal{C}^1$</strong> si $T$ es <strong>biyectiva</strong> y tanto $T$ como $T^{-1}$ son de clase $\mathcal{C}^1$ (permite ir y volver sin perder información).
+              </div>
+            </div>
+
+            <div class="step-card step-teal" style="margin: 0; padding: 12px 16px;">
+              <div class="step-label teal">¿Cómo verificarlo rápido? (Criterio)</div>
+              <div style="font-size: 15.5px; line-height: 1.58; margin-top: 3px;">
+                <strong>1)</strong> $T$ es <strong>inyectiva</strong> ($T(u_1,v_1)=T(u_2,v_2) \Rightarrow (u_1,v_1)=(u_2,v_2)$).<br />
+                <strong>2)</strong> $\det J_T(u,v) \neq 0$.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Change of Variables Theorem -->
+          <div class="step-card step-result" data-step="2" style="margin: 0; padding: 14px 22px; flex: 1; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+            <div class="theorem-title-green" style="font-size: 17.5px;">Teorema (Cambio de variable — Lebesgue)</div>
+            <div style="font-size: 16px;">
+              Si $T : \widehat{D} \to D$, $(u,v) \mapsto \big(x(u,v), y(u,v)\big)$ es un <strong>difeomorfismo $\mathcal{C}^1$</strong> y $f$ es integrable en $D$, entonces:
+            </div>
+            <div style="background:#fff; border: 2px solid #222; border-radius: 3px; padding: 11px 16px; text-align:center; font-size: 18.5px;">
+              $\displaystyle \iint_D f(x,y)\,dx\,dy = \iint_{\widehat{D}} f\big(x(u,v),\, y(u,v)\big)\cdot{\color{#b81d24}|\det J_T(u,v)|}\,du\,dv$
+            </div>
+          </div>
+
+          <!-- Step 3: Crucial Absolute Value Warning -->
+          <div class="danger-banner" data-step="3" style="padding: 10px 16px; text-align:center;">
+            <div style="font-size: 15.2px;">
+              <strong>¡Nunca olvides el valor absoluto $|\det J_T|$!</strong> Si $\det J_T$ te da negativo (ej. $-2$), en la integral multiplicas por $|-2| = \mathbf{2}$.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">6 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7: TRUCO DEL JACOBIANO INVERSO Y RECETA (Clase 21 p. 9 — FINAL)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Truco: Jacobiano inverso y receta rápida"
+               data-notes="Última lámina del recordatorio (Clase 21 p. 9): cuando el cambio natural viene dado como u = u(x,y), v = v(x,y) (ej. u = y - x, v = y + x), no hace falta despejar x, y para el Jacobiano: calculamos det J_{T^-1} y usamos det J_T = 1 / det J_{T^-1}.">
+        <header class="slide-header">
+          <h2>Truco clave: el Jacobiano inverso</h2>
+          <span class="header-tag">Clase 21 · Atajo práctico</span>
+        </header>
+
+        <div class="slide-body" style="padding: 16px 48px 54px; gap: 14px;">
+          <!-- Step 1: Inverse Jacobian trick -->
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <div class="step-card" data-step="1" style="margin: 0; padding: 15px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">No siempre hace falta despejar $x(u,v), y(u,v)$</div>
+              <div style="font-size: 15.8px; line-height: 1.55;">
+                Si el cambio natural viene escrito al revés:
+                <div style="text-align:center; font-size: 17px; margin: 6px 0; color:#1b1e68;">
+                  $u = u(x,y), \qquad v = v(x,y)$
+                </div>
+                estamos mirando la <strong>inversa $T^{-1}$</strong>. Calculamos directo:
+                <div style="text-align:center; font-size: 17px; margin: 6px 0;">
+                  $\displaystyle \det J_{T^{-1}} = \begin{vmatrix} \dfrac{\partial u}{\partial x} & \dfrac{\partial u}{\partial y} \\[10pt] \dfrac{\partial v}{\partial x} & \dfrac{\partial v}{\partial y} \end{vmatrix}$
+                </div>
+              </div>
+              <div style="background:#fff; border: 2px solid var(--beamer-structure); border-radius: 4px; padding: 8px 12px; text-align:center; font-size: 18px; color:#b81d24; font-weight: 700;">
+                $\displaystyle \det J_T = \frac{1}{\det J_{T^{-1}}}$
+              </div>
+            </div>
+
+            <!-- Step 2: 4-step Ayudantía Recipe -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 15px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 10px;">
+              <div class="step-label teal">Receta en 4 pasos para cambio de variable</div>
+              <ul class="beamer-list" style="gap: 10px; margin: 0;">
+                <li style="font-size: 15.8px;"><strong>1) Elegir $u, v$:</strong> copia las expresiones que se repiten en las fronteras o el integrando (ej. $u=y-x,\; v=y+x$).</li>
+                <li style="font-size: 15.8px;"><strong>2) Reescribir la región $\widehat{D}$:</strong> transforma cada frontera de $D$ al plano $(u,v)$.</li>
+                <li style="font-size: 15.8px;"><strong>3) Hallar $|\det J_T|$:</strong> directo o usando $\big|\det J_{T^{-1}}\big|^{-1}$.</li>
+                <li style="font-size: 15.8px;"><strong>4) Integrar en $\widehat{D}$:</strong> reemplaza $f(x,y)$, multiplica por $|\det J_T|$ y aplica Fubini.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="3" style="padding: 10px 18px; text-align:center;">
+            <div style="font-size: 15.2px;">
+              <strong>Ejemplo rápido del truco:</strong> si $u = y-x$ y $v = y+x$, entonces $\det J_{T^{-1}} = \begin{vmatrix}-1 & 1\\ 1 & 1\end{vmatrix} = -2 \implies |\det J_T| = \mathbf{\frac{1}{2}}$ sin despejar nada.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">7 / 7</span>
+        </div>
+      </section>
+
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+  </main>
+
+  <nav id="hud" data-no-advance="true" aria-label="Controles de presentación">
+    <button class="hud-btn" id="btn-prev" title="Anterior (←)">‹</button>
+    <span class="hud-step-info" id="hud-counter">1 / 7</span>
+    <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">›</button>
+    <div class="hud-divider"></div>
+    <button class="hud-btn primary" id="btn-remote" title="Conectar teléfono (Tecla R)">
+      <span class="status-dot offline" id="hud-remote-dot"></span>
+      <span>Teléfono (QR)</span>
+    </button>
+    <button class="hud-btn" id="btn-overview" title="Vista general (O)">Vista</button>
+    <button class="hud-btn" id="btn-blackout" title="Pantalla negra (B)">Pausa</button>
+    <button class="hud-btn" id="btn-fullscreen" title="Pantalla completa (F)">⛶</button>
+  </nav>
+
+  <div id="blackout-overlay" title="Haz clic o presiona B para volver">
+    Pantalla en pausa — presiona B o toca tu teléfono para volver
+  </div>
+
+  <div class="modal-backdrop" id="remote-modal" data-no-advance="true" role="dialog" aria-modal="true" aria-labelledby="remote-modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="remote-modal-title">Conectar control remoto en tu teléfono</h3>
+        <button class="modal-close" id="btn-close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size: 15px; color: #44485c; line-height: 1.45;">
+          Escanea este <strong>código QR</strong> con la cámara de tu teléfono para pasar diapositivas, activar animaciones por clic, ver notas y usar el puntero láser.
+        </p>
+        <div id="qr-box">Generando QR…</div>
+        <div>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6c7085; margin-bottom: 4px;">
+            Código de sala
+          </div>
+          <div class="room-code-pill" id="room-code-display">----</div>
+        </div>
+        <div class="remote-url-row">
+          <input type="text" id="remote-url-input" readonly />
+          <button id="btn-copy-url">Copiar</button>
+        </div>
+        <div class="remote-status-box" id="remote-status-box">
+          Inicializando conexión WebRTC (PeerJS)…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overview-modal" data-no-advance="true">
+    <div class="overview-header">
+      <h3 style="font-size: 22px;">Vista general de diapositivas</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="hud-btn" href="../" style="text-decoration:none;">← Menú</a>
+        <button class="hud-btn" id="btn-close-overview">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script defer src="diagrams.js"></script>
+  <script defer src="../shared/app.js"></script>
+</body>
+</html>

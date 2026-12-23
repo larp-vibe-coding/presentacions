@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAT00225 — Resumen Clases 31, 32 y 33 (Presentación Interactiva)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#181a24" />
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b81d24" />
+      </marker>
+      <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#007777" />
+      </marker>
+    </defs>
+  </svg>
+
+  <main id="viewport" title="Haz clic para avanzar">
+    <div id="deck-stage">
+      <div id="laser-dot" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SLIDE 1: PORTADA
+           ================================================================= -->
+      <section class="slide slide-cover active"
+               data-title="Portada — MAT00225 (Clases 31, 32 y 33)"
+               data-notes="Recordatorio ágil de ayudantía sobre Clases 31, 32 y 33: campos conservativos e independencia de caminos (con deformador de trayectoria en vivo), criterio de rotacional nulo y contraejemplo del origen, Teorema de Green con subdivisión interactiva, Green en dominios con agujeros/singularidades y ruta táctica de elección.">
+        <div class="cover-banner">
+          <h1>Resumen Clases 31, 32 y 33</h1>
+        </div>
+
+        <div class="cover-visual">
+          <canvas id="cover-paraboloid" aria-label="Gráfica 3D de paraboloide z = x² + y²"></canvas>
+        </div>
+
+        <div class="cover-meta">
+          <div class="cover-topics">
+            <span class="cover-chip">Campos Conservativos</span>
+            <span class="cover-chip">Independencia de Caminos</span>
+            <span class="cover-chip">Teorema de Green</span>
+            <span class="cover-chip">Agujeros y Singularidades</span>
+          </div>
+          <div class="cover-course">Cálculo en Varias Variables · MAT00225</div>
+          <div class="cover-inst">
+            Departamento de Matemática<br />
+            Universidad Técnica Federico Santa María
+          </div>
+          <div class="cover-hint">Haz clic o usa → para revelar paso a paso · Tecla R para conectar tu teléfono</div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">1 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2: CAMPO GRADIENTE Y EQUIVALENCIAS (Clase 31 pp. 4–8)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Campos conservativos y equivalencias"
+               data-notes="Recordatorio (Clase 31): cuando F = ∇f (campo conservativo) sobre un abierto conexo Ω, el Teorema Fundamental reduce toda la integral de línea a f(B) - f(A). Enfatizar las 3 afirmaciones equivalentes.">
+        <header class="slide-header">
+          <h2>Campos conservativos y Teorema Fundamental</h2>
+          <span class="header-tag">Clase 31 · Equivalencias</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: Fundamental Theorem -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Si $\vec{F} = \nabla f$ (campo gradiente / conservativo)</div>
+              <div style="font-size: 15px; line-height: 1.55;">
+                Por regla de la cadena, $\nabla f(\vec{r}(t))\cdot\vec{r}^{\,\prime}(t) = \dfrac{d}{dt}\big\{f(\vec{r}(t))\big\}$, luego:
+              </div>
+              <div style="background:#fff; border:2px solid var(--beamer-structure); border-radius:4px; padding: 10px 10px; text-align:center; font-size: 17px;">
+                $\displaystyle \int_\gamma \vec{F}\cdot d\vec{r} = f\big(\vec{r}(b)\big) - f\big(\vec{r}(a)\big) = {\color{#b81d24}f(B) - f(A)}$
+              </div>
+              <div style="font-size: 14.6px; color:#363c59; text-align:center;">
+                ¡El trabajo solo depende del <strong>inicio $A$</strong> y del <strong>fin $B$</strong>, nunca de la forma de $\gamma$!
+              </div>
+            </div>
+
+            <!-- Right: The 3 Equivalences -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label teal">3 propiedades equivalentes (en $\Omega$ abierto y conexo)</div>
+              <ul class="beamer-list" style="gap: 10px; margin: 0;">
+                <li style="font-size: 15.5px;"><strong>1)</strong> $\vec{F}$ es <strong>conservativo</strong> ($\exists\, f$ potencial tal que $\vec{F} = \nabla f$).</li>
+                <li style="font-size: 15.5px;"><strong>2)</strong> $\displaystyle \int_\gamma \vec{F}\cdot d\vec{r}$ es <strong>independiente del camino</strong> entre $A$ y $B$.</li>
+                <li style="font-size: 15.5px;"><strong>3)</strong> $\displaystyle \oint_\gamma \vec{F}\cdot d\vec{r} = 0$ para <strong>toda curva cerrada</strong> $\gamma \subset \Omega$.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>¿Por qué pedimos $\Omega$ conexo?</strong> Para asegurar que cualquier par de puntos $A, B \in \Omega$ se pueda unir mediante un camino continuo dentro del dominio.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">2 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3: INDEPENDENCIA DE CAMINOS EN VIVO (INTERACTIVO — Clase 31)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Independencia de caminos en vivo (Interactivo)"
+               data-notes="Interactivo (Clase 31): deforma la curva γ desde A=(-1,0) hasta B=(2,0) con tu teléfono! Aunque la longitud de la trayectoria cambie drásticamente al doblar la curva hacia arriba o hacia abajo, como F=(x,y)=∇((x²+y²)/2) es conservativo, el trabajo ∫ F·dr vale SIEMPRE f(B)-f(A) = 1.50.">
+        <header class="slide-header">
+          <h2>Independencia de caminos en un campo conservativo</h2>
+          <span class="header-tag">Clase 31 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive Deformable Path in Conservative Field -->
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 5px;">
+              <canvas id="path-indep-2d" aria-label="Curva deformable entre A y B dentro de campo conservativo F=(x,y)"></canvas>
+            </div>
+
+            <!-- Right: Invariant work vs changing path length -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 11px 15px;">
+                <div class="step-label accent">Campo conservativo $\vec{F}(x,y) = (x,y)$</div>
+                <div style="font-size: 15px; line-height: 1.52; margin-top: 3px; text-align:center;">
+                  Potencial escalar: $f(x,y) = \dfrac{x^2+y^2}{2} \implies \nabla f = \vec{F}$
+                </div>
+              </div>
+
+              <div class="step-card step-result" data-step="2" style="margin: 0; padding: 11px 15px; display:flex; flex-direction:column; align-items:center; gap: 7px;">
+                <div class="step-label accent">Longitud cambia, pero el trabajo NO cambia</div>
+                <div id="path-work-tex" style="background:#fff; border:1px solid #cfd2f0; border-radius:6px; padding: 8px 8px; width:100%; text-align:center; font-size: 14.8px;">
+                  $W = f(2,0) - f(-1,0) = 1.50$
+                </div>
+                <span class="status-pill-inline is-ok">✓ Trabajo invariante: W = 1.50</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Path Bend Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="path-bend-slider">Deformación de $\gamma$:</label>
+            <input id="path-bend-slider" type="range" min="-1.6" max="1.6" step="0.4" value="1.2" style="width: 195px;" />
+            <div id="path-bend-status" class="c-status-badge" style="min-width: 340px; font-size: 15.5px; white-space: nowrap;">
+              $k = +1.2 \implies \ell(\gamma) = 3.79,\;\; W = 1.50$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">3 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4: VERIFICACIÓN DE CONSERVATIVO Y CONTRAEJEMPLO (Clase 31 pp. 9–10)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Verificación de campo conservativo y contraejemplo"
+               data-notes="Recordatorio crucial (Clase 31 pp. 9-10): para que rot(F)=0 implique que F es conservativo, el dominio Ω DEBE ser simplemente conexo (sin agujeros). Recordar el contraejemplo clásico F = (-y, x)/(x²+y²) en ℝ²\{(0,0)} cuya circulación es 2π ≠ 0.">
+        <header class="slide-header">
+          <h2>¿Cómo verificar si $\vec{F}$ es conservativo?</h2>
+          <span class="header-tag">Clase 31 · Criterio y trampa</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 44px 52px; gap: 11px;">
+          <div class="two-col" style="align-items: stretch; gap: 20px; flex: 1;">
+            <!-- Left: Simply Connected Criterion -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 13px 16px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 7px;">
+              <div class="step-label accent">Criterio (si $\Omega$ es <strong>simplemente conexo</strong> = sin agujeros)</div>
+              <svg viewBox="0 0 268 78" width="260" height="75" style="align-self:center;" aria-label="Comparación entre dominio simplemente conexo y dominio con agujero">
+                <path d="M 16 38 C 14 14, 106 14, 108 38 C 110 60, 18 60, 16 38 Z" fill="rgba(245, 179, 98, 0.42)" stroke="#c2741c" stroke-width="1.8" />
+                <text x="62" y="73" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="700" fill="#006666">Simplemente conexo ✓</text>
+
+                <path d="M 152 38 C 150 14, 246 14, 248 38 C 250 60, 154 60, 152 38 Z" fill="rgba(245, 179, 98, 0.42)" stroke="#c2741c" stroke-width="1.8" />
+                <circle cx="200" cy="38" r="10" fill="#ffffff" stroke="#b81d24" stroke-width="2" />
+                <text x="200" y="73" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="700" fill="#b81d24">Con agujero ✗</text>
+              </svg>
+              <div style="background:#fff; border:1.8px solid var(--beamer-structure); border-radius:4px; padding: 8px 8px; text-align:center; font-size: 15.2px; line-height: 1.65;">
+                En $\mathbb{R}^3$: $\;\vec{F}\text{ conservativo} \iff \nabla\times\vec{F} = \vec{0}$<br />
+                En $\mathbb{R}^2$: $\;\vec{F}\text{ conservativo} \iff \dfrac{\partial F_1}{\partial y} = \dfrac{\partial F_2}{\partial x}$
+              </div>
+            </div>
+
+            <!-- Right: Classic Counterexample -->
+            <div class="step-card" data-step="2" style="margin: 0; padding: 13px 16px; border-left-color: #b81d24; background: #fff7f7; display:flex; flex-direction:column; justify-content:space-evenly; gap: 6px;">
+              <div class="step-label" style="color:#b81d24;">Contraejemplo clásico (sin simple conexidad)</div>
+              <div style="font-size: 14.8px; text-align:center;">
+                En $\Omega = \mathbb{R}^2 \setminus \{(0,0)\}$ (tiene un <strong>agujero</strong> en $(0,0)$):
+                <div style="margin: 5px 0; font-size: 15.5px; color:#1b1e68;">
+                  $\displaystyle \vec{F}(x,y) = \left(\frac{-y}{x^2+y^2},\;\; \frac{x}{x^2+y^2}\right)$
+                </div>
+              </div>
+              <div style="font-size: 14.5px; line-height: 1.52;">
+                • Cumple $\dfrac{\partial F_1}{\partial y} = \dfrac{y^2-x^2}{(x^2+y^2)^2} = \dfrac{\partial F_2}{\partial x}$.<br />
+                • <strong>PERO</strong> sobre el círculo unitario $\gamma$: $\displaystyle \oint_\gamma \vec{F}\cdot d\vec{r} = {\color{#b81d24}2\pi \neq 0}$!<br />
+                $\implies \vec{F}$ <strong>NO es conservativo</strong> en $\mathbb{R}^2\setminus\{(0,0)\}$.
+              </div>
+            </div>
+          </div>
+
+          <div class="danger-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>Moraleja de examen:</strong> si $\Omega$ tiene agujeros o singularidades, solo vale $\vec{F}\text{ conservativo} \implies \nabla\times\vec{F}=\vec{0}$ (el recíproco puede fallar).
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">4 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5: TEOREMA DE GREEN — SUBDIVISIÓN INTERACTIVA (Clase 32 pp. 6–16)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Teorema de Green: cancelación interna (Interactivo)"
+               data-notes="Interactivo (Clase 32): sube el nivel de subdivisión de 1 a 4 en tu teléfono! Muestra visualmente la construcción de clase: al partir R en 2, 4 y n subregiones antihorarias, los cortes internos se cancelan en sentidos opuestos y cada microcelda aporta (∂F₂/∂x − ∂F₁/∂y) ΔA.">
+        <header class="slide-header">
+          <h2>Teorema de Green: de la frontera $C$ al interior $R$</h2>
+          <span class="header-tag">Clase 32 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive Green Subdivision Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 5px;">
+              <canvas id="green-grid-2d" aria-label="Subdivisión interactiva de una región R mostrando cancelación de bordes internos en el Teorema de Green"></canvas>
+            </div>
+
+            <!-- Right: Green's Theorem Box + Dynamic Step Explanation -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card step-result" data-step="1" style="margin: 0; padding: 12px 15px;">
+                <div class="theorem-title-green" style="font-size: 16px; margin-bottom: 5px;">Teorema de Green ($R$ simplemente conexo)</div>
+                <div style="background:#fff; border:2px solid #222; border-radius:3px; padding: 8px 6px; text-align:center; font-size: 16.5px;">
+                  $\displaystyle \oint_{\color{#b81d24}C} \vec{F}\cdot d\vec{r} = \iint_{\color{#b81d24}R} \left(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y}\right) dA$
+                </div>
+                <div style="font-size: 13.6px; color:#474d66; text-align:center; margin-top: 5px;">
+                  Hipótesis: $\vec{F}\in\mathcal{C}^1(R)$ y $C=\partial R$ cerrada simple orientada <strong>antihorario</strong>.
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 11px 15px;">
+                <div id="green-step-title" class="step-label teal">Etapa 1 · Frontera original C</div>
+                <div id="green-step-desc" style="font-size: 14.6px; line-height: 1.5; margin-top: 3px;">
+                  Recorremos la curva cerrada $C$ en sentido antihorario dejando la región $R$ a nuestra izquierda.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Subdivision Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="green-subdiv-slider">Construcción:</label>
+            <input id="green-subdiv-slider" type="range" min="1" max="4" step="1" value="1" style="width: 185px;" />
+            <div id="green-subdiv-status" class="c-status-badge" style="min-width: 315px; font-size: 15.5px; font-weight:700; color: var(--beamer-structure);">
+              1 · Región R completa (borde C)
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">5 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6: GREEN II — AGUJEROS Y SINGULARIDADES (Clase 33 pp. 4–12)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Green II: agujeros y singularidades"
+               data-notes="Recordatorio clave (Clase 33): cuando hay agujeros o una singularidad dentro de C, cortamos R en piezas simplemente conexas y restamos las integrales sobre las curvas interiores C_i (todas orientadas en sentido antihorario). Es la técnica estrella para certámenes.">
+        <header class="slide-header">
+          <h2>Teorema de Green II: agujeros y singularidades</h2>
+          <span class="header-tag">Clase 33 · Multiplemente conexos</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 44px 52px; gap: 11px;">
+          <div class="two-col" style="align-items: stretch; gap: 20px; flex: 1;">
+            <!-- Left: Multiply connected Green -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 13px 16px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Dominios con $n$ agujeros (todos los bordes antihorarios)</div>
+              <div style="font-size: 14.8px; line-height: 1.52;">
+                Al cortar $R$ en subregiones sin agujeros, los cortes internos se cancelan y cada borde interior $C_i$ queda <em>horario</em>; al <strong>invertir su signo</strong> (dejándolos antihorarios):
+              </div>
+              <div style="background:#fff; border:2px solid var(--beamer-structure); border-radius:4px; padding: 9px 8px; text-align:center; font-size: 15.2px;">
+                $\displaystyle \oint_C \vec{F}\cdot d\vec{r} - \sum_{i=1}^n \oint_{C_i} \vec{F}\cdot d\vec{r} = \iint_R \left(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y}\right) dA$
+              </div>
+            </div>
+
+            <!-- Right: Singularity Trick + SVG -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 13px 16px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 6px;">
+              <div class="step-label teal">Aplicación estrella: aislar una singularidad</div>
+              <svg viewBox="0 0 264 114" width="254" height="110" aria-label="Aislando una singularidad dentro de C con una curva interior C_int">
+                <!-- Outer region R -->
+                <path d="M 38 62 C 34 22, 108 18, 134 24 C 176 12, 224 24, 226 60 C 228 96, 174 102, 136 86 C 98 104, 42 96, 38 62 Z"
+                      fill="rgba(220, 92, 92, 0.22)" stroke="#b81d24" stroke-width="2.2" />
+                <!-- Outer CCW arrow hint -->
+                <path d="M 192 22 A 50 38 0 0 1 224 52" fill="none" stroke="#181a24" stroke-width="1.8" marker-start="url(#arr-black)" />
+                <!-- Inner circle hole C_int -->
+                <circle cx="132" cy="56" r="19" fill="#ffffff" stroke="#007777" stroke-width="2.2" />
+                <path d="M 116 45 A 22 22 0 0 1 148 45" fill="none" stroke="#007777" stroke-width="1.6" marker-start="url(#arr-teal)" />
+                <!-- Singularity point -->
+                <circle cx="132" cy="56" r="4.2" fill="#181a24" />
+
+                <text x="86" y="34" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="17" fill="#b81d24">C</text>
+                <text x="190" y="70" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="17" fill="#b81d24">R</text>
+                <text x="156" y="54" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="14" fill="#006666">C_int</text>
+                <text x="132" y="109" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="700" fill="#181a24">Singularidad encerrada por C_int (antihorario)</text>
+              </svg>
+              <div style="background:#fff; border:1.8px solid var(--beamer-teal); border-radius:4px; padding: 7px 8px; width:100%; text-align:center; font-size: 14.5px;">
+                $\displaystyle \oint_C \vec{F}\cdot d\vec{r} = \iint_R \left(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\right) dA + \oint_{C_{\text{int}}} \vec{F}\cdot d\vec{r}$
+              </div>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>Superpoder en certámenes:</strong> elige $C_{\text{int}}$ como una <strong>circunferencia pequeña</strong> centrada en la singularidad. Si fuera de ella $\frac{\partial F_2}{\partial x} = \frac{\partial F_1}{\partial y}$, la integral doble es $0$ y reemplazas una curva fea $C$ por una circunferencia fácil!
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">6 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7: RUTA TÁCTICA PARA INTEGRALES DE LÍNEA (Clase 33 p. 15 — FINAL)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Ruta táctica para calcular ∫ F · dr"
+               data-notes="Última lámina del recordatorio (Clase 33 p. 15): orden de ataque recomendado ante cualquier integral de línea de 2do tipo en ayudantía: 1) revisar si F es conservativo; 2) si es cerrada plana, usar Green (simple o con agujeros); 3) en último caso parametrizar.">
+        <header class="slide-header">
+          <h2>Ruta táctica: ¿cómo atacar $\int_\gamma \vec{F}\cdot d\vec{r}$ en ayudantía?</h2>
+          <span class="header-tag">Clase 33 · Árbol de decisión</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 11px;">
+          <!-- Step 1 -->
+          <div class="step-card" data-step="1" style="margin: 0; padding: 11px 18px; display:flex; align-items:center; justify-content:space-between; gap: 18px;">
+            <div style="flex: 1;">
+              <div class="step-label accent">1. Primero prueba si $\vec{F}$ es conservativo</div>
+              <div style="font-size: 14.8px; line-height: 1.48; margin-top: 2px;">
+                Revisa si $\nabla\times\vec{F}=\vec{0}$ en un abierto <strong>simplemente conexo</strong> que contenga a $\gamma$. Si es así, halla el potencial $f$:
+              </div>
+            </div>
+            <div style="background:#fff; border:1.8px solid var(--beamer-structure); border-radius:4px; padding: 8px 14px; font-size: 16px; white-space: nowrap;">
+              $\displaystyle \int_\gamma \vec{F}\cdot d\vec{r} = f(P_{\text{final}}) - f(P_{\text{inicial}})$
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 11px 18px; display:flex; align-items:center; justify-content:space-between; gap: 18px;">
+            <div style="flex: 1;">
+              <div class="step-label teal">2. Si no es conservativo y $\gamma$ es plana cerrada → Green</div>
+              <div style="font-size: 14.8px; line-height: 1.48; margin-top: 2px;">
+                Usa Green simple (o resta agujeros $C_i$ si hay singularidades). <em>Tip:</em> si $\gamma$ es abierta pero casi cerrada, ciérrala con un segmento auxiliar y luego réstalo.
+              </div>
+            </div>
+            <div style="background:#fff; border:1.8px solid var(--beamer-teal); border-radius:4px; padding: 8px 14px; font-size: 15.5px; white-space: nowrap;">
+              $\displaystyle \oint_C \vec{F}\cdot d\vec{r} - \sum \oint_{C_i}\vec{F}\cdot d\vec{r} = \iint_R \left(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\right) dA$
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card step-result" data-step="3" style="margin: 0; padding: 11px 18px; display:flex; align-items:center; justify-content:space-between; gap: 18px;">
+            <div style="flex: 1;">
+              <div class="step-label accent">3. Si nada simplifica → Definición directa</div>
+              <div style="font-size: 14.8px; line-height: 1.48; margin-top: 2px;">
+                Cuando la doble integral resulta más fea o la curva vive en $\mathbb{R}^3$ sin ser cerrada, parametriza $\vec{r}(t)$ respetando el sentido:
+              </div>
+            </div>
+            <div style="background:#fff; border:1.8px solid #525770; border-radius:4px; padding: 8px 14px; font-size: 16px; white-space: nowrap;">
+              $\displaystyle \int_\gamma \vec{F}\cdot d\vec{r} = \int_a^b \vec{F}\big(\vec{r}(t)\big)\cdot\vec{r}^{\,\prime}(t)\,dt$
+            </div>
+          </div>
+
+          <div class="warn-banner" data-step="4" style="padding: 8px 16px; text-align:center;">
+            <div style="font-size: 14.8px;">
+              <strong>Antes de celebrar con Green:</strong> confirma <strong>sentido antihorario</strong> (si viene horario, cambia el signo!) y chequea <strong>denominadores = 0</strong> dentro de $R$.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">7 / 7</span>
+        </div>
+      </section>
+
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+  </main>
+
+  <nav id="hud" data-no-advance="true" aria-label="Controles de presentación">
+    <button class="hud-btn" id="btn-prev" title="Anterior (←)">‹</button>
+    <span class="hud-step-info" id="hud-counter">1 / 7</span>
+    <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">›</button>
+    <div class="hud-divider"></div>
+    <button class="hud-btn primary" id="btn-remote" title="Conectar teléfono (Tecla R)">
+      <span class="status-dot offline" id="hud-remote-dot"></span>
+      <span>Teléfono (QR)</span>
+    </button>
+    <button class="hud-btn" id="btn-overview" title="Vista general (O)">Vista</button>
+    <button class="hud-btn" id="btn-blackout" title="Pantalla negra (B)">Pausa</button>
+    <button class="hud-btn" id="btn-fullscreen" title="Pantalla completa (F)">⛶</button>
+  </nav>
+
+  <div id="blackout-overlay" title="Haz clic o presiona B para volver">
+    Pantalla en pausa — presiona B o toca tu teléfono para volver
+  </div>
+
+  <div class="modal-backdrop" id="remote-modal" data-no-advance="true" role="dialog" aria-modal="true" aria-labelledby="remote-modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="remote-modal-title">Conectar control remoto en tu teléfono</h3>
+        <button class="modal-close" id="btn-close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size: 15px; color: #44485c; line-height: 1.45;">
+          Escanea este <strong>código QR</strong> con la cámara de tu teléfono para pasar diapositivas, activar animaciones por clic, ver notas y usar el puntero láser.
+        </p>
+        <div id="qr-box">Generando QR…</div>
+        <div>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6c7085; margin-bottom: 4px;">
+            Código de sala
+          </div>
+          <div class="room-code-pill" id="room-code-display">----</div>
+        </div>
+        <div class="remote-url-row">
+          <input type="text" id="remote-url-input" readonly />
+          <button id="btn-copy-url">Copiar</button>
+        </div>
+        <div class="remote-status-box" id="remote-status-box">
+          Inicializando conexión WebRTC (PeerJS)…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overview-modal" data-no-advance="true">
+    <div class="overview-header">
+      <h3 style="font-size: 22px;">Vista general de diapositivas</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="hud-btn" href="../" style="text-decoration:none;">← Menú</a>
+        <button class="hud-btn" id="btn-close-overview">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script defer src="diagrams.js"></script>
+  <script defer src="../shared/app.js"></script>
+</body>
+</html>

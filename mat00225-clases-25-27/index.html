@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAT00225 — Resumen Clases 25 y 27 (Presentación Interactiva)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#181a24" />
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b81d24" />
+      </marker>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3333b3" />
+      </marker>
+    </defs>
+  </svg>
+
+  <main id="viewport" title="Haz clic para avanzar">
+    <div id="deck-stage">
+      <div id="laser-dot" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SLIDE 1: PORTADA
+           ================================================================= -->
+      <section class="slide slide-cover active"
+               data-title="Portada — MAT00225 (Clases 25 y 27)"
+               data-notes="Recordatorio ágil de ayudantía sobre Clases 25 y 27 (se omite Clase 26 de Precertamen): coordenadas esféricas y barrido 3D interactivo del ángulo φ, funciones vectoriales, hélice 3D con velocidad tangente interactiva, propiedades de curvas y parametrizaciones clave.">
+        <div class="cover-banner">
+          <h1>Resumen Clases 25 y 27</h1>
+        </div>
+
+        <div class="cover-visual">
+          <canvas id="cover-paraboloid" aria-label="Gráfica 3D de paraboloide z = x² + y²"></canvas>
+        </div>
+
+        <div class="cover-meta">
+          <div class="cover-topics">
+            <span class="cover-chip">Coordenadas Esféricas</span>
+            <span class="cover-chip">Jacobiano ρ² sen φ</span>
+            <span class="cover-chip">Funciones Vectoriales</span>
+            <span class="cover-chip">Parametrización de Curvas</span>
+          </div>
+          <div class="cover-course">Cálculo en Varias Variables · MAT00225</div>
+          <div class="cover-inst">
+            Departamento de Matemática<br />
+            Universidad Técnica Federico Santa María
+          </div>
+          <div class="cover-hint">Haz clic o usa → para revelar paso a paso · Tecla R para conectar tu teléfono</div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">1 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2: COORDENADAS ESFÉRICAS EN R³ (Clase 25 pp. 6–8)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Coordenadas esféricas en ℝ³"
+               data-notes="Recordatorio (Clase 25): en coordenadas esféricas usamos el radio ρ desde el origen, el ángulo polar θ en xy y el ángulo φ medido desde el eje +z. Insistir en el dominio φ ∈ [0, π) y el Jacobiano ρ² sen φ.">
+        <header class="slide-header">
+          <h2>Coordenadas esféricas en $\mathbb{R}^3$</h2>
+          <span class="header-tag">Clase 25 · Difeomorfismo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: Formulas & Domains -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Transformación $T: (0,+\infty)\times[0,2\pi)\times[0,\pi) \to \mathbb{R}^3$</div>
+              <div style="text-align:center; font-size: 17px; color:#1b1e68;">
+                $\begin{cases} x = \rho\cos\theta\sin\varphi \\ y = \rho\sin\theta\sin\varphi \\ z = \rho\cos\varphi \end{cases}$
+              </div>
+              <div style="font-size: 14.8px; line-height: 1.55;">
+                <strong>Relaciones clave para traducir superficies:</strong><br />
+                • $x^2 + y^2 + z^2 = \rho^2$ (esferas centradas en el origen).<br />
+                • $\sqrt{x^2 + y^2} = \rho\sin\varphi \implies \tan\varphi = \dfrac{\sqrt{x^2+y^2}}{z}$ (conos).
+              </div>
+              <div style="background:#fff; border:2px solid var(--beamer-structure); border-radius:4px; padding: 8px 10px; text-align:center; font-size: 16.5px;">
+                $\det J_T = {\color{#b81d24}\rho^2\sin\varphi} \;\implies\; dV = {\color{#b81d24}\rho^2\sin\varphi}\,d\rho\,d\theta\,d\varphi$
+              </div>
+            </div>
+
+            <!-- Right: Geometric SVG + Integral box -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label teal">Geometría de $(\rho, \theta, \varphi)$</div>
+              <svg viewBox="0 0 270 165" width="262" height="158" aria-label="Representación geométrica de coordenadas esféricas (ρ, θ, φ)">
+                <!-- Axes -->
+                <line x1="94" y1="112" x2="94" y2="14" stroke="#181a24" stroke-width="1.6" marker-end="url(#arr-black)" />
+                <line x1="94" y1="112" x2="236" y2="122" stroke="#181a24" stroke-width="1.6" marker-end="url(#arr-black)" />
+                <line x1="94" y1="112" x2="28" y2="152" stroke="#181a24" stroke-width="1.6" marker-end="url(#arr-black)" />
+                <text x="82" y="18" font-family="STIX Two Text, serif" font-style="italic" font-size="15">z</text>
+                <text x="242" y="126" font-family="STIX Two Text, serif" font-style="italic" font-size="15">y</text>
+                <text x="16" y="156" font-family="STIX Two Text, serif" font-style="italic" font-size="15">x</text>
+
+                <!-- Dashed projection on xy -->
+                <line x1="176" y1="42" x2="176" y2="136" stroke="#5d637a" stroke-width="1.4" stroke-dasharray="4 3" />
+                <line x1="94" y1="112" x2="176" y2="136" stroke="#b81d24" stroke-width="1.8" stroke-dasharray="4 3" />
+                <!-- Dashed height to z -->
+                <line x1="94" y1="42" x2="176" y2="42" stroke="#9aa0b8" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Angle phi from +z -->
+                <path d="M 94 74 A 38 38 0 0 1 122 88" fill="none" stroke="#b81d24" stroke-width="2.1" />
+                <text x="108" y="68" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="16" fill="#b81d24">φ</text>
+
+                <!-- Angle theta from +x in xy plane -->
+                <path d="M 68 128 A 32 16 0 0 0 124 121" fill="none" stroke="#007777" stroke-width="2.1" />
+                <text x="90" y="144" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="15.5" fill="#007777">θ</text>
+
+                <!-- Vector rho -->
+                <line x1="94" y1="112" x2="173" y2="45" stroke="#b81d24" stroke-width="2.7" marker-end="url(#arr-red)" />
+                <circle cx="176" cy="42" r="4.8" fill="#b81d24" />
+                <text x="142" y="68" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="16.5" fill="#b81d24">ρ</text>
+                <text x="184" y="42" font-family="STIX Two Text, serif" font-weight="700" font-size="14" fill="#9b181f">P(ρ, θ, φ)</text>
+                <text x="184" y="96" font-family="STIX Two Text, serif" font-style="italic" font-size="13.5" fill="#474d66">z = ρ cos φ</text>
+              </svg>
+              <div style="background:#fff; border:1.8px solid var(--beamer-teal); border-radius:4px; padding: 7px 10px; width:100%; text-align:center; font-size: 14.8px;">
+                $\displaystyle \iiint_T f\,dV = \iiint_{\widehat{T}} f(\rho,\theta,\varphi)\,{\color{#b81d24}\rho^2\sin\varphi}\,d\rho\,d\theta\,d\varphi$
+              </div>
+            </div>
+          </div>
+
+          <div class="danger-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>¡Ojo con $\varphi$!</strong> Siempre se mide <strong>desde el eje $+z$ hacia abajo</strong>: $\varphi=0$ (polo norte), $\varphi=\pi/2$ (plano $xy$), $\varphi=\pi$ (polo sur).
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">2 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3: BARRIENDO EL CONO ESFÉRICO (INTERACTIVO — Clase 25 pp. 9–12)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Barrido en coordenadas esféricas (Interactivo)"
+               data-notes="Interactivo (Clase 25): mueve el ángulo φ en tu teléfono! Observa cómo el sólido T dentro de la esfera ρ ≤ 1 se barre con 3 variables limpias: radio ρ desde el origen, giro completo θ en xy y abertura φ desde +z. En φ = 45° (π/4) obtienes exacto el cono de clase con volumen (π/3)(2 - √2).">
+        <header class="slide-header">
+          <h2>Construcción de límites esféricos: $(\rho, \theta, \varphi)$</h2>
+          <span class="header-tag">Clase 25 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive 3D Spherical Cone-Cap Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 5px;">
+              <canvas id="spherical-3d" aria-label="Sólido esférico interactivo variando el ángulo máximo φ desde el eje z"></canvas>
+            </div>
+
+            <!-- Right: 3-variable bounds & live volume -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 11px 15px;">
+                <div class="step-label accent">Las 3 variables que cubren el sólido $T$</div>
+                <ul class="beamer-list" style="gap: 5px; margin: 4px 0 0;">
+                  <li style="font-size: 14.8px;"><strong>1) Radio $\rho$:</strong> desde el origen hasta la esfera $\implies 0 \le \rho \le 1$.</li>
+                  <li style="font-size: 14.8px;"><strong>2) Giro $\theta$:</strong> sombra circular completa en $xy \implies 0 \le \theta < 2\pi$.</li>
+                  <li style="font-size: 14.8px;"><strong>3) Colatitud $\varphi$:</strong> barre desde $+z$ hasta el borde del cono.</li>
+                </ul>
+              </div>
+
+              <div class="step-card step-result" data-step="2" style="margin: 0; padding: 11px 15px; display:flex; flex-direction:column; gap: 6px;">
+                <div class="step-label accent">Integral y volumen para el ángulo actual</div>
+                <div id="sph-formula-tex" style="background:#fff; border:1px solid #cfd2f0; border-radius:6px; padding: 8px 8px; text-align:center; font-size: 15px;">
+                  $\displaystyle V = \int_0^{\pi/4}\!\int_0^{2\pi}\!\int_0^1 \rho^2\sin\varphi\,d\rho\,d\theta\,d\varphi$
+                </div>
+                <div id="sph-cue-text" style="font-size: 13.8px; color:#3c425a; text-align:center;">
+                  En $\varphi = \pi/4$: cono $z = \sqrt{x^2+y^2}$ (ejemplo de Clase 25).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Phi Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="sph-phi-slider">Abertura $\varphi_{\max}$:</label>
+            <input id="sph-phi-slider" type="range" min="15" max="90" step="15" value="45" style="width: 185px;" />
+            <div id="sph-phi-status" class="c-status-badge" style="min-width: 340px; font-size: 15.5px; white-space: nowrap;">
+              $\varphi \in [0,\; \pi/4] \implies V = \frac{\pi}{3}(2-\sqrt{2})$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">3 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4: FUNCIONES VECTORIALES Y CURVAS (Clase 27 pp. 2–7)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Funciones vectoriales y curvas en ℝ³"
+               data-notes="Recordatorio (Clase 27): las curvas paramétricas y las rectas en ℝ³ son casos particulares de funciones vectoriales r: I → ℝⁿ que dependen de 1 solo parámetro t. Diferenciar la parametrización (función r(t)) de la traza (conjunto geométrico de puntos).">
+        <header class="slide-header">
+          <h2>Funciones vectoriales y curvas parametrizadas</h2>
+          <span class="header-tag">Clase 27 · Definiciones</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: Definitions -->
+            <div style="display:flex; flex-direction:column; gap: 11px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 12px 16px;">
+                <div class="theorem-title-green" style="font-size: 16.5px; margin-bottom: 5px;">Función vectorial (1 parámetro $t$)</div>
+                <div style="font-size: 15.2px; line-height: 1.52;">
+                  Unifica curvas paramétricas y rectas en un solo concepto:
+                </div>
+                <div style="text-align:center; font-size: 16.2px; margin-top: 6px; color:#1b1e68;">
+                  $\vec{r}: I \subset \mathbb{R} \to \mathbb{R}^n, \qquad t \mapsto \vec{r}(t) = \big(f_1(t),\, f_2(t),\, \dots,\, f_n(t)\big)$
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 16px;">
+                <div class="step-label teal">Curva $\gamma$, parametrización y traza</div>
+                <ul class="beamer-list" style="gap: 6px; margin: 4px 0 0;">
+                  <li style="font-size: 14.8px;"><strong>Curva $\gamma \subseteq \mathbb{R}^3$:</strong> subconjunto <em>dirigido</em> de puntos con una función continua $\vec{r}: [a,b] \to \mathbb{R}^3$ tal que $\vec{r}([a,b]) = \gamma$.</li>
+                  <li style="font-size: 14.8px;"><strong>Traza:</strong> el dibujo geométrico $\{\vec{P} \in \mathbb{R}^3 : \exists\, t\in[a,b],\; \vec{P} = \vec{r}(t)\}$. Una misma traza admite <em>muchas</em> parametrizaciones.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right: Clean 3D curve SVG + Motivation -->
+            <div class="step-card step-result" data-step="3" style="margin: 0; padding: 14px 16px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Interpretación geométrica y física</div>
+              <svg viewBox="0 0 280 165" width="272" height="160" aria-label="Curva γ en ℝ³ con vector posición r(t₀)">
+                <line x1="78" y1="112" x2="78" y2="16" stroke="#181a24" stroke-width="1.5" marker-end="url(#arr-black)" />
+                <line x1="78" y1="112" x2="258" y2="112" stroke="#181a24" stroke-width="1.5" marker-end="url(#arr-black)" />
+                <line x1="78" y1="112" x2="26" y2="152" stroke="#181a24" stroke-width="1.5" marker-end="url(#arr-black)" />
+                <text x="66" y="20" font-family="STIX Two Text, serif" font-style="italic" font-size="14.5">z</text>
+                <text x="263" y="116" font-family="STIX Two Text, serif" font-style="italic" font-size="14.5">y</text>
+                <text x="14" y="156" font-family="STIX Two Text, serif" font-style="italic" font-size="14.5">x</text>
+
+                <!-- 3D space curve gamma -->
+                <path d="M 102 58 C 122 54, 134 56, 146 66 C 162 80, 148 118, 174 128 C 200 138, 212 94, 238 64"
+                      fill="none" stroke="#14161f" stroke-width="2.4" />
+                <!-- Direction arrowhead along curve -->
+                <line x1="226" y1="78" x2="235" y2="68" stroke="#14161f" stroke-width="2.4" marker-end="url(#arr-black)" />
+
+                <!-- Position vector r(t0) -->
+                <line x1="78" y1="112" x2="132" y2="62" stroke="#3333b3" stroke-width="2.3" marker-end="url(#arr-blue)" />
+                <circle cx="136" cy="59" r="5" fill="#2b6cb0" stroke="#14161f" stroke-width="1.4" />
+
+                <text x="122" y="43" font-family="STIX Two Text, serif" font-size="14" fill="#14161f">P₀ = (x₀, y₀, z₀)</text>
+                <text x="112" y="95" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="15.5" fill="#3333b3">r(t₀)</text>
+                <text x="242" y="58" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="18" fill="#14161f">γ</text>
+              </svg>
+              <div style="font-size: 14.8px; text-align:center; line-height:1.45; color:#2f344d;">
+                <strong>¿Hacia dónde vamos?</strong> Parametrizar $\gamma$ es el paso 1 para calcular longitudes, masas de alambres y el <strong>trabajo de un campo de fuerzas</strong> a lo largo de trayectorias en $\mathbb{R}^3$.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">4 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5: HÉLICE 3D — POSICIÓN Y VELOCIDAD TANGENTE (INTERACTIVO)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Hélice 3D: posición r(t) y velocidad r'(t) (Interactivo)"
+               data-notes="Interactivo (Clase 27): mueve el parámetro t en tu teléfono para desplazar la partícula a lo largo de la hélice circular r(t) = (cos t, sen t, t/2). Observa que el vector azul r(t) indica la posición desde el origen y el vector rojo r'(t) siempre es tangente a la curva y nunca se anula (curva regular!).">
+        <header class="slide-header">
+          <h2>Curva en $\mathbb{R}^3$: posición $\vec{r}(t)$ y velocidad $\vec{r}^{\,\prime}(t)$</h2>
+          <span class="header-tag">Clase 27 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive 3D Helix Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 5px;">
+              <canvas id="helix-3d" aria-label="Hélice circular 3D interactiva mostrando r(t) y vector tangente r'(t)"></canvas>
+            </div>
+
+            <!-- Right: Live readout of r(t) and r'(t) -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 11px 16px;">
+                <div class="step-label accent">Hélice circular regular ($t \in [0, 2\pi]$)</div>
+                <div style="font-size: 15.2px; line-height: 1.65; margin-top: 4px; text-align:center;">
+                  ${\color{#3333b3}\vec{r}(t) = (\cos t,\; \sin t,\; \tfrac{t}{2})}$<br />
+                  ${\color{#b81d24}\vec{r}^{\,\prime}(t) = (-\sin t,\; \cos t,\; \tfrac{1}{2})}$
+                </div>
+              </div>
+
+              <div class="step-card step-result" data-step="2" style="margin: 0; padding: 11px 16px; display:flex; flex-direction:column; gap: 6px;">
+                <div class="step-label accent">Vectores en el instante actual</div>
+                <div id="helix-vec-tex" style="background:#fff; border:1px solid #cfd2f0; border-radius:6px; padding: 8px 8px; text-align:center; font-size: 14.8px;">
+                  $\vec{r}(t),\; \vec{r}^{\,\prime}(t)$
+                </div>
+                <div style="font-size: 14.2px; color:#3c425a; text-align:center;">
+                  Rapidez constante $\|\vec{r}^{\,\prime}(t)\| = \sqrt{1 + \frac{1}{4}} = \frac{\sqrt{5}}{2} \ne 0 \implies$ <strong>regular</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive t Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="curve-t-slider">Parámetro $t$:</label>
+            <input id="curve-t-slider" type="range" min="0" max="360" step="30" value="60" style="width: 195px;" />
+            <div id="curve-t-status" class="c-status-badge" style="min-width: 340px; font-size: 15.5px; white-space: nowrap;">
+              $t = \pi/3 \;\;(60^\circ)$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">5 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6: PROPIEDADES DE CURVAS (Clase 27 pp. 8–11)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Propiedades de curvas: simple, cerrada, suave y regular"
+               data-notes="Recordatorio clave (Clase 27 pp. 8-11): vocabulario que aparecerá en todos los enunciados de integrales de línea y Teorema de Green: simple, cerrada, suave, punto singular/regular y curva seccionalmente regular.">
+        <header class="slide-header">
+          <h2>Propiedades de una curva: vocabulario esencial</h2>
+          <span class="header-tag">Clase 27 · Propiedades</span>
+        </header>
+
+        <div class="slide-body" style="padding: 13px 44px 52px; gap: 11px;">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1;">
+            <!-- Card 1: Simple -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 11px 15px; display:flex; align-items:center; gap: 12px;">
+              <svg viewBox="0 0 112 76" width="108" height="74" style="flex-shrink:0;" aria-label="Curva con punto múltiple">
+                <path d="M 10 50 Q 45 50 56 36 C 72 16, 40 8, 44 26 C 48 44, 78 56, 102 46" fill="none" stroke="#181a24" stroke-width="2.2" />
+                <circle cx="51" cy="40" r="4.5" fill="#b81d24" />
+                <text x="56" y="68" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="700" fill="#b81d24">Punto múltiple</text>
+              </svg>
+              <div>
+                <div class="step-label accent">Curva simple</div>
+                <div style="font-size: 14.4px; line-height: 1.45; margin-top: 2px;">
+                  <strong>Sin puntos múltiples</strong> (no se cruza consigo misma): $\vec{r}$ es inyectiva en $(a,b)$.
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Cerrada -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 11px 15px; display:flex; align-items:center; gap: 12px;">
+              <svg viewBox="0 0 112 76" width="108" height="74" style="flex-shrink:0;" aria-label="Curva cerrada">
+                <path d="M 24 34 C 24 12, 72 10, 82 26 C 92 42, 98 56, 70 60 C 42 64, 24 52, 24 34 Z" fill="rgba(0,119,119,0.10)" stroke="#007777" stroke-width="2.2" />
+                <circle cx="24" cy="34" r="4.5" fill="#007777" />
+                <text x="58" y="42" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="13" fill="#005555">r(a)=r(b)</text>
+              </svg>
+              <div>
+                <div class="step-label teal">Curva cerrada</div>
+                <div style="font-size: 14.4px; line-height: 1.45; margin-top: 2px;">
+                  Sus extremos coinciden: $\vec{r}(a) = \vec{r}(b)$. (Si además no se cruza en $(a,b)$, es <strong>cerrada simple</strong>).
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Suave -->
+            <div class="step-card" data-step="3" style="margin: 0; padding: 11px 15px; display:flex; align-items:center; gap: 12px;">
+              <svg viewBox="0 0 112 76" width="108" height="74" style="flex-shrink:0;" aria-label="Curva suave vs pico">
+                <path d="M 8 42 Q 24 14 38 42 T 64 42" fill="none" stroke="#3333b3" stroke-width="2.2" />
+                <path d="M 74 56 L 90 18 L 106 56" fill="none" stroke="#b81d24" stroke-width="2.2" />
+                <text x="36" y="68" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="#3333b3">Suave ✓</text>
+                <text x="90" y="68" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="#b81d24">Pico ✗</text>
+              </svg>
+              <div>
+                <div class="step-label accent">Curva suave ($\mathcal{C}^1$)</div>
+                <div style="font-size: 14.4px; line-height: 1.45; margin-top: 2px;">
+                  Admite una parametrización $\vec{r} \in \mathcal{C}^1([a,b])$: derivada continua, sin puntas ni esquinas bruscas.
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Regular & Seccionalmente regular -->
+            <div class="step-card step-teal" data-step="4" style="margin: 0; padding: 11px 15px; display:flex; align-items:center; gap: 12px;">
+              <svg viewBox="0 0 112 76" width="108" height="74" style="flex-shrink:0;" aria-label="Curva seccionalmente regular">
+                <polygon points="18,58 94,58 62,16" fill="rgba(51,51,179,0.09)" stroke="#181a24" stroke-width="2.1" />
+                <text x="56" y="70" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="#3333b3">γ₁ ∪ γ₂ ∪ γ₃</text>
+              </svg>
+              <div>
+                <div class="step-label teal">Regular y seccionalmente regular</div>
+                <div style="font-size: 14.4px; line-height: 1.45; margin-top: 2px;">
+                  <strong>Regular:</strong> suave y $\vec{r}^{\,\prime}(t) \ne \vec{0}$ (nunca se detiene; si $\vec{r}^{\,\prime}(t_0)=\vec{0}$, es <em>singular</em>). <strong>Seccionalmente regular:</strong> unión finita de curvas regulares.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="5" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>Por qué importa:</strong> en ayudantía casi todos los bordes (triángulos, cuadrados, sectores) son <strong>seccionalmente regulares</strong>: se parametrizan tramo por tramo y se suman las integrales.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">6 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7: PARAMETRIZACIONES ÚTILES (Clase 27 pp. 12–15 — FINAL)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Parametrizaciones útiles para ayudantía"
+               data-notes="Última lámina del recordatorio (Clase 27 pp. 12-15): caja de herramientas de parametrizaciones rápidas: segmento A→B, circunferencia, elipse, grafo y=f(x) e intersección de superficies (ej. cilindro + plano).">
+        <header class="slide-header">
+          <h2>Caja de herramientas: parametrizaciones clave</h2>
+          <span class="header-tag">Clase 27 · Recetario rápido</span>
+        </header>
+
+        <div class="slide-body" style="padding: 13px 44px 52px; gap: 11px;">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1;">
+            <!-- Segment -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 12px 16px; display:flex; flex-direction:column; justify-content:space-between; gap: 6px;">
+              <div class="step-label accent">1. Segmento de recta $A \to B$ en $\mathbb{R}^2$ o $\mathbb{R}^3$</div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-structure); border-radius:4px; padding: 8px 10px; text-align:center; font-size: 16.5px;">
+                $\vec{r}(t) = (1-t)A + tB, \qquad t \in [0, 1]$
+              </div>
+              <div style="font-size: 13.8px; color:#474d66;">
+                Empieza exacto en $\vec{r}(0)=A$, termina en $\vec{r}(1)=B$ y tiene derivada constante $\vec{r}^{\,\prime}(t) = B - A$.
+              </div>
+            </div>
+
+            <!-- Circle -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 16px; display:flex; flex-direction:column; justify-content:space-between; gap: 6px;">
+              <div class="step-label teal">2. Circunferencia $(x-h)^2 + (y-k)^2 = a^2$</div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-teal); border-radius:4px; padding: 8px 10px; text-align:center; font-size: 16px;">
+                $\vec{r}(t) = (h + a\cos t,\; k + a\sin t), \quad t \in [0, 2\pi]$
+              </div>
+              <div style="font-size: 13.8px; color:#474d66;">
+                Sentido <strong>antihorario</strong>. Para sentido horario usa $(h + a\cos t,\; k - a\sin t)$.
+              </div>
+            </div>
+
+            <!-- Ellipse -->
+            <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 12px 16px; display:flex; flex-direction:column; justify-content:space-between; gap: 6px;">
+              <div class="step-label teal">3. Elipse $\dfrac{(x-h)^2}{a^2} + \dfrac{(y-k)^2}{b^2} = 1$</div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-teal); border-radius:4px; padding: 8px 10px; text-align:center; font-size: 16px;">
+                $\vec{r}(t) = (h + a\cos t,\; k + b\sin t), \quad t \in [0, 2\pi]$
+              </div>
+              <div style="font-size: 13.8px; color:#474d66;">
+                Semiejes $a$ (en $x$) y $b$ (en $y$), centrada en $(h,k)$.
+              </div>
+            </div>
+
+            <!-- Graph & 3D Intersection -->
+            <div class="step-card" data-step="4" style="margin: 0; padding: 12px 16px; display:flex; flex-direction:column; justify-content:space-between; gap: 6px;">
+              <div class="step-label accent">4. Grafo $y = f(x)$ e intersecciones 3D</div>
+              <div style="background:#fff; border:1.6px solid var(--beamer-structure); border-radius:4px; padding: 7px 10px; text-align:center; font-size: 15px;">
+                Grafo: $\vec{r}(t) = (t,\, f(t))$ · Cilindro+plano: $(a\cos t,\, a\sin t,\, z(t))$
+              </div>
+              <div style="font-size: 13.8px; color:#474d66;">
+                Ej.: $x^2+y^2=4$ con $z=x+y \implies \vec{r}(t) = (2\cos t,\; 2\sin t,\; 2\cos t+2\sin t)$.
+              </div>
+            </div>
+          </div>
+
+          <div class="warn-banner" data-step="5" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>Checklist antes de usar tu parametrización:</strong> verifica <strong>1)</strong> que satisfaga todas las ecuaciones de $\gamma$, <strong>2)</strong> el intervalo $[a,b]$ y <strong>3)</strong> la orientación de inicio a fin.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">7 / 7</span>
+        </div>
+      </section>
+
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+  </main>
+
+  <nav id="hud" data-no-advance="true" aria-label="Controles de presentación">
+    <button class="hud-btn" id="btn-prev" title="Anterior (←)">‹</button>
+    <span class="hud-step-info" id="hud-counter">1 / 7</span>
+    <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">›</button>
+    <div class="hud-divider"></div>
+    <button class="hud-btn primary" id="btn-remote" title="Conectar teléfono (Tecla R)">
+      <span class="status-dot offline" id="hud-remote-dot"></span>
+      <span>Teléfono (QR)</span>
+    </button>
+    <button class="hud-btn" id="btn-overview" title="Vista general (O)">Vista</button>
+    <button class="hud-btn" id="btn-blackout" title="Pantalla negra (B)">Pausa</button>
+    <button class="hud-btn" id="btn-fullscreen" title="Pantalla completa (F)">⛶</button>
+  </nav>
+
+  <div id="blackout-overlay" title="Haz clic o presiona B para volver">
+    Pantalla en pausa — presiona B o toca tu teléfono para volver
+  </div>
+
+  <div class="modal-backdrop" id="remote-modal" data-no-advance="true" role="dialog" aria-modal="true" aria-labelledby="remote-modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="remote-modal-title">Conectar control remoto en tu teléfono</h3>
+        <button class="modal-close" id="btn-close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size: 15px; color: #44485c; line-height: 1.45;">
+          Escanea este <strong>código QR</strong> con la cámara de tu teléfono para pasar diapositivas, activar animaciones por clic, ver notas y usar el puntero láser.
+        </p>
+        <div id="qr-box">Generando QR…</div>
+        <div>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6c7085; margin-bottom: 4px;">
+            Código de sala
+          </div>
+          <div class="room-code-pill" id="room-code-display">----</div>
+        </div>
+        <div class="remote-url-row">
+          <input type="text" id="remote-url-input" readonly />
+          <button id="btn-copy-url">Copiar</button>
+        </div>
+        <div class="remote-status-box" id="remote-status-box">
+          Inicializando conexión WebRTC (PeerJS)…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overview-modal" data-no-advance="true">
+    <div class="overview-header">
+      <h3 style="font-size: 22px;">Vista general de diapositivas</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="hud-btn" href="../" style="text-decoration:none;">← Menú</a>
+        <button class="hud-btn" id="btn-close-overview">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script defer src="diagrams.js"></script>
+  <script defer src="../shared/app.js"></script>
+</body>
+</html>

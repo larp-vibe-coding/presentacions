@@ -585,6 +585,12 @@ html, body {
   font-weight: 600;
 }
 
+/* Prevent .accent utility class from colliding with KaTeX's internal .accent spans */
+.katex .accent {
+  color: inherit;
+  font-weight: inherit;
+}
+
 .accent-plain {
   color: var(--beamer-structure);
 }

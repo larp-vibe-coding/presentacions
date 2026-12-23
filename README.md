@@ -11,6 +11,12 @@ Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a pa
 * **#4 · MAT00225 — Clases 10 y 11:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-10-11/
 * **#5 · MAT00225 — Clases 13, 14 y 15:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-13-14-15/
 * **#6 · MAT00225 — Clases 17 y 18:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-17-18/
+* **#7 · MAT00225 — Clases 19, 20 y 21:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-19-20-21/
+* **#8 · MAT00225 — Clases 22, 23 y 24:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-22-23-24/
+* **#9 · MAT00225 — Clases 25 y 27:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-25-27/
+* **#10 · MAT00225 — Clases 28, 29 y 30:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-28-29-30/
+* **#11 · MAT00225 — Clases 31, 32 y 33:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-31-32-33/
+* **#12 · MAT00225 — Clases 34, 35 y 36:** https://larp-vibe-coding.github.io/presentacions/mat00225-clases-34-35-36/
 
 ---
 
@@ -41,6 +47,24 @@ Portal de presentaciones web estilo **Beamer (USM)** con revelación **paso a pa
 ├── mat00225-clases-17-18/
 │   ├── index.html              # #6 — Resumen Clases 17 y 18 (6 diapositivas, omite Precertamen 16)
 │   └── diagrams.js             # Sumas de Riemann 3D y rebanadas de Fubini interactivas
+├── mat00225-clases-19-20-21/
+│   ├── index.html              # #7 — Resumen Clases 19, 20 y 21 (7 diapositivas)
+│   └── diagrams.js             # Comparador Tipo I/II y deformación Jacobiana 2D interactiva
+├── mat00225-clases-22-23-24/
+│   ├── index.html              # #8 — Resumen Clases 22, 23 y 24 (7 diapositivas)
+│   └── diagrams.js             # Geometría polar dA = r dr dθ, caja 3D y cilíndricas interactivas
+├── mat00225-clases-25-27/
+│   ├── index.html              # #9 — Resumen Clases 25 y 27 (7 diapositivas, omite Precertamen 26)
+│   └── diagrams.js             # Cono esférico 3D interactivo y hélice 3D con velocidad tangente
+├── mat00225-clases-28-29-30/
+│   ├── index.html              # #10 — Resumen Clases 28, 29 y 30 (7 diapositivas)
+│   └── diagrams.js             # Galería de campos vectoriales 2D y trabajo interactivo F·r'(t)
+├── mat00225-clases-31-32-33/
+│   ├── index.html              # #11 — Resumen Clases 31, 32 y 33 (7 diapositivas)
+│   └── diagrams.js             # Independencia de caminos en vivo y subdivisión de Green interactiva
+├── mat00225-clases-34-35-36/
+│   ├── index.html              # #12 — Resumen Clases 34, 35 y 36 (8 diapositivas, omite Precertamen 37)
+│   └── diagrams.js             # Orientación normal 3D en superficie y comparador Stokes/Divergencia
 └── .nojekyll                   # Sirve archivos estáticos directos en GitHub Pages
 ```
 

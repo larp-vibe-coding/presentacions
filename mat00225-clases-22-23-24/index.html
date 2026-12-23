@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAT00225 — Resumen Clases 22, 23 y 24 (Presentación Interactiva)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#181a24" />
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b81d24" />
+      </marker>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3333b3" />
+      </marker>
+      <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#007777" />
+      </marker>
+    </defs>
+  </svg>
+
+  <main id="viewport" title="Haz clic para avanzar">
+    <div id="deck-stage">
+      <div id="laser-dot" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SLIDE 1: PORTADA
+           ================================================================= -->
+      <section class="slide slide-cover active"
+               data-title="Portada — MAT00225 (Clases 22, 23 y 24)"
+               data-notes="Recordatorio ágil de ayudantía sobre Clases 22, 23 y 24: coordenadas polares en ℝ² con geometría interactiva de dA = r dr dθ, integrales triples y regiones Tipo I–III, y coordenadas cilíndricas con visualización 3D interactiva.">
+        <div class="cover-banner">
+          <h1>Resumen Clases 22, 23 y 24</h1>
+        </div>
+
+        <div class="cover-visual">
+          <canvas id="cover-paraboloid" aria-label="Gráfica 3D de paraboloide z = x² + y²"></canvas>
+        </div>
+
+        <div class="cover-meta">
+          <div class="cover-topics">
+            <span class="cover-chip">Coordenadas Polares</span>
+            <span class="cover-chip">Integrales Triples</span>
+            <span class="cover-chip">Regiones Tipo I, II y III</span>
+            <span class="cover-chip">Coordenadas Cilíndricas</span>
+          </div>
+          <div class="cover-course">Cálculo en Varias Variables · MAT00225</div>
+          <div class="cover-inst">
+            Departamento de Matemática<br />
+            Universidad Técnica Federico Santa María
+          </div>
+          <div class="cover-hint">Haz clic o usa → para revelar paso a paso · Tecla R para conectar tu teléfono</div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">1 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2: COORDENADAS POLARES (Clase 22 pp. 2–4)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Coordenadas polares en ℝ²"
+               data-notes="Recordatorio rápido (Clase 22): las coordenadas polares inducen un difeomorfismo en r > 0, θ ∈ [0, 2π[ con Jacobiano det J_T = r. Recordar siempre multiplicar por r al cambiar dA = r dr dθ.">
+        <header class="slide-header">
+          <h2>Coordenadas polares en $\mathbb{R}^2$</h2>
+          <span class="header-tag">Clase 22 · Difeomorfismo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 12px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: Transformation & Diffeomorphism check -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Transformación $T: (0,+\infty)\times[0,2\pi[ \to \mathbb{R}^2$</div>
+              <div style="text-align:center; font-size: 17.5px; color:#1b1e68;">
+                $\begin{cases} x = r\cos\theta \\ y = r\sin\theta \end{cases}, \qquad r > 0,\;\; \theta \in [0, 2\pi[$
+              </div>
+              <div style="font-size: 15px; line-height: 1.55;">
+                <strong>¿Por qué es un difeomorfismo válido?</strong><br />
+                <strong>1) Inyectiva</strong> en $(0,+\infty)\times[0,2\pi[$ (radio y ángulo únicos).<br />
+                <strong>2) Jacobiano no nulo:</strong>
+              </div>
+              <div style="text-align:center; font-size: 16px;">
+                $\displaystyle \det J_T(r,\theta) = \begin{vmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{vmatrix} = r(\cos^2\theta+\sin^2\theta) = {\color{#b81d24}r} > 0$
+              </div>
+            </div>
+
+            <!-- Right: Polar geometry SVG + Integration formula -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 14px 18px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label teal">Identidades y fórmula en integral doble</div>
+              <svg viewBox="0 0 280 142" width="272" height="136" aria-label="Representación geométrica de coordenadas polares (r, θ)">
+                <line x1="26" y1="116" x2="256" y2="116" stroke="#181a24" stroke-width="1.6" marker-end="url(#arr-black)" />
+                <line x1="56" y1="132" x2="56" y2="14" stroke="#181a24" stroke-width="1.6" marker-end="url(#arr-black)" />
+                <text x="263" y="121" font-family="STIX Two Text, serif" font-style="italic" font-size="15">x</text>
+                <text x="56" y="10" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="15">y</text>
+
+                <!-- Circle arc guide -->
+                <path d="M 192 116 A 136 136 0 0 0 156 26" fill="none" stroke="rgba(51,51,179,0.22)" stroke-width="1.4" stroke-dasharray="4 3" />
+                <!-- Dashed projections -->
+                <line x1="176" y1="40" x2="176" y2="116" stroke="#5d637a" stroke-width="1.3" stroke-dasharray="4 3" />
+                <line x1="56" y1="40" x2="176" y2="40" stroke="#5d637a" stroke-width="1.3" stroke-dasharray="4 3" />
+                <!-- Angle arc theta -->
+                <path d="M 98 116 A 42 42 0 0 0 91 93" fill="none" stroke="#007777" stroke-width="2.1" />
+                <!-- Radius vector r -->
+                <line x1="56" y1="116" x2="172" y2="43" stroke="#b81d24" stroke-width="2.6" marker-end="url(#arr-red)" />
+                <circle cx="176" cy="40" r="4.5" fill="#b81d24" />
+
+                <text x="108" y="68" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="16" fill="#b81d24">r</text>
+                <text x="104" y="107" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="15.5" fill="#007777">θ</text>
+                <text x="184" y="37" font-family="STIX Two Text, serif" font-size="14" fill="#14161f">(r cos θ, r sen θ)</text>
+                <text x="176" y="132" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#474d66">r cos θ</text>
+                <text x="48" y="45" text-anchor="end" font-family="STIX Two Text, serif" font-style="italic" font-size="14" fill="#474d66">r sen θ</text>
+              </svg>
+              <div style="font-size: 14.8px; color:#33384d;">
+                $x^2 + y^2 = r^2 \qquad\text{y}\qquad \tan\theta = \dfrac{y}{x}$
+              </div>
+              <div style="background:#fff; border: 2px solid var(--beamer-teal); border-radius: 4px; padding: 8px 12px; width: 100%; text-align:center; font-size: 16.5px;">
+                $\displaystyle \iint_D f(x,y)\,dA = \iint_{\widehat{D}} f(r\cos\theta, r\sin\theta)\,{\color{#b81d24}r}\,dr\,d\theta$
+              </div>
+            </div>
+          </div>
+
+          <div class="danger-banner" data-step="3" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15.2px;">
+              <strong>Error más común en ayudantía:</strong> olvidar la ${\color{#b81d24}r}$ del Jacobiano ($dA = {\color{#b81d24}r}\,dr\,d\theta$). Úsalas ante discos, anillos, sectores o términos $x^2+y^2$.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">2 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3: GEOMETRÍA DEL ELEMENTO POLAR dA = r dr dθ (INTERACTIVO)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Geometría de dA = r dr dθ (Interactivo)"
+               data-notes="Interactivo (Clase 22): desliza el radio r en tu teléfono! Observa cómo el MISMO rectángulo de área constante Δr·Δθ en el plano (r,θ) se estira en el plano (x,y) porque el arco mide r·Δθ. Por eso aparece el factor r en dA = r dr dθ.">
+        <header class="slide-header">
+          <h2>¿Por qué $dA = r\,dr\,d\theta$? Intuición geométrica</h2>
+          <span class="header-tag">Clase 22 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); align-items: center; gap: 18px; flex: 1;">
+            <!-- Left: Split Interactive Polar Mapping Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 5px;">
+              <canvas id="polar-wedge-2d" aria-label="Transformación interactiva de un rectángulo en (r,θ) a un sector polar en (x,y)"></canvas>
+            </div>
+
+            <!-- Right: Dynamic area ratio + Combo trick -->
+            <div style="display:flex; flex-direction:column; gap: 11px;">
+              <div class="step-card step-result" data-step="1" style="margin: 0; padding: 12px 16px; display:flex; flex-direction:column; gap: 7px;">
+                <div class="step-label accent">Comparación de áreas en vivo</div>
+                <div id="polar-area-tex" style="background:#fff; border:1px solid #cfd2f0; border-radius:6px; padding: 9px 10px; text-align:center; font-size: 15.2px;">
+                  $\Delta A_{xy} \approx \bar{r}\,\Delta r\,\Delta\theta$
+                </div>
+                <div style="font-size: 14.6px; color:#3c425a; line-height:1.48;">
+                  Aunque $\Delta r$ y $\Delta\theta$ no cambian, el <strong>ancho del arco</strong> crece como $r\,\Delta\theta$ al alejarnos del origen.
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 16px;">
+                <div class="step-label teal">Tip pro de ayudantía (combinación lineal + polar)</div>
+                <div style="font-size: 14.8px; line-height: 1.52; margin-top: 3px;">
+                  Si ves una forma cuadrática como $(x+y)^2+(x-2y)^2$, haz primero un <strong>cambio lineal</strong> $u=x+y,\; v=x-2y$ y luego pasa $(u,v)$ a <strong>polares</strong> (¡multiplicando ambos Jacobianos!).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Radius Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="polar-r-slider">Radio interior $r$:</label>
+            <input id="polar-r-slider" type="range" min="0.4" max="2.0" step="0.2" value="0.6" style="width: 185px;" />
+            <div id="polar-r-status" class="c-status-badge" style="min-width: 370px; font-size: 15.5px; white-space: nowrap;">
+              $r = 0.6 \implies \bar{r} = 0.80$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">3 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4: INTEGRALES TRIPLES — MOTIVACIÓN Y CONSTRUCCIÓN (Clase 23 pp. 2–7)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Integrales triples: motivación y construcción"
+               data-notes="Recordatorio (Clase 23): la integral triple nace de sumar contribuciones de masa ρ(x,y,z) dV en cajas infinitesimales ΔV_ijk = Δx_i Δy_j Δz_k. Para densidades continuas en compactos T, siempre existe y aplica Fubini.">
+        <header class="slide-header">
+          <h2>Integrales triples: motivación y construcción</h2>
+          <span class="header-tag">Clase 23 · Riemann en $\mathbb{R}^3$</span>
+        </header>
+
+        <div class="slide-body" style="padding: 14px 46px 52px; gap: 12px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: center; gap: 22px; flex: 1;">
+            <!-- Left: 3D Partitioned Box Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <canvas id="triple-box-3d" aria-label="Partición 3D de un paralelepípedo T en cajas B_ijk"></canvas>
+              <div style="font-size: 14px; color: #525770; margin-top: 4px; text-align:center;">
+                Caja elemental $B_{ijk}$ con volumen $\Delta V_{ijk} = \Delta x_i\,\Delta y_j\,\Delta z_k$
+              </div>
+            </div>
+
+            <!-- Right: Definition & Fubini -->
+            <div style="display:flex; flex-direction:column; gap: 11px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 11px 16px;">
+                <div class="step-label accent">Motivación física: masa de un sólido $T \subset \mathbb{R}^3$</div>
+                <div style="font-size: 15.2px; line-height: 1.5; margin-top: 3px;">
+                  Si la densidad $\rho(x,y,z)$ varía en cada punto, la masa no es $\rho V$: sumamos cada caja $B_{ijk}$ con contribución $\rho(x_{ijk},y_{ijk},z_{ijk})\,\Delta V_{ijk}$.
+                </div>
+              </div>
+
+              <div class="step-card step-result" data-step="2" style="margin: 0; padding: 11px 16px; text-align:center;">
+                <div class="step-label accent" style="text-align:left;">Integral triple de Riemann</div>
+                <div style="background:#fff; border: 1.8px solid var(--beamer-structure); border-radius: 4px; padding: 8px 10px; font-size: 15.6px; margin-top: 5px;">
+                  $\displaystyle \iiint_T \rho(x,y,z)\,dV = \lim_{n,m,l\to\infty}\sum_{k=1}^l\sum_{j=1}^m\sum_{i=1}^n \rho(x_{ijk},y_{ijk},z_{ijk})\,\Delta V_{ijk}$
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 11px 16px;">
+                <div class="step-label teal">Existencia, Fubini y Volumen</div>
+                <ul class="beamer-list" style="gap: 5px; margin: 3px 0 0;">
+                  <li style="font-size: 14.8px;">Con $\rho$ <strong>continua</strong> y $T$ <strong>compacto</strong>, $\rho$ es integrable y vale <strong>Fubini</strong> ($3! = 6$ órdenes posibles).</li>
+                  <li style="font-size: 14.8px;">Tomando $f(x,y,z) = 1$, obtenemos el <strong>volumen</strong>: $V(T) = \iiint_T dV$.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">4 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5: REGIONES TIPO I, II Y III EN R³ (Clase 23 pp. 9, 11, 13)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Regiones Tipo I, II y III en ℝ³"
+               data-notes="Recordatorio clave (Clase 23): los 3 tipos de regiones elementales en ℝ³ se distinguen por el eje de la integral interna y el plano donde se proyecta la sombra R: Tipo I proyecta en xy (dz dA), Tipo II en yz (dx dA), Tipo III en xz (dy dA).">
+        <header class="slide-header">
+          <h2>Regiones generales en $\mathbb{R}^3$: Tipo I, II y III</h2>
+          <span class="header-tag">Clase 23 · Proyecciones</span>
+        </header>
+
+        <div class="slide-body" style="padding: 13px 40px 52px; gap: 11px;">
+          <div style="display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; flex: 1; align-items: stretch;">
+            <!-- Tipo I -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 12px 13px; border-left-color: #d97706; background: #fffbf2; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap: 5px;">
+              <div class="step-label" style="color:#b45309;">Tipo I · Orden $dz\,dA$</div>
+              <div style="font-size: 13.8px; text-align:center;">
+                Proyección $R$ sobre <strong>plano $xy$</strong> ($z=0$)<br />
+                $k_1(x,y) \le z \le k_2(x,y)$
+              </div>
+              <svg viewBox="0 0 210 128" width="202" height="120" aria-label="Región Tipo I proyectada en el plano xy">
+                <line x1="76" y1="86" x2="76" y2="12" stroke="#181a24" stroke-width="1.3" marker-end="url(#arr-black)" />
+                <line x1="76" y1="86" x2="188" y2="98" stroke="#181a24" stroke-width="1.3" marker-end="url(#arr-black)" />
+                <line x1="76" y1="86" x2="26" y2="118" stroke="#181a24" stroke-width="1.3" marker-end="url(#arr-black)" />
+                <text x="67" y="16" font-family="STIX Two Text, serif" font-style="italic" font-size="13">z</text>
+                <text x="193" y="102" font-family="STIX Two Text, serif" font-style="italic" font-size="13">y</text>
+                <text x="16" y="122" font-family="STIX Two Text, serif" font-style="italic" font-size="13">x</text>
+
+                <!-- Shadow R on xy -->
+                <ellipse cx="122" cy="106" rx="34" ry="12" fill="rgba(124, 58, 237, 0.22)" stroke="#6d28d9" stroke-width="1.4" />
+                <text x="122" y="110" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="13" fill="#4c1d95">R</text>
+                <!-- Projection lines -->
+                <line x1="88" y1="70" x2="88" y2="106" stroke="#b45309" stroke-width="1.1" stroke-dasharray="3 3" />
+                <line x1="156" y1="68" x2="156" y2="106" stroke="#b45309" stroke-width="1.1" stroke-dasharray="3 3" />
+                <!-- Solid T -->
+                <path d="M 88 70 Q 122 80 156 68 L 156 32 Q 122 22 88 36 Z" fill="rgba(245, 158, 11, 0.30)" stroke="#d97706" stroke-width="1.8" />
+                <!-- Vertical pierce arrow -->
+                <line x1="122" y1="72" x2="122" y2="32" stroke="#181a24" stroke-width="1.7" marker-end="url(#arr-black)" />
+                <text x="162" y="34" font-family="STIX Two Text, serif" font-style="italic" font-size="12" fill="#92400e">k₂</text>
+                <text x="162" y="74" font-family="STIX Two Text, serif" font-style="italic" font-size="12" fill="#92400e">k₁</text>
+              </svg>
+              <div style="background:#fff; border:1.6px solid #d97706; border-radius:4px; padding: 6px 6px; width:100%; text-align:center; font-size: 13.8px;">
+                $\displaystyle \iint_R\!\left[\int_{k_1(x,y)}^{k_2(x,y)} f\,dz\right] dA$
+              </div>
+            </div>
+
+            <!-- Tipo II -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 12px 13px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap: 5px;">
+              <div class="step-label teal">Tipo II · Orden $dx\,dA$</div>
+              <div style="font-size: 13.8px; text-align:center;">
+                Proyección $R$ sobre <strong>plano $yz$</strong> ($x=0$)<br />
+                $k_1(y,z) \le x \le k_2(y,z)$
+              </div>
+              <svg viewBox="0 0 210 128" width="202" height="120" aria-label="Región Tipo II proyectada en el plano yz">
+                <line x1="76" y1="86" x2="76" y2="12" stroke="#181a24" stroke-width="1.3" marker-end="url(#arr-black)" />
+                <line x1="76" y1="86" x2="188" y2="98" stroke="#181a24" stroke-width="1.3" marker-end="url(#arr-black)" />
+                <line x1="76" y1="86" x2="26" y2="118" stroke="#181a24" stroke-width="1.3" marker-end="url(#arr-black)" />
+                <text x="67" y="16" font-family="STIX Two Text, serif" font-style="italic" font-size="13">z</text>
+                <text x="193" y="102" font-family="STIX Two Text, serif" font-style="italic" font-size="13">y</text>
+                <text x="16" y="122" font-family="STIX Two Text, serif" font-style="italic" font-size="13">x</text>
+
+                <!-- Shadow R on yz plane (back right) -->
+                <ellipse cx="144" cy="48" rx="24" ry="18" fill="rgba(0, 119, 119, 0.22)" stroke="#007777" stroke-width="1.4" />
+                <text x="144" y="52" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="13" fill="#005555">R</text>
+                <!-- Dashed projection along +x -->
+                <line x1="125" y1="36" x2="88" y2="62" stroke="#007777" stroke-width="1.1" stroke-dasharray="3 3" />
+                <line x1="158" y1="62" x2="120" y2="88" stroke="#007777" stroke-width="1.1" stroke-dasharray="3 3" />
+                <!-- Solid T coming forward along +x -->
+                <path d="M 108 58 Q 124 64 128 84 L 94 106 Q 74 96 76 76 Z" fill="rgba(16, 152, 136, 0.28)" stroke="#007777" stroke-width="1.8" />
+                <!-- Pierce arrow along +x -->
+                <line x1="114" y1="74" x2="86" y2="92" stroke="#181a24" stroke-width="1.7" marker-end="url(#arr-black)" />
+                <text x="120" y="64" font-family="STIX Two Text, serif" font-style="italic" font-size="12" fill="#005f5f">k₁</text>
+                <text x="63" y="105" font-family="STIX Two Text, serif" font-style="italic" font-size="12" fill="#005f5f">k₂</text>
+              </svg>
+              <div style="background:#fff; border:1.6px solid var(--beamer-teal); border-radius:4px; padding: 6px 6px; width:100%; text-align:center; font-size: 13.8px;">
+                $\displaystyle \iint_R\!\left[\int_{k_1(y,z)}^{k_2(y,z)} f\,dx\right] dA$
+              </div>
+            </div>
+
+            <!-- Tipo III -->
+            <div class="step-card" data-step="3" style="margin: 0; padding: 12px 13px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap: 5px;">
+              <div class="step-label accent">Tipo III · Orden $dy\,dA$</div>
+              <div style="font-size: 13.8px; text-align:center;">
+                Proyección $R$ sobre <strong>plano $xz$</strong> ($y=0$)<br />
+                $k_1(x,z) \le y \le k_2(x,z)$
+              </div>
+              <svg viewBox="0 0 210 128" width="202" height="120" aria-label="Región Tipo III proyectada en el plano xz">
+                <line x1="76" y1="86" x2="76" y2="12" stroke="#181a24" stroke-width="1.3" marker-end="url(#arr-black)" />
+                <line x1="76" y1="86" x2="188" y2="98" stroke="#181a24" stroke-width="1.3" marker-end="url(#arr-black)" />
+                <line x1="76" y1="86" x2="26" y2="118" stroke="#181a24" stroke-width="1.3" marker-end="url(#arr-black)" />
+                <text x="67" y="16" font-family="STIX Two Text, serif" font-style="italic" font-size="13">z</text>
+                <text x="193" y="102" font-family="STIX Two Text, serif" font-style="italic" font-size="13">y</text>
+                <text x="16" y="122" font-family="STIX Two Text, serif" font-style="italic" font-size="13">x</text>
+
+                <!-- Shadow R on xz plane (left wall) -->
+                <ellipse cx="48" cy="54" rx="14" ry="24" fill="rgba(51, 51, 179, 0.22)" stroke="#3333b3" stroke-width="1.4" />
+                <text x="48" y="58" text-anchor="middle" font-family="STIX Two Text, serif" font-style="italic" font-weight="700" font-size="13" fill="#22228a">R</text>
+                <!-- Projection lines along +y -->
+                <line x1="50" y1="30" x2="108" y2="36" stroke="#3333b3" stroke-width="1.1" stroke-dasharray="3 3" />
+                <line x1="50" y1="78" x2="108" y2="84" stroke="#3333b3" stroke-width="1.1" stroke-dasharray="3 3" />
+                <!-- Solid T along +y -->
+                <path d="M 106 36 Q 94 60 106 84 L 154 88 Q 168 64 154 40 Z" fill="rgba(76, 102, 224, 0.28)" stroke="#3333b3" stroke-width="1.8" />
+                <!-- Pierce arrow along +y -->
+                <line x1="108" y1="60" x2="152" y2="64" stroke="#181a24" stroke-width="1.7" marker-end="url(#arr-black)" />
+                <text x="90" y="75" font-family="STIX Two Text, serif" font-style="italic" font-size="12" fill="#22228a">k₁</text>
+                <text x="166" y="68" font-family="STIX Two Text, serif" font-style="italic" font-size="12" fill="#22228a">k₂</text>
+              </svg>
+              <div style="background:#fff; border:1.6px solid var(--beamer-structure); border-radius:4px; padding: 6px 6px; width:100%; text-align:center; font-size: 13.8px;">
+                $\displaystyle \iint_R\!\left[\int_{k_1(x,z)}^{k_2(x,z)} f\,dy\right] dA$
+              </div>
+            </div>
+          </div>
+
+          <div class="warn-banner" data-step="4" style="padding: 9px 16px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>Cómo elegir el tipo en 5 segundos:</strong> dispara una flecha paralela a un eje; si entra por una sola superficie ($k_1$) y sale por otra ($k_2$), integra primero en esa variable y proyecta $R$ sobre el plano restante.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">5 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6: COORDENADAS CILÍNDRICAS EN R³ (INTERACTIVO — Clase 24 pp. 6–8)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Coordenadas cilíndricas en ℝ³ (Interactivo)"
+               data-notes="Interactivo (Clase 24): gira el ángulo θ en tu teléfono! Las coordenadas cilíndricas son simplemente polares en el plano xy más la altura z. Observa cómo el punto P recorre la frontera del sólido T = {x²+y² ≤ 1, 0 ≤ z ≤ x²+y²+1} manteniendo r = 1 y z = r²+1 = 2.">
+        <header class="slide-header">
+          <h2>Coordenadas cilíndricas: polares + elevación $z$</h2>
+          <span class="header-tag">Clase 24 · Interactivo</span>
+        </header>
+
+        <div class="slide-body" style="padding: 12px 44px 46px; gap: 8px;">
+          <div class="two-col" style="grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); align-items: center; gap: 20px; flex: 1;">
+            <!-- Left: Interactive 3D Cylindrical Canvas -->
+            <div style="display:flex; flex-direction:column; align-items:center; background:#fafbff; border:1px solid #dfe2f4; border-radius:10px; padding: 5px;">
+              <canvas id="cylindrical-3d" aria-label="Visualización 3D interactiva de coordenadas cilíndricas (r, θ, z)"></canvas>
+            </div>
+
+            <!-- Right: Definition, Jacobian & Live Point -->
+            <div style="display:flex; flex-direction:column; gap: 10px;">
+              <div class="step-card" data-step="1" style="margin: 0; padding: 11px 16px;">
+                <div class="step-label accent">Difeomorfismo $T:(0,+\infty)\times[0,2\pi)\times\mathbb{R}\to\mathbb{R}^3$</div>
+                <div style="text-align:center; font-size: 16.2px; margin-top: 4px; color:#1b1e68;">
+                  $\begin{cases} x = r\cos\theta \\ y = r\sin\theta \\ z = z \end{cases}, \qquad x^2+y^2 = r^2$
+                </div>
+              </div>
+
+              <div class="step-card step-result" data-step="2" style="margin: 0; padding: 11px 16px;">
+                <div class="step-label accent">Jacobiano $\det J_T = r$ e integral triple</div>
+                <div style="background:#fff; border:1.8px solid var(--beamer-structure); border-radius:4px; padding: 7px 8px; text-align:center; font-size: 15.2px; margin-top: 5px;">
+                  $\displaystyle \iiint_T f\,dV = \iiint_{\widehat{T}} f(r\cos\theta,r\sin\theta,z)\,{\color{#b81d24}r}\,dz\,dr\,d\theta$
+                </div>
+              </div>
+
+              <div class="step-card step-teal" data-step="3" style="margin: 0; padding: 10px 16px;">
+                <div class="step-label teal">Punto actual en el borde ($r = 1,\; z = 1.6$)</div>
+                <div id="cyl-point-tex" style="font-size: 15px; margin-top: 3px; text-align:center;">
+                  $(x,y,z) = (0.71,\; 0.71,\; 1.60)$
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Theta Slider synced with Phone Remote -->
+          <div class="interactive-panel" data-no-advance="true" style="margin-top: 0; padding: 8px 18px; gap: 16px;">
+            <label for="cyl-theta-slider">Ángulo $\theta$:</label>
+            <input id="cyl-theta-slider" type="range" min="0" max="360" step="15" value="45" style="width: 195px;" />
+            <div id="cyl-theta-status" class="c-status-badge" style="min-width: 340px; font-size: 15.5px; white-space: nowrap;">
+              $\theta = 45^\circ \implies (r,\theta,z) = (1,\, \pi/4,\, 1.6)$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">6 / 7</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7: ESTRATEGIA EN 3 ETAPAS PARA CILÍNDRICAS (Clase 24 pp. 2–8 — FINAL)
+           ================================================================= -->
+      <section class="slide"
+               data-title="Estrategia en 3 etapas para cilíndricas"
+               data-notes="Última lámina del recordatorio (Clase 24): contrasta el montaje del sólido T = {x²+y² ≤ 1, 0 ≤ z ≤ x²+y²+1} en cartesianas (lleno de raíces) frente a cilíndricas (límites limpios). Resaltar las señales geométricas típicas.">
+        <header class="slide-header">
+          <h2>Estrategia en 3 etapas para coordenadas cilíndricas</h2>
+          <span class="header-tag">Clase 24 · Guía práctica</span>
+        </header>
+
+        <div class="slide-body" style="padding: 15px 46px 54px; gap: 13px;">
+          <div class="two-col" style="align-items: stretch; gap: 22px; flex: 1;">
+            <!-- Left: 3 stages -->
+            <div class="step-card" data-step="1" style="margin: 0; padding: 15px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 8px;">
+              <div class="step-label accent">Método en 3 etapas (ej. $x^2+y^2\le 1,\; 0\le z\le x^2+y^2+1$)</div>
+              <ul class="beamer-list" style="gap: 9px; margin: 0;">
+                <li style="font-size: 15.5px;"><strong>1) Vista lateral (Tipo I):</strong> identifica piso y techo en $z$:<br />
+                  $z_1 = 0 \;\le\; z \;\le\; x^2+y^2+1 = {\color{#3333b3}r^2+1}$.</li>
+                <li style="font-size: 15.5px;"><strong>2) Vista aérea (proyección $xy$):</strong> describe la sombra $R$ en polares:<br />
+                  $x^2+y^2 \le 1 \implies 0 \le r \le 1,\;\; 0 \le \theta < 2\pi$.</li>
+                <li style="font-size: 15.5px;"><strong>3) Cambiar $dV$ y el integrando:</strong> reemplaza $x^2+y^2=r^2$ y multiplica por el Jacobiano ${\color{#b81d24}r}$.</li>
+              </ul>
+            </div>
+
+            <!-- Right: Cartesian vs Cylindrical contrast -->
+            <div class="step-card step-teal" data-step="2" style="margin: 0; padding: 15px 18px; display:flex; flex-direction:column; justify-content:space-evenly; gap: 9px;">
+              <div class="step-label teal">Contraste de montaje: ¡adiós raíces!</div>
+              <div style="background:#fff5f5; border:1.4px solid #f0b4b4; border-radius:6px; padding: 9px 10px; text-align:center;">
+                <div style="font-size: 12.5px; font-weight:700; text-transform:uppercase; color:#b81d24; margin-bottom:4px;">En cartesianas (incómodo)</div>
+                <div style="font-size: 15px;">
+                  $\displaystyle V(T) = \int_{-1}^{1}\!\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\!\int_0^{x^2+y^2+1} dz\,dy\,dx$
+                </div>
+              </div>
+              <div style="background:#f0faf8; border:1.8px solid var(--beamer-teal); border-radius:6px; padding: 9px 10px; text-align:center;">
+                <div style="font-size: 12.5px; font-weight:700; text-transform:uppercase; color:#006666; margin-bottom:4px;">En cilíndricas (directo)</div>
+                <div style="font-size: 16px;">
+                  $\displaystyle V(T) = \int_0^{2\pi}\!\int_0^1\!\int_0^{r^2+1} {\color{#b81d24}r}\,dz\,dr\,d\theta = \frac{3}{2}\pi$
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ok-banner" data-step="3" style="padding: 10px 18px; text-align:center;">
+            <div style="font-size: 15px;">
+              <strong>Señales para cilíndricas:</strong> cilindros ($x^2+y^2=a^2$), paraboloides ($z=x^2+y^2$) o conos ($z^2=x^2+y^2$). Si la simetría está en $x^2+z^2$ o $y^2+z^2$, rota las polares a ese plano (¡el Jacobiano sigue siendo $r$!).
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="usm-badge"><img class="usm-crest" src="../shared/usm-logo.png" alt="USM" />MAT00225</span>
+          <span class="page-num">7 / 7</span>
+        </div>
+      </section>
+
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+  </main>
+
+  <nav id="hud" data-no-advance="true" aria-label="Controles de presentación">
+    <button class="hud-btn" id="btn-prev" title="Anterior (←)">‹</button>
+    <span class="hud-step-info" id="hud-counter">1 / 7</span>
+    <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">›</button>
+    <div class="hud-divider"></div>
+    <button class="hud-btn primary" id="btn-remote" title="Conectar teléfono (Tecla R)">
+      <span class="status-dot offline" id="hud-remote-dot"></span>
+      <span>Teléfono (QR)</span>
+    </button>
+    <button class="hud-btn" id="btn-overview" title="Vista general (O)">Vista</button>
+    <button class="hud-btn" id="btn-blackout" title="Pantalla negra (B)">Pausa</button>
+    <button class="hud-btn" id="btn-fullscreen" title="Pantalla completa (F)">⛶</button>
+  </nav>
+
+  <div id="blackout-overlay" title="Haz clic o presiona B para volver">
+    Pantalla en pausa — presiona B o toca tu teléfono para volver
+  </div>
+
+  <div class="modal-backdrop" id="remote-modal" data-no-advance="true" role="dialog" aria-modal="true" aria-labelledby="remote-modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="remote-modal-title">Conectar control remoto en tu teléfono</h3>
+        <button class="modal-close" id="btn-close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size: 15px; color: #44485c; line-height: 1.45;">
+          Escanea este <strong>código QR</strong> con la cámara de tu teléfono para pasar diapositivas, activar animaciones por clic, ver notas y usar el puntero láser.
+        </p>
+        <div id="qr-box">Generando QR…</div>
+        <div>
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6c7085; margin-bottom: 4px;">
+            Código de sala
+          </div>
+          <div class="room-code-pill" id="room-code-display">----</div>
+        </div>
+        <div class="remote-url-row">
+          <input type="text" id="remote-url-input" readonly />
+          <button id="btn-copy-url">Copiar</button>
+        </div>
+        <div class="remote-status-box" id="remote-status-box">
+          Inicializando conexión WebRTC (PeerJS)…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overview-modal" data-no-advance="true">
+    <div class="overview-header">
+      <h3 style="font-size: 22px;">Vista general de diapositivas</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="hud-btn" href="../" style="text-decoration:none;">← Menú</a>
+        <button class="hud-btn" id="btn-close-overview">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script defer src="diagrams.js"></script>
+  <script defer src="../shared/app.js"></script>
+</body>
+</html>
